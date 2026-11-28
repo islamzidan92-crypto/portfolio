@@ -317,6 +317,88 @@ body.pg-contact .wa{display:none}
   body{padding-bottom:76px}
   .page .next{padding-bottom:10px}
 }
+
+/* ===== v4: conversion ===== */
+.mbar{display:none}
+@media(max-width:900px){
+  .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(6,20,30,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(232,196,122,.35)}
+  .mbar a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;font-weight:900;font-size:15.5px}
+  .mbar .m1{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1a1405}
+  .mbar .m2{flex:0 0 auto;padding:0 18px;background:#1fa855;color:#fff}
+  .mbar .m2.alt{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:var(--text)}
+  body{padding-bottom:78px}
+  .wa{display:none!important}
+  body.pg-contact .mbar{display:none}
+  body.pg-contact{padding-bottom:0}
+}
+.hc{margin-top:56px;border-radius:var(--r);padding:clamp(20px,3vw,36px);background:linear-gradient(160deg,rgba(13,40,52,.95),rgba(8,26,38,.95)) padding-box,linear-gradient(135deg,rgba(232,196,122,.75),rgba(47,211,143,.45)) border-box;border:1px solid transparent}
+.hc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.hc-top h2{margin:6px 0 4px;font-size:clamp(24px,2.6vw,36px)}
+.hc-top p{margin:0;color:var(--muted)}
+.hc-top small{color:var(--gold-2);font-weight:800}
+.hc-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;min-width:180px;flex:0 1 260px}
+.hc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal-light),var(--gold));transition:width .35s}
+.hc-q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hc-i{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.hc-i p{margin:0;font-weight:700;line-height:1.7}
+.hc-i .o{display:flex;gap:8px;flex-wrap:wrap}
+.hc-i button{flex:1;min-height:42px;min-width:84px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:transparent;color:var(--text);font:inherit;font-weight:800;cursor:pointer}
+.hc-i button:hover{border-color:var(--gold)}
+.hc-i button.on[data-v="2"]{background:rgba(47,211,143,.18);border-color:#2fd38f}
+.hc-i button.on[data-v="1"]{background:rgba(232,196,122,.16);border-color:var(--gold)}
+.hc-i button.on[data-v="0"]{background:rgba(239,83,80,.16);border-color:#ef5350}
+.hc-r{display:none;margin-top:20px;padding-top:20px;border-top:1px dashed rgba(255,255,255,.18)}
+.hc-r.on{display:block}
+.hc-score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hc-score b{font-size:clamp(40px,5vw,60px);line-height:1;color:var(--gold-2)}
+.hc-score h3{margin:0 0 4px;font-size:22px}
+.hc-score p{margin:0;color:var(--muted)}
+.hc-gaps{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.hc-gaps li{background:rgba(239,83,80,.07);border-inline-start:3px solid #ef5350;border-radius:10px;padding:10px 14px;line-height:1.7}
+.hc-gaps li.u{background:rgba(232,196,122,.07);border-color:var(--gold)}
+.hc-gaps li b{display:block}
+.hc-gaps li a{color:var(--gold-2);font-weight:800}
+@media(max-width:900px){.hc-q{grid-template-columns:1fr}}
+.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px;counter-reset:st}
+.proc div{position:relative;background:var(--glass);border:1px solid var(--border-light);border-radius:var(--r);padding:22px 18px 18px;counter-increment:st}
+.proc div:before{content:counter(st);position:absolute;top:-14px;inset-inline-start:16px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1a1405;font-weight:900}
+.proc b{display:block;margin-bottom:6px;font-size:17px}
+.proc span{color:var(--muted);line-height:1.75;font-size:15px}
+@media(max-width:900px){.proc{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.proc{grid-template-columns:1fr}}
+.faq{max-width:900px;margin:34px auto 0;display:grid;gap:10px}
+.faq details{background:var(--glass);border:1px solid var(--border-light);border-radius:14px;padding:0 18px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:800;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:'+';color:var(--gold-2);font-size:22px;line-height:1}
+.faq details[open] summary:after{content:'−'}
+.faq details p{margin:0 0 16px;color:var(--muted);line-height:1.85}
+.rq{margin-top:56px;border-radius:var(--r);padding:clamp(20px,3vw,34px);background:linear-gradient(160deg,rgba(13,40,52,.95),rgba(8,26,38,.95)) padding-box,linear-gradient(135deg,rgba(232,196,122,.75),rgba(47,211,143,.45)) border-box;border:1px solid transparent}
+.rq-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.rq-h h2{margin:4px 0 0;font-size:clamp(22px,2.4vw,32px)}
+.rq-h small{color:var(--gold-2);font-weight:800}
+.rq dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.rq dl div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px}
+.rq dt{color:var(--muted-2);font-size:13.5px;font-weight:700;margin-bottom:4px}
+.rq dd{margin:0;font-weight:800;line-height:1.7}
+.rq .cta-row{margin-top:18px}
+@media(max-width:900px){.rq dl{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.rq dl{grid-template-columns:1fr}}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.plan div{background:var(--glass);border:1px solid var(--border-light);border-radius:var(--r);padding:22px}
+.plan em{font-style:normal;display:inline-block;font-weight:900;color:#1a1405;background:linear-gradient(135deg,var(--gold),var(--gold-2));border-radius:999px;padding:3px 12px;font-size:14px}
+.plan h4{margin:10px 0 8px;font-size:18px}
+.plan ul{margin:0;padding-inline-start:18px;color:var(--muted);line-height:1.85}
+@media(max-width:900px){.plan{grid-template-columns:1fr}}
+.xm{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,10,16,.72);backdrop-filter:blur(4px)}
+.xm.on{display:flex}
+.xm-b{position:relative;max-width:520px;width:100%;border-radius:20px;padding:30px 26px 24px;text-align:center;background:linear-gradient(160deg,#0d2834,#081a26) padding-box,linear-gradient(135deg,var(--gold),#2fd38f) border-box;border:1px solid transparent;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.xm-b h3{margin:0 0 8px;font-size:24px}
+.xm-b p{margin:0 0 18px;color:var(--muted);line-height:1.8}
+.xm-b .cta-row{justify-content:center}
+.xm-x{position:absolute;top:10px;inset-inline-end:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--text);font-size:20px;cursor:pointer}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);z-index:70;background:#1fa855;color:#fff;font-weight:800;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.on{opacity:1}
 </style>
 </head>
 <body>
@@ -363,6 +445,22 @@ body.pg-contact .wa{display:none}
       <div class="stat"><b data-count="6">6</b><span>قطاعات: مقاولات، صناعة، تجارة، خدمات بترولية…</span></div>
       <div class="stat"><b data-count="5">5</b><span>أنظمة ERP أعمل عليها</span></div>
       <div class="stat"><b data-count="4">4</b><span>أدوات تحليل: Excel · Power BI · Tableau · HTML</span></div>
+    </div>
+    <div class="rq rv" id="rq">
+      <div class="rq-h"><div><small>للمسؤول عن التوظيف · الملخص في 10 ثوانٍ</small><h2>إسلام محمد أحمد — محاسب تكاليف أول ومحلل بيانات مالية</h2></div></div>
+      <dl>
+        <div><dt>الأدوار المناسبة</dt><dd>محاسب تكاليف أول · رئيس / مدير حسابات · محلل مالي FP&amp;A</dd></div>
+        <div><dt>الخبرة</dt><dd>+13 سنة · 6 قطاعات منها المقاولات والصناعة ومحطات الوقود</dd></div>
+        <div><dt>الحالة</dt><dd>إقامة سارية · متاح للانضمام فوراً</dd></div>
+        <div><dt>الموقع</dt><dd>نجران — أقبل الانتقال لأي مدينة في المملكة، أو عن بُعد / هجين</dd></div>
+        <div><dt>الأنظمة والأدوات</dt><dd>5 أنظمة ERP · Excel متقدم · Power BI · Tableau · SQL · Python</dd></div>
+        <div><dt>الامتثال واللغات</dt><dd>الزكاة وضريبة القيمة المضافة (ZATCA) · العربية والإنجليزية</dd></div>
+      </dl>
+      <div class="cta-row">
+        <a class="btn btn-gold cv-dl" href="../cv/Islam_Mohamed_Ahmed_CV.pdf" download>حمّل سيرتي PDF ⬇</a>
+        <a class="btn btn-ghost" id="rqMail" href="mailto:islamzidan92@gmail.com?subject=%D8%AF%D8%B9%D9%88%D8%A9%20%D9%84%D9%85%D9%82%D8%A7%D8%A8%D9%84%D8%A9">أرسل دعوة مقابلة بالبريد</a>
+        <button class="btn btn-ghost" type="button" id="rqCopy">انسخ الملخص</button>
+      </div>
     </div>
     <div class="head" style="margin:56px auto 0"><small>ابدأ من هنا</small><h2>ماذا تريد أن ترى؟</h2></div>
     <div class="go">
@@ -683,6 +781,12 @@ body.pg-contact .wa{display:none}
       <div class="box rv"><span class="chip c-web">المؤهلات</span><h3>الشهادات والتعليم</h3><div class="flow"><span>بكالوريوس تجارة — محاسبة</span><span>دبلوم تحليل البيانات</span><span>MOS Master</span><span>دورة Odoo Business (Odoo 19) — جارية</span></div></div>
       <div class="box rv"><span class="chip c-web">التوفر</span><h3>جاهز للانضمام فوراً</h3><p>إقامة سارية وخبرة عمل داخل المملكة. أقبل العمل في: الرياض، جدة، الدمام، الخبر، الظهران، نجران، أبها، خميس مشيط، الجبيل، ينبع، رأس الخير، رابغ — أو عن بُعد / هجين.</p></div>
     </div>
+    <div class="box rv" style="margin-top:22px"><span class="chip c-web">إذا انضممت إليكم</span><h3>خطتي لأول 90 يوماً</h3>
+      <div class="plan">
+        <div><em>أول 30 يوماً</em><h4>أفهم وأضبط</h4><ul><li>دليل الحسابات ومراكز التكلفة ودورة الإقفال</li><li>مراجعة آخر 3 أشهر والتسويات المفتوحة</li><li>تقرير ملاحظات وأولويات للإدارة المالية</li></ul></div>
+        <div><em>حتى 60 يوماً</em><h4>أحسّن وأسرّع</h4><ul><li>إقفال شهري أسرع بقائمة مهام واضحة</li><li>مطابقة المخزون والبنوك والموردين</li><li>تقرير تكلفة شهري موحد بالانحرافات</li></ul></div>
+        <div><em>حتى 90 يوماً</em><h4>أطوّر وأدعم القرار</h4><ul><li>لوحة مؤشرات للإدارة تتحدث كل شهر</li><li>الفعلي مقابل الموازنة لكل مشروع أو فرع</li><li>توصيات محددة لخفض التكلفة</li></ul></div>
+      </div></div>
     <div class="box rv" style="margin-top:22px"><span class="chip c-web">لكل قطاع رابط</span><h3>شاهد أعمالي في قطاع شركتك</h3>
       <div class="seclinks" id="secLinks">
         <a href="#sec-contracting">المقاولات <button type="button" data-s="contracting">نسخ الرابط</button></a>
@@ -716,6 +820,10 @@ body.pg-contact .wa{display:none}
 
 <footer>إسلام محمد أحمد · محاسب تكاليف أول · محلل بيانات مالية · المملكة العربية السعودية<br>
 <span style="font-size:12.5px">نماذج «قبل» عينات توضيحية لشكل البيانات الخام · لقطات «بعد» من أعمالي</span></footer>
+<div class="mbar" id="mbar"><a class="m1 cv-dl" href="../cv/Islam_Mohamed_Ahmed_CV.pdf" download>حمّل سيرتي PDF ⬇</a><a class="m2 alt" href="#contact">ادعُني لمقابلة</a></div>
+<div class="xm" id="xm" role="dialog" aria-modal="true" aria-labelledby="xmT"><div class="xm-b"><button class="xm-x" type="button" aria-label="إغلاق">×</button><h3 id="xmT">قبل أن تغادر…</h3><p>خذ سيرتي الذاتية معك في ملف واحد، أو أرسل لي تفاصيل الوظيفة وأرد عليك اليوم.</p><div class="cta-row"><a class="btn btn-gold cv-dl" href="../cv/Islam_Mohamed_Ahmed_CV.pdf" download>حمّل سيرتي PDF ⬇</a><a class="btn btn-ghost" href="#contact">ادعُني لمقابلة</a></div></div></div>
+<div class="toast" id="toast" role="status">تم نسخ الملخص ✓</div>
+
 
 <script>
 (function(){
@@ -798,5 +906,25 @@ body.pg-contact .wa{display:none}
 })();
 </script>
 <a class="wa" href="https://wa.me/966535212052" target="_blank" rel="noopener" aria-label="راسلني على واتساب"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg>واتساب</a>
+<script>
+(function(){
+  var c=document.getElementById('rqCopy');if(!c)return;
+  c.addEventListener('click',function(){var r=document.getElementById('rq'),t=r.querySelector('h2').innerText+'\n';Array.prototype.forEach.call(r.querySelectorAll('dl div'),function(d){t+=d.querySelector('dt').innerText+': '+d.querySelector('dd').innerText+'\n'});t+=location.href.split('#')[0];
+    var ok=function(){var o=document.getElementById('toast');o.classList.add('on');setTimeout(function(){o.classList.remove('on')},1800)};
+    try{navigator.clipboard.writeText(t).then(ok,function(){fb(t);ok()})}catch(e){fb(t);ok()}});
+  function fb(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
+})();
+</script>
+<script>
+(function(){
+  var x=document.getElementById('xm');if(!x)return;var t0=Date.now(),k='xm_seen';
+  function seen(){try{return sessionStorage.getItem(k)}catch(e){return 0}}
+  function close(){x.classList.remove('on')}
+  x.addEventListener('click',function(e){if(e.target===x||e.target.closest('.xm-x')||e.target.closest('a'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  if(!(window.matchMedia&&matchMedia('(pointer:fine)').matches))return;
+  document.addEventListener('mouseout',function(e){if(e.relatedTarget||e.clientY>8||seen()||Date.now()-t0<12000||/pg-contact/.test(document.body.className))return;try{sessionStorage.setItem(k,1)}catch(err){}x.classList.add('on')});
+})();
+</script>
 </body>
 </html>
