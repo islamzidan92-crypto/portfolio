@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="I turn scattered Excel files into dashboards that show where the profit is and where it leaks. See real case studies and try the live versions.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Islam Zidan | Cost Analysis & KPI Dashboards">
+<meta property="og:description" content="I turn scattered Excel files into dashboards that show where the profit is and where it leaks. See real case studies and try the live versions.">
+<meta property="og:image" content="https://islamzidan.com/media/og_en.jpg">
+<meta property="og:url" content="https://islamzidan.com/en/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Islam Zidan | Cost Analysis & KPI Dashboards", "url": "https://islamzidan.com/en/", "inLanguage": "en", "image": "https://islamzidan.com/media/og_en.jpg", "telephone": "+966535212052", "areaServed": "Worldwide", "founder": {"@type": "Person", "name": "Islam Zidan"}, "sameAs": ["https://www.linkedin.com/in/islam-mohamed-zidan"]}</script>
+<link rel="alternate" hreflang="ar" href="https://islamzidan.com/">
+<link rel="alternate" hreflang="en" href="https://islamzidan.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://islamzidan.com/">
+<link rel="alternate" hreflang="ar" href="https://islamzidan.com/">
+<link rel="alternate" hreflang="en" href="https://islamzidan.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://islamzidan.com/">
+<link rel="canonical" href="https://islamzidan.com/en/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Islam Zidan | Chief Accountant · Cost Accounting Manager · Financial Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-1:#071824;--bg-2:#0a2a3e;--bg-3:#0d3550;
+  --teal:#0d6b9a;--teal-2:#1287bf;--teal-light:#1aa3e8;
+  --gold:#c9a84c;--gold-2:#e8c47a;
+  --glass:rgba(255,255,255,.06);--glass-2:rgba(255,255,255,.10);
+  --border:rgba(26,163,232,.22);--border-light:rgba(255,255,255,.12);
+  --text:#eef4f8;--muted:#9ec5dc;--muted-2:#7aa9c4;
+  --good:#4caf50;--bad:#ef5350;--r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Cairo',Tahoma,sans-serif;color:var(--text);background:var(--bg-1);line-height:1.8;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.bg-glow{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(900px 520px at 85% -10%,rgba(18,135,191,.28),transparent 60%),
+  radial-gradient(700px 480px at 5% 30%,rgba(201,168,76,.10),transparent 60%),
+  linear-gradient(180deg,var(--bg-1),var(--bg-2) 55%,var(--bg-1))}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(7,24,36,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-light)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.brand i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-style:normal;background:linear-gradient(135deg,var(--teal),var(--teal-light));font-size:16px}
+.links{display:flex;gap:22px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--gold-2)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:700;font-size:16px;min-height:48px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1b1405;box-shadow:0 10px 30px -10px rgba(201,168,76,.6)}
+.btn-ghost{border:1px solid var(--border-light);color:var(--text);background:var(--glass)}
+
+/* hero */
+.hero{padding:64px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.eyebrow{display:inline-block;color:var(--gold-2);font-weight:700;font-size:15px;border:1px solid rgba(201,168,76,.4);padding:4px 14px;border-radius:999px;background:rgba(201,168,76,.08)}
+h1{font-size:clamp(34px,4.6vw,56px);line-height:1.3;margin:18px 0 14px;font-weight:900}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--muted);margin:0 0 26px;max-width:560px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.screen{position:relative;border-radius:22px;padding:10px;background:linear-gradient(160deg,rgba(26,163,232,.35),rgba(201,168,76,.35));box-shadow:0 40px 90px -30px rgba(0,0,0,.7)}
+.screen-in{border-radius:15px;overflow:hidden;background:#000;aspect-ratio:16/9;position:relative}
+.screen video{width:100%;height:100%;object-fit:cover}
+.screen .tag{position:absolute;bottom:14px;right:14px;background:rgba(7,24,36,.85);border:1px solid var(--border);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;color:var(--gold-2)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.25);padding:0;cursor:pointer}
+.dots button.on{background:var(--gold);width:26px;border-radius:99px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:46px}
+.stat{background:var(--glass);border:1px solid var(--border-light);border-radius:var(--r);padding:18px;text-align:center}
+.stat b{display:block;font-size:34px;font-weight:900;color:var(--gold-2);line-height:1.2}
+.stat span{font-size:14px;color:var(--muted)}
+
+/* sections */
+section{padding:70px 0}
+.head{text-align:center;max-width:720px;margin:0 auto 38px}
+.head small{color:var(--gold-2);font-weight:700;font-size:14px;letter-spacing:.5px}
+h2{font-size:clamp(28px,3.4vw,40px);margin:6px 0 10px;font-weight:800;line-height:1.35}
+.head p{color:var(--muted);margin:0;font-size:17px}
+
+/* before/after */
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{font-family:inherit;font-size:15px;font-weight:700;color:var(--muted);background:var(--glass);border:1px solid var(--border-light);padding:9px 20px;border-radius:999px;cursor:pointer;min-height:44px}
+.tabs button.on{color:#1b1405;background:linear-gradient(135deg,var(--gold),var(--gold-2));border-color:transparent}
+.compare{position:relative;max-width:1000px;margin:0 auto;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;border:1px solid var(--border);box-shadow:0 30px 80px -30px rgba(0,0,0,.8);user-select:none;background:#fff}
+.compare img{position:absolute;inset:0;width:100%;height:100%}
+.compare .after{object-fit:cover;background:#071824}
+.compare .before-box{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos,50%));background:#fff}
+.compare .before-box img{object-fit:cover;object-position:top right}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;background:var(--gold);transform:translateX(-50%);pointer-events:none}
+.compare .knob{position:absolute;top:50%;left:var(--pos,50%);transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--gold);color:#1b1405;display:grid;place-items:center;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.5);pointer-events:none}
+.compare .lbl{position:absolute;top:14px;padding:4px 14px;border-radius:999px;font-weight:800;font-size:14px}
+.lbl.b{right:14px;background:#c62828;color:#fff}
+.lbl.a{left:14px;background:var(--teal);color:#fff}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-cap{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1000px;margin:18px auto 0;font-size:15px;color:var(--muted)}
+.ba-cap div{background:var(--glass);border:1px solid var(--border-light);border-radius:14px;padding:14px 18px}
+.ba-cap strong{color:var(--text)}
+
+.ba-tabs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin-bottom:10px}
+.ba-tabs button{scroll-snap-align:start;flex:none;font-family:inherit;font-weight:800;font-size:15px;color:var(--muted);background:var(--glass);border:1px solid var(--border-light);padding:10px 18px;border-radius:14px;cursor:pointer;min-height:48px;text-align:right}
+.ba-tabs button small{display:block;font-size:12px;font-weight:700;color:var(--muted-2)}
+.ba-tabs button.on{color:#1b1405;background:linear-gradient(135deg,var(--gold),var(--gold-2));border-color:transparent}
+.ba-tabs button.on small{color:#4a3a10}
+.ba-stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+.ba-stage .compare{max-width:none;margin:0}
+.compare .before-box,.compare .bar,.compare .knob{transition:none}
+.compare.anim .before-box,.compare.anim .bar,.compare.anim .knob{transition:clip-path 2.6s cubic-bezier(.65,0,.35,1),left 2.6s cubic-bezier(.65,0,.35,1)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.steps span{text-align:center;font-size:13.5px;font-weight:800;padding:8px 6px;border-radius:10px;background:var(--glass);border:1px solid var(--border-light);color:var(--muted);transition:all .4s}
+.steps span.on{background:rgba(201,168,76,.18);border-color:var(--gold);color:var(--gold-2)}
+.ba-info{background:var(--glass);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+.ba-info h3{font-size:24px;margin:8px 0 4px}
+.muted{color:var(--muted);margin:0 0 12px}
+.changes{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}
+.changes li{background:rgba(255,255,255,.04);border:1px solid var(--border-light);border-radius:12px;padding:10px 12px;font-size:15px;opacity:0;transform:translateX(-10px);transition:all .5s}
+.changes li.in{opacity:1;transform:none}
+.changes li b{color:var(--gold-2)}
+.tiny{font-size:12.5px;color:var(--muted-2);margin:14px 0 0}
+@media(max-width:900px){.ba-stage{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cases{display:grid;gap:16px}
+.case{background:var(--glass);border:1px solid var(--border);border-radius:22px;overflow:hidden;transition:border-color .3s}
+.case[open]{border-color:rgba(201,168,76,.6);background:linear-gradient(135deg,rgba(13,107,154,.16),rgba(201,168,76,.06))}
+.case summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:18px 22px;flex-wrap:wrap}
+.case summary::-webkit-details-marker{display:none}
+.cs-l{flex:1 1 280px}.cs-l h3{margin:6px 0 0;font-size:21px}
+.cs-big{display:flex;align-items:center;gap:12px;flex:0 1 420px}
+.cs-big b{font-size:34px;font-weight:900;color:var(--gold-2);white-space:nowrap;direction:ltr}
+.cs-big span{font-size:14px;color:var(--muted);line-height:1.5}
+.cs-arr{font-style:normal;font-size:24px;color:var(--gold-2);transition:transform .3s}
+.case[open] .cs-arr{transform:rotate(180deg)}
+.cs-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:0 22px 22px}
+.cs-media{grid-column:1/-1;border-radius:16px;overflow:hidden;border:1px solid var(--border-light);aspect-ratio:16/7;background:#000}
+.cs-media video,.cs-media img{width:100%;height:100%;object-fit:cover}
+.cs-body h4{margin:0 0 6px;color:var(--gold-2);font-size:16px}
+.cs-text p{margin:0 0 14px;color:var(--muted)}
+.cstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.cstat{background:rgba(7,24,36,.55);border:1px solid var(--border-light);border-radius:14px;padding:10px 12px}
+.cstat span{display:block;font-size:13px;color:var(--muted)}.cstat b{display:block;font-size:20px;font-weight:900;color:#fff;unicode-bidi:plaintext;text-align:right}
+.cstat small{display:block;font-size:12.5px;color:var(--muted-2);line-height:1.5}
+.cs-why{background:rgba(201,168,76,.10);border:1px solid rgba(201,168,76,.35);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:15px}
+@media(max-width:900px){.cs-body{grid-template-columns:1fr}.cs-big b{font-size:28px}}
+.me{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.me img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.45);background:#fff}
+.me div b{display:block;font-size:20px}.me div span{color:var(--muted);font-size:14.5px}
+.final .avatar{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--gold);margin:0 auto 14px;display:block;background:#fff}
+.reqf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin:22px auto 0;text-align:right}
+.reqf label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14.5px;color:#d0e8f5}
+.reqf input,.reqf select,.reqf textarea{font-family:inherit;font-size:16px;background:rgba(7,24,36,.6);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:12px;padding:10px 12px;min-height:46px}
+.reqf textarea{min-height:96px;resize:vertical}.reqf .full{grid-column:1/-1}
+.reqf input:focus,.reqf select:focus,.reqf textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+@media(max-width:700px){.reqf{grid-template-columns:1fr}}
+/* works */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:var(--glass);border:1px solid var(--border-light);border-radius:var(--r);overflow:hidden;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(201,168,76,.5)}
+.card .media{aspect-ratio:16/9;background:#000;overflow:hidden}
+.card .media video,.card .media img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:18px 20px 20px}
+.chip{display:inline-block;font-size:12.5px;font-weight:800;padding:2px 12px;border-radius:999px;margin-bottom:6px}
+.c-tab{background:rgba(232,116,26,.15);color:#f5a25d}.c-pbi{background:rgba(242,200,17,.14);color:#f2c811}
+.c-xl{background:rgba(76,175,80,.15);color:#7bd17f}.c-web{background:rgba(26,163,232,.15);color:#6cc6f5}
+.card h3{margin:2px 0 6px;font-size:20px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.cbtns{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.btn.sm{padding:8px 16px;min-height:44px;font-size:15px}
+.live-note{font-size:13px;color:var(--muted-2)}
+
+/* products */
+.prod{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;background:linear-gradient(135deg,rgba(13,107,154,.18),rgba(201,168,76,.08));border:1px solid var(--border);border-radius:24px;padding:28px;margin-bottom:22px}
+.prod img{border-radius:14px;border:1px solid var(--border-light)}
+.prod h3{font-size:26px;margin:4px 0 8px}
+.prod p{color:var(--muted);margin:0 0 12px}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15.5px}
+.ticks li::before{content:"✓";color:var(--gold-2);font-weight:900;margin-left:8px}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.mini .box{background:var(--glass);border:1px solid var(--border-light);border-radius:var(--r);padding:24px}
+.mini h3{margin:6px 0;font-size:21px}
+.mini p{margin:0 0 10px;color:var(--muted);font-size:15.5px}
+.flow{display:flex;flex-wrap:wrap;gap:6px}
+.flow span{font-size:12.5px;padding:3px 10px;border-radius:8px;background:rgba(26,163,232,.12);color:#9fd6f5}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.sk{background:var(--glass);border:1px solid var(--border-light);border-radius:var(--r);padding:24px}
+.sk h3{margin:0 0 14px;font-size:20px;display:flex;align-items:center;gap:10px}
+.sk h3 i{font-style:normal;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(201,168,76,.14);color:var(--gold-2);font-size:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:14px;padding:5px 12px;border-radius:10px;background:var(--glass-2);border:1px solid var(--border-light)}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pk{background:var(--glass);border:1px solid var(--border-light);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:12px}
+.pk.hot{border:2px solid var(--gold);background:linear-gradient(180deg,rgba(201,168,76,.10),var(--glass))}
+.pk h3{margin:0;font-size:22px}
+.pk .when{font-size:14px;color:var(--gold-2);font-weight:700}
+.pk ul{margin:0;padding:0 18px 0 0;color:var(--muted);font-size:15.5px}
+.pk .price{margin-top:auto;padding-top:12px;border-top:1px solid var(--border-light);font-weight:800;color:var(--text)}
+
+/* final cta */
+.final{text-align:center;background:linear-gradient(135deg,var(--bg-3),var(--teal));border:1px solid rgba(201,168,76,.45);border-radius:28px;padding:54px 26px}
+.final h2{margin-top:0}
+.final p{color:#d0e8f5;max-width:640px;margin:0 auto 24px;font-size:18px}
+.final .cta-row{justify-content:center}
+footer{text-align:center;color:var(--muted-2);font-size:14px;padding:30px 0 40px}
+
+/* pages */
+.page{display:none;min-height:calc(100vh - 66px);scroll-margin-top:140px}
+.page.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.links a{padding:6px 2px;border-bottom:2px solid transparent}
+.links a.on{color:var(--gold-2);border-bottom-color:var(--gold)}
+.next{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:44px}
+.go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.go a{background:var(--glass);border:1px solid var(--border-light);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:4px;transition:transform .2s,border-color .2s}
+.go a:hover{transform:translateY(-3px);border-color:var(--gold)}
+.go b{font-size:18px}.go span{color:var(--muted);font-size:14.5px}
+.go em{font-style:normal;color:var(--gold-2);font-size:22px}
+.rot{display:inline-block;color:var(--gold-2);border-bottom:3px solid rgba(201,168,76,.5);transition:opacity .35s,transform .35s}
+.rot.out{opacity:0;transform:translateY(-10px)}
+.card{position:relative}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(201,168,76,.13),transparent 45%);opacity:0;transition:opacity .3s}
+.card:hover::after{opacity:1}
+.card.hide{display:none}
+#secF{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#secF button{font-family:inherit;font-weight:800;font-size:14.5px;color:var(--muted);background:var(--glass);border:1px solid var(--border-light);padding:8px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+#secF button.on{color:#1b1405;background:linear-gradient(135deg,var(--gold),var(--gold-2));border-color:transparent}
+.quiz{background:linear-gradient(135deg,rgba(13,107,154,.22),rgba(201,168,76,.10));border:1px solid var(--border);border-radius:22px;padding:24px;margin-bottom:26px}
+.qhead{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}.qhead b{font-size:22px}.qhead span{color:var(--muted)}
+.qstep{display:none}.qstep.on{display:block;animation:fade .4s}
+.qstep p{font-size:18px;font-weight:700;margin:6px 0 12px}
+.qopts{display:flex;flex-wrap:wrap;gap:10px}
+.qopts button{font-family:inherit;font-weight:700;font-size:15px;color:var(--text);background:var(--glass-2);border:1px solid var(--border-light);border-radius:12px;padding:10px 16px;cursor:pointer;min-height:46px;transition:all .2s}
+.qopts button:hover{border-color:var(--gold);transform:translateY(-2px)}
+.qres{display:none}.qres.on{display:block;animation:fade .4s}
+.qres h3{font-size:22px;margin:4px 0;color:var(--gold-2)}.qres p{color:var(--muted);margin:0 0 14px}
+.wa{position:fixed;bottom:18px;left:18px;z-index:30;display:flex;align-items:center;gap:8px;background:#1fa855;color:#fff;font-weight:800;border-radius:999px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.45);min-height:48px}
+.wa:hover{transform:translateY(-2px)}
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  .hero-grid,.prod{grid-template-columns:1fr}
+  .grid,.mini,.skills,.svc,.ba-cap{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:18px;padding-bottom:6px;white-space:nowrap}
+  .go{grid-template-columns:1fr}
+}
+
+/* ===== theme v2: full-width + navy/emerald/gold gradients ===== */
+:root{--teal:#0f8a5f;--teal-2:#14a873;--teal-light:#2fd38f;--emerald:#14a873;--border:rgba(47,211,143,.28);--muted:#a9d1c3;--muted-2:#86b3a3;--glass:rgba(255,255,255,.055);--glass-2:rgba(255,255,255,.09)}
+.wrap{max-width:none;width:100%;padding:0 clamp(16px,3.2vw,64px)}
+@media(min-width:1900px){html{zoom:1.12}}
+@media(min-width:2500px){html{zoom:1.32}}
+.bg-glow{background:radial-gradient(60vw 45vw at 85% -10%,rgba(20,168,115,.30),transparent 60%),radial-gradient(50vw 40vw at 0% 35%,rgba(201,168,76,.16),transparent 62%),radial-gradient(55vw 45vw at 60% 110%,rgba(15,138,95,.22),transparent 60%),linear-gradient(160deg,#061521 0%,#08243a 45%,#061a22 100%);background-size:140% 140%;animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{0%{background-position:0% 0%}100%{background-position:100% 60%}}
+@media (prefers-reduced-motion:reduce){.bg-glow{animation:none}}
+nav{background:rgba(6,21,33,.72);border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(47,211,143,.55),rgba(201,168,76,.6),transparent) 1}
+.brand i{background:linear-gradient(135deg,#0f8a5f,#2fd38f)}
+h2{background:linear-gradient(90deg,#ffffff 0%,#bff0dc 45%,#e8c47a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{background:linear-gradient(90deg,#2fd38f,#e8c47a 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card,.stat,.sk,.pk,.mini .box,.ba-info,.case,.quiz,.go a,.prod{border:1px solid transparent!important;background:linear-gradient(160deg,rgba(13,40,52,.92),rgba(8,26,38,.92)) padding-box,linear-gradient(135deg,rgba(47,211,143,.55),rgba(201,168,76,.45) 55%,rgba(255,255,255,.08)) border-box!important}
+.pk.hot,.case[open]{background:linear-gradient(160deg,rgba(15,60,58,.95),rgba(10,32,44,.95)) padding-box,linear-gradient(135deg,#2fd38f,#e8c47a) border-box!important}
+.card:hover,.go a:hover{box-shadow:0 18px 50px -18px rgba(47,211,143,.45)}
+.btn-ghost{background:rgba(20,168,115,.10);border-color:rgba(47,211,143,.45)}
+.screen{background:linear-gradient(160deg,rgba(47,211,143,.6),rgba(201,168,76,.6))}
+.final{background:linear-gradient(135deg,#0a3a3a 0%,#0f6b55 45%,#7a6424 120%)!important;border-color:rgba(232,196,122,.55)!important}
+.ch.on,#secF button.on,.tabs button.on,.ba-tabs button.on{background:linear-gradient(135deg,#c9a84c,#e8c47a)}
+.chip.c-web{background:rgba(47,211,143,.14);color:#7fe3b8}
+#works .grid,.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.svc{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.skills{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.mini{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.go{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.head{max-width:min(900px,100%)}
+.compare{max-width:none}
+.ba-cap{max-width:none}
+
+/* ===== v3 (28-11): موبايل + ثقة + أرقام + قرار + قطاعات ===== */
+html,body{overflow-x:hidden}
+.links{scrollbar-width:none;-ms-overflow-style:none}.links::-webkit-scrollbar{display:none}
+.h1-sub{font-size:.62em;color:var(--gold-2);-webkit-text-fill-color:var(--gold-2)}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.proof div{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(232,196,122,.35)}
+.proof b{display:block;font-size:24px;font-weight:900;color:var(--gold-2);line-height:1.2}
+.proof span{display:block;font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:4px}
+.cs-dec{margin:10px 0 0;padding:11px 14px;border-radius:12px;background:rgba(47,211,143,.10);border-inline-start:4px solid #2fd38f;font-size:15px}
+.cs-dec b{color:#7fe3b8}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 4px}
+.trust span{font-size:13.5px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.secret{max-width:760px;margin:12px auto 0;font-size:14.5px;padding:11px 14px;border-radius:12px;background:rgba(0,0,0,.18);border:1px solid rgba(232,196,122,.35)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.secb{margin:0 0 16px;padding:12px 16px;border-radius:12px;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.45);color:var(--gold-2);font-weight:700}
+.seclinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:12px}
+.seclinks a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--border);font-weight:700}
+.seclinks button{font:inherit;font-size:12.5px;padding:5px 10px;border-radius:8px;border:1px solid rgba(232,196,122,.5);background:transparent;color:var(--gold-2);cursor:pointer}
+body.pg-contact .wa{display:none}
+.tool-vid{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border-light);background:#000;align-self:center}.tool-vid video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}.tool-vid span{position:absolute;top:10px;right:10px;font-size:13px;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(201,168,76,.92);color:#111;pointer-events:none}
+.cs-media{width:80%;max-width:980px;margin:0 auto;aspect-ratio:16/9}.cs-media video{width:100%;height:100%;object-fit:contain;background:#000}
+@media(max-width:900px){.cs-media{width:100%}}
+@media(max-width:900px){
+  .proof{grid-template-columns:1fr;gap:8px}.proof div{display:flex;align-items:center;gap:12px}.proof b{font-size:20px;min-width:128px;white-space:nowrap}.proof span{margin:0}
+  .wa{width:52px;height:52px;padding:0;justify-content:center;font-size:0;gap:0;left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  .wa svg{width:24px;height:24px}
+  body{padding-bottom:76px}
+  .page .next{padding-bottom:10px}
+}
+
+.nav-act{display:flex;align-items:center}
+.lang-sw{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:42px;padding:0 12px;border-radius:12px;border:1px solid rgba(232,196,122,.6);color:var(--gold-2);font-weight:900;font-size:15px;margin-inline-end:10px}.lang-sw:hover{background:rgba(232,196,122,.12)}
+/* ===== v4: conversion ===== */
+.mbar{display:none}
+@media(max-width:900px){
+  .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(6,20,30,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(232,196,122,.35)}
+  .mbar a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;font-weight:900;font-size:15.5px}
+  .mbar .m1{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1a1405}
+  .mbar .m2{flex:0 0 auto;padding:0 18px;background:#1fa855;color:#fff}
+  .mbar .m2.alt{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:var(--text)}
+  body{padding-bottom:78px}
+  .wa{display:none!important}
+  body.pg-contact .mbar{display:none}
+  body.pg-contact{padding-bottom:0}
+}
+.hc{margin-top:56px;border-radius:var(--r);padding:clamp(20px,3vw,36px);background:linear-gradient(160deg,rgba(13,40,52,.95),rgba(8,26,38,.95)) padding-box,linear-gradient(135deg,rgba(232,196,122,.75),rgba(47,211,143,.45)) border-box;border:1px solid transparent}
+.hc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.hc-top h2{margin:6px 0 4px;font-size:clamp(24px,2.6vw,36px)}
+.hc-top p{margin:0;color:var(--muted)}
+.hc-top small{color:var(--gold-2);font-weight:800}
+.hc-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;min-width:180px;flex:0 1 260px}
+.hc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal-light),var(--gold));transition:width .35s}
+.hc-q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hc-i{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.hc-i p{margin:0;font-weight:700;line-height:1.7}
+.hc-i .o{display:flex;gap:8px;flex-wrap:wrap}
+.hc-i button{flex:1;min-height:42px;min-width:84px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:transparent;color:var(--text);font:inherit;font-weight:800;cursor:pointer}
+.hc-i button:hover{border-color:var(--gold)}
+.hc-i button.on[data-v="2"]{background:rgba(47,211,143,.18);border-color:#2fd38f}
+.hc-i button.on[data-v="1"]{background:rgba(232,196,122,.16);border-color:var(--gold)}
+.hc-i button.on[data-v="0"]{background:rgba(239,83,80,.16);border-color:#ef5350}
+.hc-r{display:none;margin-top:20px;padding-top:20px;border-top:1px dashed rgba(255,255,255,.18)}
+.hc-r.on{display:block}
+.hc-score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hc-score b{font-size:clamp(40px,5vw,60px);line-height:1;color:var(--gold-2)}
+.hc-score h3{margin:0 0 4px;font-size:22px}
+.hc-score p{margin:0;color:var(--muted)}
+.hc-gaps{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.hc-gaps li{background:rgba(239,83,80,.07);border-inline-start:3px solid #ef5350;border-radius:10px;padding:10px 14px;line-height:1.7}
+.hc-gaps li.u{background:rgba(232,196,122,.07);border-color:var(--gold)}
+.hc-gaps li b{display:block}
+.hc-gaps li a{color:var(--gold-2);font-weight:800}
+@media(max-width:900px){.hc-q{grid-template-columns:1fr}}
+.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px;counter-reset:st}
+.proc div{position:relative;background:var(--glass);border:1px solid var(--border-light);border-radius:var(--r);padding:22px 18px 18px;counter-increment:st}
+.proc div:before{content:counter(st);position:absolute;top:-14px;inset-inline-start:16px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1a1405;font-weight:900}
+.proc b{display:block;margin-bottom:6px;font-size:17px}
+.proc span{color:var(--muted);line-height:1.75;font-size:15px}
+@media(max-width:900px){.proc{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.proc{grid-template-columns:1fr}}
+.faq{max-width:900px;margin:34px auto 0;display:grid;gap:10px}
+.faq details{background:var(--glass);border:1px solid var(--border-light);border-radius:14px;padding:0 18px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:800;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:'+';color:var(--gold-2);font-size:22px;line-height:1}
+.faq details[open] summary:after{content:'−'}
+.faq details p{margin:0 0 16px;color:var(--muted);line-height:1.85}
+.rq{margin-top:56px;border-radius:var(--r);padding:clamp(20px,3vw,34px);background:linear-gradient(160deg,rgba(13,40,52,.95),rgba(8,26,38,.95)) padding-box,linear-gradient(135deg,rgba(232,196,122,.75),rgba(47,211,143,.45)) border-box;border:1px solid transparent}
+.rq-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.rq-h h2{margin:4px 0 0;font-size:clamp(22px,2.4vw,32px)}
+.rq-h small{color:var(--gold-2);font-weight:800}
+.rq dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.rq dl div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px}
+.rq dt{color:var(--muted-2);font-size:13.5px;font-weight:700;margin-bottom:4px}
+.rq dd{margin:0;font-weight:800;line-height:1.7}
+.rq .cta-row{margin-top:18px}
+@media(max-width:900px){.rq dl{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.rq dl{grid-template-columns:1fr}}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.plan div{background:var(--glass);border:1px solid var(--border-light);border-radius:var(--r);padding:22px}
+.plan em{font-style:normal;display:inline-block;font-weight:900;color:#1a1405;background:linear-gradient(135deg,var(--gold),var(--gold-2));border-radius:999px;padding:3px 12px;font-size:14px}
+.plan h4{margin:10px 0 8px;font-size:18px}
+.plan ul{margin:0;padding-inline-start:18px;color:var(--muted);line-height:1.85}
+@media(max-width:900px){.plan{grid-template-columns:1fr}}
+.xm{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,10,16,.72);backdrop-filter:blur(4px)}
+.xm.on{display:flex}
+.xm-b{position:relative;max-width:520px;width:100%;border-radius:20px;padding:30px 26px 24px;text-align:center;background:linear-gradient(160deg,#0d2834,#081a26) padding-box,linear-gradient(135deg,var(--gold),#2fd38f) border-box;border:1px solid transparent;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.xm-b h3{margin:0 0 8px;font-size:24px}
+.xm-b p{margin:0 0 18px;color:var(--muted);line-height:1.8}
+.xm-b .cta-row{justify-content:center}
+.xm-x{position:absolute;top:10px;inset-inline-end:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--text);font-size:20px;cursor:pointer}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);z-index:70;background:#1fa855;color:#fff;font-weight:800;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.on{opacity:1}
+html[lang=en] .links{gap:16px}html[lang=en] .links a{font-size:14.5px}html[lang=en] h1{font-size:clamp(34px,4.4vw,60px);line-height:1.15}html[lang=en] .wa{left:auto;right:18px}@media(max-width:900px){html[lang=en] .wa{right:12px}}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#home"><i>I</i>Islam Zidan</a>
+    <div class="links" id="links">
+      <a href="#home">Home</a><a href="#ba">Before & After</a><a href="#works">My Work</a><a href="#cases">Case Studies</a><a href="#tools">Tools I Built</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#contact">Contact</a>
+    </div>
+    <div class="nav-act"><a class="lang-sw" href="../" data-to="../">ع</a><a class="btn btn-gold" href="#contact" style="padding:9px 18px;min-height:42px;font-size:15px">Free analysis</a></div>
+  </div>
+</nav>
+
+<div class="page" id="home">
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="me"><img src="../media/me.jpg" alt="Photo of Islam Zidan"><div><b>Islam Zidan</b><span>13+ years of experience · Saudi Arabia</span></div></div>
+      <span class="eyebrow">Chief Accountant · Cost Accounting Manager · Financial Analyst</span>
+      <h1>Your numbers know <span class="rot" id="rot">where the money leaks</span><br><em>I make them tell you.</em></h1>
+      <p class="lead">13+ years between journal entries, costing and management decisions. I turn scattered Excel files into clear dashboards that show you where the profit is, where it leaks, and what to do now.</p>
+      <div class="proof rv in"><div><b><bdi>6.2</bdi> M SAR</b><span>of fuel sales analyzed — revealing that expenses consume 82% of gross profit</span></div><div><b><bdi>50,212</bdi> SAR</b><span>negative inventory uncovered at a fuel station & market complex</span></div><div><b><bdi>+786%</bdi></b><span>spike in abandoned calls surfaced within a single month</span></div></div>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#ba">See the difference yourself →</a>
+        <a class="btn btn-ghost" href="#works">My Work</a>
+      </div>
+      <p class="tiny" style="margin-top:12px">✓ Reply within 24 hours · ✓ Full confidentiality, NDA on request · ✓ I work remotely with any company · <a href="#hc" id="hcGo" style="color:var(--gold-2);font-weight:800">Check your numbers in 60 seconds →</a></p>
+    </div>
+    <div>
+      <div class="screen">
+        <div class="screen-in">
+          <video id="heroVid" src="../media/pbi_alerts.mp4" poster="../media/pbi_alerts.jpg" autoplay muted loop playsinline aria-label="Clips from dashboards I designed"></video>
+          <span class="tag" id="heroTag">Power BI · Fuel station & hypermarket complex</span>
+        </div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats rv">
+      <div class="stat"><b data-count="13" data-pre="+">+13</b><span>years in accounting and costing</span></div>
+      <div class="stat"><b data-count="6">6</b><span>sectors: contracting, manufacturing, trading, petroleum services…</span></div>
+      <div class="stat"><b data-count="5">5</b><span>ERP systems I work with</span></div>
+      <div class="stat"><b data-count="4">4</b><span>analytics tools: Excel · Power BI · Tableau · HTML</span></div>
+    </div>
+    <div class="head" style="margin:56px auto 0"><small>Start here</small><h2>What would you like to see?</h2></div>
+    <div class="go">
+      <a href="#cases"><em>★</em><b>Case Studies</b><span>7 real projects: challenge, solution and numbers</span></a>
+      <a href="#ba"><em>⇆</em><b>Before & After</b><span>Drag the slider and watch a messy Excel file become a dashboard</span></a>
+      <a href="#works"><em>▶</em><b>My Work</b><span>6 dashboards with video and a live version you can try</span></a>
+      <a href="#tools"><em>⚒</em><b>Tools I Built</b><span>Mutabiq, the Invoice Converter, the VAT Return Builder, and 3 full management systems to try yourself</span></a>
+      <a href="#skills"><em>∑</em><b>Skills</b><span>Accounting & costing, data analysis, and systems</span></a>
+      <a href="#services"><em>◆</em><b>Services</b><span>3 clear packages with fixed delivery times</span></a>
+      <a href="#contact"><em>✉</em><b>Free analysis</b><span>Try me on one question from your data</span></a>
+    </div>
+    <div class="rq rv" id="who">
+      <div class="rq-h"><div><small>About me</small><h2>Who is Islam Zidan?</h2></div></div>
+      <p style="margin:0 0 16px;color:var(--muted);line-height:1.9;font-size:17px">“Islam Zidan” is the name I use for my services and tools. My name on my CV and official documents is <b style="color:var(--text)">Islam Mohamed Ahmed</b>. A Chief Accountant, Cost Accounting Manager and Financial Analyst working in Saudi Arabia, I turn company numbers into clear decisions.</p>
+      <dl>
+        <div><dt>Full name</dt><dd>Islam Mohamed Ahmed</dd></div>
+        <div><dt>Current role</dt><dd>Chief Accountant & Financial Analyst at a multi-branch trading company · Najran, since 2024</dd></div>
+        <div><dt>Experience</dt><dd>13+ years across 6 sectors: contracting, manufacturing, trading & retail, fuel stations and petroleum services</dd></div>
+        <div><dt>Specialty</dt><dd>Cost accounting, preparing and analyzing financial statements, budgets and variances, Zakat & VAT (ZATCA)</dd></div>
+        <div><dt>Tools</dt><dd>5 ERP systems · Advanced Excel · Power BI · Tableau · SQL · Python</dd></div>
+        <div><dt>Qualifications</dt><dd>B.Com in Accounting · Data Analysis Diploma · MOS Master</dd></div>
+      </dl>
+      <div class="cta-row"><a class="btn btn-gold" href="#contact">Request a free analysis →</a><a class="btn btn-ghost" href="../hire/en/">Hiring full-time? See my professional profile →</a></div>
+    </div>
+    <div class="hc rv" id="hc">
+      <div class="hc-top"><div><small>Free check · 60 seconds</small><h2>Can your numbers see where the money is leaking?</h2><p>6 quick questions that reveal the weak spots in your company's numbers, with the right fix for each one.</p></div><div class="hc-bar" aria-hidden="true"><i id="hcBar"></i></div></div>
+      <div class="hc-q" id="hcQ">
+        <div class="hc-i"><p>Do you know the net profit of each branch, project or product separately?</p><div class="o"><button data-v="2">Yes</button><button data-v="1">Not sure</button><button data-v="0">No</button></div></div>
+        <div class="hc-i"><p>Do you get the month's reports within 7 days of month-end?</p><div class="o"><button data-v="2">Yes</button><button data-v="1">Not sure</button><button data-v="0">No</button></div></div>
+        <div class="hc-i"><p>Does the inventory balance in the system match the physical count?</p><div class="o"><button data-v="2">Yes</button><button data-v="1">Not sure</button><button data-v="0">No</button></div></div>
+        <div class="hc-i"><p>Do you compare actual expenses with the budget every month?</p><div class="o"><button data-v="2">Yes</button><button data-v="1">Not sure</button><button data-v="0">No</button></div></div>
+        <div class="hc-i"><p>Do you see your key KPIs in one dashboard without compiling files manually?</p><div class="o"><button data-v="2">Yes</button><button data-v="1">Not sure</button><button data-v="0">No</button></div></div>
+        <div class="hc-i"><p>Is your VAT return prepared without many manual adjustments?</p><div class="o"><button data-v="2">Yes</button><button data-v="1">Not sure</button><button data-v="0">No</button></div></div>
+      </div>
+      <div class="hc-r" id="hcR"></div>
+    </div>
+  </div>
+</header>
+</div>
+
+<section class="page" id="ba">
+  <div class="wrap">
+    <div class="head rv">
+      <small>Before & After</small>
+      <h2>Pick a project… and press “Run the transformation”</h2>
+      <p>On the right: data as it usually arrives. On the left: the same kind of data after my work. Drag the line yourself, or let the button run the transformation for you.</p>
+    </div>
+    <div class="ba-tabs" id="baTabs" role="tablist"></div>
+    <div class="ba-stage rv">
+      <div>
+        <div class="compare" id="cmp" style="--pos:50%">
+          <img class="after" id="aImg" alt="After: the dashboard">
+          <div class="before-box"><img id="bImg" alt="Before: the raw data"></div>
+          <div class="bar"></div><div class="knob">⇆</div>
+          <span class="lbl b">Before</span><span class="lbl a">After</span>
+          <input type="range" min="0" max="100" value="100" id="rng" aria-label="Slide to compare before and after">
+        </div>
+        <div class="steps" id="steps"><span>1 Receive the data</span><span>2 Clean & standardize</span><span>3 Build the KPIs</span><span>4 A clear decision</span></div>
+      </div>
+      <aside class="ba-info">
+        <span class="chip c-web" id="baTool"></span>
+        <h3 id="baTitle"></h3>
+        <p id="baBefore" class="muted"></p>
+        <ul class="changes" id="baChanges"></ul>
+        <div class="cta-row">
+          <button class="btn btn-gold" id="play">▶ Run the transformation</button>
+          <a class="btn btn-ghost" id="baLive">Open the live version</a>
+        </div>
+        <p class="tiny">“Before” images are illustrative samples with fictitious data; “After” images come from the live demo versions.</p>
+      </aside>
+    </div>
+    <div class="next"><a class="btn btn-ghost" href="#home">← Home</a><a class="btn btn-gold" href="#works">Next: My Work →</a></div>
+  </div>
+</section>
+
+<section class="page" id="works">
+  <div class="wrap">
+    <div class="head rv">
+      <small>My Work</small>
+      <h2>Dashboards I designed myself… watch them or try them</h2>
+      <p>Each dashboard comes with a video of the original work and a live version you can click and filter yourself, using fictitious data.</p>
+    </div>
+    <div class="secb" id="secB" hidden></div>
+    <div class="tabs" id="secF" style="margin-bottom:22px"><button class="on" data-f="all">All</button><button data-f="contracting">Contracting</button><button data-f="fuel">Fuel stations</button><button data-f="retail">Trading & retail</button><button data-f="factory">Manufacturing</button><button data-f="services">Services</button></div>
+    <div class="grid">
+      <article class="card rv" data-sec="fuel retail">
+        <div class="media"><video src="../media/pbi_alerts.mp4" poster="../media/pbi_alerts.jpg" autoplay muted loop playsinline aria-label="Fuel station & hypermarket complex analytics system"></video></div>
+        <div class="body"><span class="chip c-pbi">Power BI</span><h3>Fuel station & hypermarket complex analytics system</h3><p>Overview by cost center, suppliers, negative and slow-moving stock, loss-making sales, and reorder levels — plus an alerts panel that explains the cause of each issue and suggests a fix.</p>
+          <div class="cbtns"><a class="btn btn-gold sm" href="../live/complex.html">Try it yourself →</a><span class="live-note">Live version with fictitious data</span></div></div>
+      </article>
+      <article class="card rv" data-sec="contracting">
+        <div class="media"><video src="../media/contracting.mp4" poster="../media/contracting.jpg" autoplay muted loop playsinline aria-label="Projects & budget dashboard for contracting"></video></div>
+        <div class="body"><span class="chip c-web">Interactive HTML</span><h3>Projects & budget dashboard for contracting</h3><p>Revenue, expenses and net profit per project, budget consumption, a detailed report, and a forecast for the coming months.</p>
+          <div class="cbtns"><a class="btn btn-gold sm" href="../live/contracting.html">Try it yourself →</a><span class="live-note">Live version with fictitious data</span></div></div>
+      </article>
+      <article class="card rv" data-sec="fuel">
+        <div class="media"><video src="../media/fuel.mp4" poster="../media/after_fuel.jpg" autoplay muted loop playsinline aria-label="Financial analysis of a fuel station"></video></div>
+        <div class="body"><span class="chip c-tab">Tableau</span><h3>Financial analysis of a fuel station</h3><p>Purchases, sales and profit by fuel type and by month, profit by customer, and fuel shortage. Clicking any element filters the whole dashboard.</p>
+          <div class="cbtns"><a class="btn btn-gold sm" href="../live/fuel.html">Try it yourself →</a><span class="live-note">Live version with fictitious data</span></div></div>
+      </article>
+      <article class="card rv" data-sec="factory retail">
+        <div class="media"><video src="../media/factory.mp4" poster="../media/factory.jpg" autoplay muted loop playsinline aria-label="Industrial branches dashboard"></video></div>
+        <div class="body"><span class="chip c-web">Interactive HTML</span><h3>Industrial branches dashboard (packaging · plastics · metals)</h3><p>Income statement and branch comparison, actual vs. standard unit cost and variances, BOM material cost per product, operating hours and capacity utilization.</p>
+          <div class="cbtns"><a class="btn btn-gold sm" href="../live/factory.html">Try it yourself →</a><span class="live-note">Live version with fictitious data</span></div></div>
+      </article>
+      <article class="card rv" data-sec="services">
+        <div class="media"><video src="../media/callcenter.mp4" poster="../media/after_callcenter.jpg" autoplay muted loop playsinline aria-label="Call center performance dashboard"></video></div>
+        <div class="body"><span class="chip c-pbi">Power BI</span><h3>Call center performance dashboard</h3><p>Forecast, incoming and answered calls, abandoned calls and their change, and average response time per agent and per project.</p>
+          <div class="cbtns"><a class="btn btn-gold sm" href="../live/callcenter.html">Try it yourself →</a><span class="live-note">Live version with fictitious data</span></div></div>
+      </article>
+      <article class="card rv" data-sec="retail">
+        <div class="media"><video src="../media/sales.mp4" poster="../media/after_sales1.jpg" autoplay muted loop playsinline aria-label="Interactive sales dashboard"></video></div>
+        <div class="body"><span class="chip c-xl">Excel</span><h3>Interactive sales dashboard</h3><p>Sales by product, platform, city, shipping company, customer type and payment method, with instant filters.</p>
+          <div class="cbtns"><a class="btn btn-gold sm" href="../live/sales.html">Try it yourself →</a><span class="live-note">Live version with fictitious data</span></div></div>
+      </article>
+    </div>
+    <div class="next"><a class="btn btn-ghost" href="#ba">← Before & After</a><a class="btn btn-gold" href="#cases">Next: Case Studies →</a></div>
+  </div>
+</section>
+
+<section class="page" id="cases">
+  <div class="wrap">
+    <div class="head rv">
+      <small>Case Studies</small>
+      <h2>Real problems… and real numbers I uncovered</h2>
+      <p>Each study comes from an actual project: the challenge, what I built, and what the data revealed. Figures are from the projects themselves, without client names.</p>
+    </div>
+    <div class="cases">
+      <details class="case rv" open>
+        <summary><div class="cs-l"><span class="chip c-web">Retail & fuel stations · Power BI</span><h3>Fuel station & hypermarket complex</h3></div>
+          <div class="cs-big"><b>-7,232</b><span>SAR net loss for the market despite a gross profit of 295,814</span></div><i class="cs-arr" aria-hidden="true">⌄</i></summary>
+        <div class="cs-body">
+          <div class="cs-media"><video src="../media/pbi_alerts.mp4" poster="../media/pbi_alerts.jpg" muted loop playsinline preload="none" aria-label="Fuel station & hypermarket complex"></video></div>
+          <div class="cs-text">
+            <h4>The challenge</h4><p>A complex with a fuel station and a hypermarket carrying thousands of items. The data is in the system, but nobody can see where the money leaks: Is the market profitable? Is the inventory sound? Are items being sold at a loss?</p>
+            <h4>What I built</h4><ul class="ticks"><li>A multi-page Power BI system: overview by cost center, the market, inventory review, item movement, and the station</li><li>An alerts engine showing every issue with its value, likely cause and suggested action</li><li>Filters by month, supplier and item, with page navigation from a single menu</li></ul>
+          </div>
+          <div class="cs-res"><h4>What the data revealed</h4><div class="cstats"><div class="cstat"><span>Market net result</span><b>-7,232 SAR</b><small>Gross profit of 295,814 (10.4%) wiped out by expenses of 303,046 (10.6%)</small></div><div class="cstat"><span>Negative inventory</span><b><bdi>50,212</bdi> SAR</b><small>Sales posted before purchase invoices, or stock-count errors</small></div><div class="cstat"><span>Loss-making sales</span><b>5,085 SAR</b><small>Items sold below cost</small></div><div class="cstat"><span>Slow-moving stock</span><b>79,210 SAR</b><small>Items that don’t move and tie up cash</small></div><div class="cstat"><span>Inventory value</span><b>913,145 SAR</b><small>vs. market sales of 2,847,883</small></div><div class="cstat"><span>Zero-profit invoices</span><b>19 invoices</b><small>Wrong pricing or costing</small></div><div class="cstat"><span>Station sales</span><b>7,216,201 SAR</b><small>4,253,190 liters with gross profit of 670,964 (9.3%)</small></div></div>
+            <p class="cs-why"><b>Why it matters to the decision-maker:</b> The owner clearly sees the market is losing money operationally, and knows exactly where to start: negative stock, loss-making items, and slow movers.</p><p class="cs-dec"><b>Decision after the findings:</b> Tie sales to recording purchase invoices first, count all items with negative balances, and reprice items sold at a loss.</p>
+            <div class="cta-row"><a class="btn btn-gold sm" href="../live/complex.html">Try the live version →</a></div></div>
+        </div>
+      </details>
+      <details class="case rv">
+        <summary><div class="cs-l"><span class="chip c-web">Fuel stations · Tableau</span><h3>Financial analysis of a fuel station</h3></div>
+          <div class="cs-big"><b>82%</b><span>of gross profit consumed by expenses</span></div><i class="cs-arr" aria-hidden="true">⌄</i></summary>
+        <div class="cs-body">
+          <div class="cs-media"><video src="../media/fuel.mp4" poster="../media/after_fuel.jpg" muted loop playsinline preload="none" aria-label="Financial analysis of a fuel station"></video></div>
+          <div class="cs-text">
+            <h4>The challenge</h4><p>A station selling 3 fuel types. Sales exceed SAR 6 million, but net profit doesn’t reflect that volume, and nobody knows which product or expense is the cause.</p>
+            <h4>What I built</h4><ul class="ticks"><li>31 Tableau worksheets: an overview dashboard plus one per fuel type (91, 95 and diesel)</li><li>15 interactive actions: clicking a month, product or account filters the whole dashboard</li><li>Profit by customer, and fuel volume leaving without a sale (shortage and internal consumption)</li></ul>
+          </div>
+          <div class="cs-res"><h4>What the data revealed</h4><div class="cstats"><div class="cstat"><span>Total sales</span><b>6,240,394 SAR</b><small>vs. purchases of 6,135,209</small></div><div class="cstat"><span>Gross profit</span><b>532,221 SAR</b><small>A thin margin, typical of fuel retail</small></div><div class="cstat"><span>Expenses</span><b>437,955 SAR</b><small>82% of gross profit</small></div><div class="cstat"><span>Net profit</span><b>94,265 SAR</b><small>Only 1.5% of sales</small></div></div>
+            <p class="cs-why"><b>Why it matters to the decision-maker:</b> Management learned the problem wasn’t sales but expenses — every extra riyal of expense eats a large share of a thin profit.</p><p class="cs-dec"><b>Decision after the findings:</b> Review expenses line by line and set a monthly cap for each, instead of focusing on growing sales.</p>
+            <div class="cta-row"><a class="btn btn-gold sm" href="../live/fuel.html">Try the live version →</a></div></div>
+        </div>
+      </details>
+      <details class="case rv">
+        <summary><div class="cs-l"><span class="chip c-web">Manufacturing & trading · Interactive HTML</span><h3>Income statements for the packaging and plastics branches</h3></div>
+          <div class="cs-big"><b>6×</b><span>plastics branch sales vs. one-third of the packaging margin</span></div><i class="cs-arr" aria-hidden="true">⌄</i></summary>
+        <div class="cs-body">
+          <div class="cs-media"><video src="../media/pl.mp4" poster="../media/pl.jpg" muted loop playsinline preload="none" aria-label="Income statements for the packaging and plastics branches"></video></div>
+          <div class="cs-text">
+            <h4>The challenge</h4><p>A business with two industrial branches. Each branch has separate accounts in the system, and management needs a clear monthly income statement comparing the two quickly.</p>
+            <h4>What I built</h4><ul class="ticks"><li>An interactive P&L for each branch, ordered from revenue down to net profit</li><li>Month filter, expense analysis by category, and account statements with instant search</li><li>Export the detailed statement to PDF</li></ul>
+          </div>
+          <div class="cs-res"><h4>What the data revealed</h4><div class="cstats"><div class="cstat"><span>Plastics sales</span><b>3,520,472 SAR</b><small>Jan–Apr 2026</small></div><div class="cstat"><span>Plastics net margin</span><b>4.93%</b><small>Net profit 167,580</small></div><div class="cstat"><span>Packaging sales</span><b>570,727 SAR</b><small>Same period</small></div><div class="cstat"><span>Packaging net margin</span><b>15.72%</b><small>Net profit 88,154</small></div><div class="cstat"><span>Plastics returns</span><b>118,588 SAR</b><small>3.4% of sales</small></div></div>
+            <p class="cs-why"><b>Why it matters to the decision-maker:</b> The biggest branch by sales is not the most profitable. Packaging earns three times the plastics margin, and returns deserve a separate review.</p><p class="cs-dec"><b>Decision after the findings:</b> Review the plastics branch pricing and margin, and examine returns in a separate report before any expansion.</p>
+            <div class="cta-row"><a class="btn btn-gold sm" href="../live/factory.html">Try the live version →</a></div></div>
+        </div>
+      </details>
+      <details class="case rv">
+        <summary><div class="cs-l"><span class="chip c-web">Services · Power BI</span><h3>Call center performance</h3></div>
+          <div class="cs-big"><b>+786%</b><span>jump in abandoned calls within one month</span></div><i class="cs-arr" aria-hidden="true">⌄</i></summary>
+        <div class="cs-body">
+          <div class="cs-media"><video src="../media/callcenter.mp4" poster="../media/after_callcenter.jpg" muted loop playsinline preload="none" aria-label="Call center performance"></video></div>
+          <div class="cs-text">
+            <h4>The challenge</h4><p>A call center serving several projects. Management needs to know: are we answering calls on time? Which month or agent needs intervention?</p>
+            <h4>What I built</h4><ul class="ticks"><li>“Overview” and “Performance” pages, a dark version of each, and a detail card on hover</li><li>Filters by project, month and agent</li><li>Efficiency measures: answered vs. incoming, and within-SLA vs. answered</li></ul>
+          </div>
+          <div class="cs-res"><h4>What the data revealed</h4><div class="cstats"><div class="cstat"><span>Forecast calls</span><b>2.44 million</b><small></small></div><div class="cstat"><span>Incoming</span><b>1.74 million</b><small>71% of forecast</small></div><div class="cstat"><span>Answered</span><b>1.72 million</b><small>92% within SLA (1.59 million)</small></div><div class="cstat"><span>Abandoned in March</span><b>18,802</b><small>vs. 2,122 in February, then down 88.7% in April</small></div></div>
+            <p class="cs-why"><b>Why it matters to the decision-maker:</b> The dashboard revealed an exceptional month for abandoned calls, shifting the focus to the root cause instead of tracking overall numbers that looked fine.</p><p class="cs-dec"><b>Decision after the findings:</b> Investigate the cause of the exceptional month (shifts and peak-time staffing), and add an alert when the abandoned-call rate exceeds a set threshold.</p>
+            <div class="cta-row"><a class="btn btn-gold sm" href="../live/callcenter.html">Try the live version →</a></div></div>
+        </div>
+      </details>
+      <details class="case rv">
+        <summary><div class="cs-l"><span class="chip c-web">E-commerce · Excel + VBA</span><h3>Furniture store sales</h3></div>
+          <div class="cs-big"><b>39%</b><span>of orders were not delivered on time</span></div><i class="cs-arr" aria-hidden="true">⌄</i></summary>
+        <div class="cs-body">
+          <div class="cs-media"><video src="../media/sales.mp4" poster="../media/after_sales1.jpg" muted loop playsinline preload="none" aria-label="Furniture store sales"></video></div>
+          <div class="cs-text">
+            <h4>The challenge</h4><p>A furniture store selling across several platforms. Every employee writes in the orders sheet differently, so there’s no true picture of sales or delivery.</p>
+            <h4>What I built</h4><ul class="ticks"><li>Data cleaning: from 126 raw records to 112 valid records</li><li>16 pivot tables, 39 charts, 5 dashboard designs, and VBA button navigation</li><li>Status and region filters that refresh the whole dashboard</li></ul>
+          </div>
+          <div class="cs-res"><h4>What the data revealed</h4><div class="cstats"><div class="cstat"><span>Total sales</span><b>1,145,308</b><small></small></div><div class="cstat"><span>Orders</span><b>112 orders</b><small>After excluding 14 invalid records</small></div><div class="cstat"><span>On-time delivery</span><b>61%</b><small>39% delivered late</small></div><div class="cstat"><span>Payment methods</span><b>50% cash</b><small>42% prepaid and 8% bank transfer</small></div></div>
+            <p class="cs-why"><b>Why it matters to the decision-maker:</b> The owner discovered the biggest problem wasn’t selling but delivery, and that most customers pay cash or in advance.</p><p class="cs-dec"><b>Decision after the findings:</b> Track late orders weekly and reset the delivery times promised to customers.</p>
+            <div class="cta-row"><a class="btn btn-gold sm" href="../live/sales.html">Try the live version →</a></div></div>
+        </div>
+      </details>
+      <details class="case rv">
+        <summary><div class="cs-l"><span class="chip c-web">Contracting · Interactive HTML</span><h3>Projects & budget dashboard for contracting</h3></div>
+          <div class="cs-big"><b>4</b><span>companies in one dashboard, each with its own identity</span></div><i class="cs-arr" aria-hidden="true">⌄</i></summary>
+        <div class="cs-body">
+          <div class="cs-media"><video src="../media/contracting.mp4" poster="../media/contracting.jpg" muted loop playsinline preload="none" aria-label="Projects & budget dashboard for contracting"></video></div>
+          <div class="cs-text">
+            <h4>The challenge</h4><p>A group of contracting companies, each with several projects in separate Excel files. Management needs to see every project and the totals without sending lots of files.</p>
+            <h4>What I built</h4><ul class="ticks"><li>Upload one Excel file with several sheets; it reads each project and builds a consolidated total automatically</li><li>5 tabs: overview, expense analysis, budget comparison, detailed report, and forecast</li><li>A shareable version where the manager chooses which tabs to show, plus PDF export</li></ul>
+          </div>
+          <div class="cs-res"><h4>What the data revealed</h4><div class="cstats"><div class="cstat"><span>Companies</span><b>4 companies</b><small>Each with its own name, logo and colors</small></div><div class="cstat"><span>Tabs</span><b>5 analyses</b><small>Including a forecast of coming months</small></div><div class="cstat"><span>Data source</span><b>One Excel file</b><small>No rebuilding with each update</small></div></div>
+            <p class="cs-why"><b>Why it matters to the decision-maker:</b> The manager opens one file and sees every project, how much of its budget is used, and what to expect in the coming months.</p><p class="cs-dec"><b>Decision after the findings:</b> Monitor the projects closest to exhausting their budgets continuously, and adjust forecasts before an overrun happens.</p>
+            <div class="cta-row"><a class="btn btn-gold sm" href="../live/contracting.html">Try the live version →</a></div></div>
+        </div>
+      </details>
+      <details class="case rv">
+        <summary><div class="cs-l"><span class="chip c-web">All sectors · Web tool</span><h3>Invoices-to-Excel Converter</h3></div>
+          <div class="cs-big"><b>1,258</b><span>accounts built in for instant search and posting</span></div><i class="cs-arr" aria-hidden="true">⌄</i></summary>
+        <div class="cs-body">
+          <div class="cs-media"><img src="../media/invoices.jpg" alt="Invoices-to-Excel Converter" loading="lazy"></div>
+          <div class="cs-text">
+            <h4>The challenge</h4><p>Supplier invoices arrive as PDFs in different layouts, some scanned. Entering them by hand is slow and opens the door to duplicates or wrong numbers.</p>
+            <h4>What I built</h4><ul class="ticks"><li>Reads text-based and scanned invoices</li><li>Numbers documents automatically from the last saved number, and excludes any invoice already entered using the supplier invoice number</li><li>12 saved fixed columns (branch, warehouse, cost center…), and a Book.xls export ready for import</li></ul>
+          </div>
+          <div class="cs-res"><h4>What the data revealed</h4><div class="cstats"><div class="cstat"><span>Chart of accounts</span><b>1,258 accounts</b><small>Customers and suppliers with one-click search and copy</small></div><div class="cstat"><span>Fixed columns</span><b>12 columns</b><small>Never typed manually for each invoice</small></div><div class="cstat"><span>Duplicates</span><b>Zero</b><small>Every invoice is identified by its number</small></div></div>
+            <p class="cs-why"><b>Why it matters to the decision-maker:</b> Manual entry becomes a file upload and an export click — and no invoice is ever entered twice.</p><p class="cs-dec"><b>Decision after the findings:</b> Adopt invoice-file upload instead of manual entry, with a duplicate check on the supplier invoice number before posting.</p>
+            <div class="cta-row"><a class="btn btn-gold sm" href="#tools">Tool details →</a></div></div>
+        </div>
+      </details>
+    </div>
+    <div class="next"><a class="btn btn-ghost" href="#works">← My Work</a><a class="btn btn-gold" href="#tools">Next: Tools I Built →</a></div>
+  </div>
+</section>
+
+<section class="page" id="tools">
+  <div class="wrap">
+    <div class="head rv">
+      <small>Tools I built myself</small>
+      <h2>I don’t stop at analysis… I build tools that save accountants time</h2>
+    </div>
+    <div class="prod rv">
+      <div>
+        <span class="chip c-web">Web tool · idea & build</span>
+        <h3>Mutabiq | مُطابق</h3>
+        <p>A statement reconciliation tool: upload two financial files and it shows what matches, what’s outstanding, and the differences.</p>
+        <ul class="ticks">
+          <li>Bank, supplier, customer and branch reconciliation</li>
+          <li>Exact matching (amount and date) and flexible matching within a day range</li>
+          <li>Unresolved cases are left for review — no guessing</li>
+          <li>Reads Excel, CSV and PDF files</li>
+        </ul>
+      </div>
+      <div class="tool-vid"><video src="../media/mutabiq_demo.mp4" poster="../media/mutabiq_demo.jpg" controls muted playsinline preload="none" aria-label="How-to video: Mutabiq"></video><span>▶ Watch how it works</span></div>
+    </div>
+    <div class="prod rv">
+      <div class="tool-vid"><video src="../media/invoices_demo.mp4" poster="../media/invoices_demo.jpg" controls muted playsinline preload="none" aria-label="How-to video: Invoices-to-Excel Converter"></video><span>▶ Watch how it works</span></div>
+      <div>
+        <span class="chip c-web">Custom version in use · under development</span>
+        <h3>Invoices-to-Excel Converter</h3>
+        <p>Upload supplier invoices as PDF and get an Excel file ready to import straight into your accounting software. No manual entry, no copy errors.</p>
+        <ul class="ticks">
+          <li>Reads text-based and scanned invoices</li>
+          <li>Numbers documents automatically, continuing from the last saved number</li>
+          <li>Excludes any invoice entered before, by supplier invoice number</li>
+          <li>Reconciles totals and shows line items before export</li>
+          <li>Saves fixed columns: branch, warehouse, account, cost center…</li>
+          <li>Full, exportable log of converted invoices</li>
+        </ul>
+        <p style="margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(201,168,76,.10);border:1px solid rgba(201,168,76,.35);color:var(--gold-2);font-size:15px">The current version is tailored to one invoice layout, and I’m extending it to read all invoice types and layouts. Have invoices in a different format? Send a sample.</p>
+      </div>
+    </div>
+    <div class="prod rv">
+      <div>
+        <span class="chip c-web">Web tool · works offline</span>
+        <h3>Monthly VAT Return Builder</h3>
+        <p>Upload your accounting system’s files and get an Excel VAT return, formatted and reconciled with the system’s own return.</p>
+        <ul class="ticks">
+          <li>Detects the type of every file and sheet automatically</li>
+          <li>Separates government sales into line 1-a and reconciles their figures</li>
+          <li>Summary & reconciliation sheet: components of each line, differences, and match status</li>
+          <li>Detail sheets linked by formulas, so the return updates if you edit any transaction</li>
+          <li>Files never leave your device</li>
+        </ul>
+        <div class="cta-row" style="margin-top:14px"><a class="btn btn-gold sm" href="../live/vat.html">Open the tool →</a></div>
+      </div>
+      <div class="tool-vid"><video src="../media/vat_demo.mp4" poster="../media/vat_demo.jpg" controls muted playsinline preload="none" aria-label="How-to video: Monthly VAT Return Builder"></video><span>▶ Watch how it works</span></div>
+    </div>
+    <div class="head rv" style="margin-top:40px"><small>Complete management systems</small><h2>Systems I built from scratch</h2><p>Browser-based interfaces that sync with Google Sheets. Try each system with sample data.</p></div>
+    <div class="grid" style="margin-bottom:26px">
+      <article class="card rv"><div class="media"><video src="../media/office.mp4" poster="../media/office.jpg" autoplay muted loop playsinline aria-label="Private Financial Office"></video></div>
+        <div class="body"><span class="chip c-web">HTML + Google Sheets</span><h3>Private Financial Office</h3><p>An executive command center for money: accounts and liquidity, upcoming and overdue obligations, smart alerts, executive reports, and an “Ask your data” box.</p>
+        <div class="cbtns"><a class="btn btn-gold sm" href="../live/office.html">Try it yourself →</a><span class="live-note">Sample data</span></div></div></article>
+      <article class="card rv"><div class="media"><video src="../media/legal.mp4" poster="../media/legal.jpg" autoplay muted loop playsinline aria-label="Law office management system"></video></div>
+        <div class="body"><span class="chip c-web">HTML + Apps Script</span><h3>Law office management system</h3><p>Cases, hearings and their conflicts, clients and lawyers, documents linked to Drive, tasks and notifications, and performance and data-quality reports.</p>
+        <div class="cbtns"><a class="btn btn-gold sm" href="../live/legal.html">Try it yourself →</a><span class="live-note">Sample data</span></div></div></article>
+      <article class="card rv"><div class="media"><video src="../media/gold.mp4" poster="../media/gold.jpg" autoplay muted loop playsinline aria-label="Smart Gold Portfolio"></video></div>
+        <div class="body"><span class="chip c-web">HTML + live prices</span><h3>Smart Gold Portfolio</h3><p>Tracks gold purchases by karat with live prices from multiple sources, unrealized P&L, scenarios, and data-quality checks.</p>
+        <div class="cbtns"><a class="btn btn-gold sm" href="../live/gold.html">Try it yourself →</a><span class="live-note">Sample data and prices</span></div></div></article>
+    </div>
+    <div class="mini">
+      <div class="box rv">
+        <span class="chip c-web">Under development</span>
+        <h3>Qawaem | Financial Statements Engine</h3>
+        <p>Turns a trial balance into classified, checked financial statements inside the browser — data never leaves your device.</p>
+        <div class="flow"><span>Upload</span><span>Classify</span><span>Calculate</span><span>Cross-check</span><span>Review exceptions</span><span>Export</span></div>
+      </div>
+      <div class="box rv">
+        <span class="chip c-web">Interactive HTML</span>
+        <h3>Financial dashboards from the trial balance</h3>
+        <p>Interactive Arabic dashboards for several companies in trading, contracting and services, with a VBA module for the income statement in Excel.</p>
+        <div class="flow"><span>Demo versions are on the “My Work” page — with no client data</span></div>
+      </div>
+    </div>
+    <div class="next"><a class="btn btn-ghost" href="#works">← Case Studies</a><a class="btn btn-gold" href="#skills">Next: Skills →</a></div>
+  </div>
+</section>
+
+<section class="page" id="skills">
+  <div class="wrap">
+    <div class="head rv">
+      <small>Skills</small>
+      <h2>An accountant who understands data… and an analyst who understands accounting</h2>
+    </div>
+    <div class="skills">
+      <div class="sk rv"><h3><i>∑</i>Accounting & costing</h3><div class="tags"><span>Standard costing & variances</span><span>BOM & unit cost</span><span>Project costing</span><span>Budgets & variance analysis</span><span>Financial statements</span><span>Zakat & VAT (ZATCA)</span><span>Letters of credit & guarantees</span><span>Internal controls</span></div></div>
+      <div class="sk rv"><h3><i>◧</i>Data analysis</h3><div class="tags"><span>Advanced Excel</span><span>VBA</span><span>Power BI</span><span>Power Query</span><span>Tableau</span><span>SQL</span><span>Python</span><span>Interactive HTML dashboards</span><span>Report automation</span></div></div>
+      <div class="sk rv"><h3><i>⚙</i>Systems</h3><div class="tags"><span>Odoo</span><span>ERPNext</span><span>Daftra</span><span>Qoyod</span><span>NewPoint ERP</span><span>ERP system evaluation & audit</span></div></div>
+    </div>
+    <div class="next"><a class="btn btn-ghost" href="#tools">← Tools I Built</a><a class="btn btn-gold" href="#services">Next: Services →</a></div>
+  </div>
+</section>
+
+<section class="page" id="services">
+  <div class="wrap">
+    <div class="head rv">
+      <small>Services</small>
+      <h2>Choose what fits you</h2>
+      <p>Send your project details and I'll reply with a clear quote within 24 hours.</p>
+    </div>
+    <div class="quiz rv" id="quiz">
+      <div class="qhead"><b>Not sure what you need?</b><span>3 questions and I'll recommend the right package</span></div>
+      <div class="qstep on" data-q="0"><p>What is your company's sector?</p><div class="qopts"><button data-v="contracting">Contracting</button><button data-v="fuel">Fuel stations</button><button data-v="retail">Trading & retail</button><button data-v="factory">Factory</button><button data-v="services">Services</button></div></div>
+      <div class="qstep" data-q="1"><p>What bothers you most right now?</p><div class="qopts"><button data-v="blind">I don't know where the money goes</button><button data-v="late">Reports are late and take too long</button><button data-v="mess">Data is scattered across many files</button></div></div>
+      <div class="qstep" data-q="2"><p>How often do you need the numbers?</p><div class="qopts"><button data-v="once">Once, to make a decision</button><button data-v="monthly">Every month</button><button data-v="live">I want to track them continuously</button></div></div>
+      <div class="qres" id="qres"></div>
+    </div>
+    <div class="svc">
+      <div class="pk rv"><span class="when">Delivered within 7 working days</span><h3>One-time cost review</h3><ul><li>Review of the last 3 to 6 months</li><li>Actual vs. budget or standard</li><li>Top sources of waste and overruns</li><li>Priorities report and a meeting to present the findings</li></ul><div class="price">Get a quote within 24 hours</div></div>
+      <div class="pk hot rv"><span class="when">Delivered within 10 to 14 working days</span><h3>Custom KPI dashboard</h3><ul><li>Cleaning and unifying your current data</li><li>KPIs designed for your sector</li><li>In Excel, Power BI, Tableau or HTML</li><li>Refreshed by adding each month's data, with training</li></ul><div class="price">Get a quote within 24 hours</div></div>
+      <div class="pk rv"><span class="when">Monthly · 3 working days after receiving the data</span><h3>Monthly cost report</h3><ul><li>One-page executive summary</li><li>Top 5 KPIs and their status</li><li>Variances and their causes</li><li>3 actionable recommendations</li></ul><div class="price">Get a quote within 24 hours</div></div>
+    </div>
+    <div class="head rv" style="margin:64px auto 0"><small>How we work together</small><h2>4 steps from scattered files to a decision</h2></div>
+    <div class="proc rv">
+      <div><b>You send a sample and a question</b><span>Via WhatsApp or email — names can be masked.</span></div>
+      <div><b>I reply within 24 hours</b><span>With my understanding of the problem, the scope, the timeline and a clear quote.</span></div>
+      <div><b>I build the analysis or dashboard</b><span>And I review the results with you in a short meeting before delivery.</span></div>
+      <div><b>You receive it and decide</b><span>The files with a guide on how to refresh them, and I stay available for your questions after delivery.</span></div>
+    </div>
+    <div class="head rv" style="margin:64px auto 0"><small>FAQ</small><h2>Before you message me</h2></div>
+    <div class="faq rv">
+      <details><summary>Is my data safe?</summary><p>Yes. I never share your data with anyone, use it only for the requested analysis, and sign an NDA on request. You can also send a sample with names masked.</p></details>
+      <details><summary>My data isn't organized — can we still start?</summary><p>Yes. Most projects start from scattered Excel files or an export from the accounting system — cleaning and unifying the data is part of the job.</p></details>
+      <details><summary>Which software will the dashboard be in?</summary><p>Excel, Power BI, Tableau or an HTML page that opens in any browser — whatever suits your team — refreshed by adding each month's data.</p></details>
+      <details><summary>Our accounting system is different — is that a problem?</summary><p>No. I work with 5 ERP systems and can start from any Excel or CSV export from your system.</p></details>
+      <details><summary>How long does it take?</summary><p>Cost review within 7 working days, a custom dashboard within 10 to 14 working days, and the monthly report within 3 working days of receiving the data.</p></details>
+      <details><summary>How much does it cost?</summary><p>It depends on data size and scope. Send the details and I'll reply with a clear quote within 24 hours. The first analysis of one question is free, with no commitment.</p></details>
+      <details><summary>Do you work with companies outside Saudi Arabia?</summary><p>Yes. All the work can be done remotely via WhatsApp, email and video calls.</p></details>
+    </div>
+    <div class="next"><a class="btn btn-ghost" href="#skills">← Skills</a><a class="btn btn-gold" href="#contact">Request the free analysis →</a></div>
+  </div>
+</section>
+
+<section class="page" id="contact">
+  <div class="wrap">
+    <div class="final rv">
+      <img class="avatar" src="../media/me.jpg" alt="Photo of Islam Zidan">
+      <h2>Try me on one question… for free</h2>
+      <p>Send a sample of your data with one question on your mind, like “Which branch is actually profitable?” or “Where is the project cost going?”. I'll reply with a clear analysis, no strings attached, and your data stays confidential.</p>
+      <div class="trust"><span>🎓 B.Com — Accounting</span><span>📊 Data Analysis Diploma</span><span>🏅 MOS Master</span><span>🇸🇦 <bdi>+13</bdi> years · including in KSA</span><span>📞 <bdi>+966 53 521 2052</bdi></span></div>
+      <p class="secret">🔒 <b>Your data is confidential:</b> I never share it with anyone, use it only for the requested analysis, and sign an NDA on request. You can also send a sample with names masked.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://wa.me/966535212052" target="_blank" rel="noopener">Message me on WhatsApp</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/islam-mohamed-zidan" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <form class="reqf" id="reqf" onsubmit="return false">
+        <label>Name<input id="fN" autocomplete="name" placeholder="Your name"></label>
+        <label>Company<input id="fC" autocomplete="organization" placeholder="Company name (optional)"></label>
+        <label>Sector<select id="fS"><option>Contracting</option><option>Fuel stations</option><option>Trading & retail</option><option>Manufacturing</option><option>Services</option><option>Other</option></select></label>
+        <label>Service<select id="fP"><option>Free analysis of one question</option><option>One-time cost review</option><option>Custom KPI dashboard</option><option>Monthly cost report</option><option>Request a quote</option></select></label>
+        <label class="full">Your question or what you need<textarea id="fQ" placeholder="e.g. Which of my branches is actually profitable?"></textarea></label>
+        <div class="full cta-row" style="justify-content:center"><a class="btn btn-gold" id="fWa" href="https://wa.me/966535212052" target="_blank" rel="noopener">Send via WhatsApp</a><a class="btn btn-ghost" id="fMail" href="mailto:islamzidan92@gmail.com">Send by email</a></div>
+        <p class="full" style="text-align:center;font-size:14px;margin:0">Or message me directly: islamzidan92@gmail.com · <a class="ltr" href="tel:+966535212052">+966 53 521 2052</a></p>
+      </form>
+    </div>
+    <div class="next"><a class="btn btn-ghost" href="#home">← Home</a><a class="btn btn-ghost" href="#services">Services</a></div>
+  </div>
+</section>
+
+<footer>Islam Zidan · Chief Accountant · Cost Accounting Manager · Financial Analyst · Saudi Arabia<br>
+<span style="font-size:12.5px">“Before” samples illustrate the shape of raw data · “After” shots are from my work</span></footer>
+<div class="mbar" id="mbar"><a class="m1" href="#contact">Request a free analysis →</a><a class="m2" href="https://wa.me/966535212052" target="_blank" rel="noopener" aria-label="Message me on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg></a></div>
+<div class="xm" id="xm" role="dialog" aria-modal="true" aria-labelledby="xmT"><div class="xm-b"><button class="xm-x" type="button" aria-label="Close">×</button><h3 id="xmT">Before you go…</h3><p>Check your company's numbers in 60 seconds and see where money may be leaking. Free, no sign-up.</p><div class="cta-row"><a class="btn btn-gold" href="#hc" data-hc="1">Start the check →</a><a class="btn btn-ghost" href="#contact">Request a free analysis</a></div></div></div>
+
+
+<script>
+(function(){
+  var clips=[
+    ['../media/pbi_alerts.mp4','Power BI · Fuel station & hypermarket complex'],
+    ['../media/contracting.mp4','HTML · Projects & budget dashboard'],
+    ['../media/fuel.mp4','Tableau · Fuel station financial analysis'],
+    ['../media/callcenter.mp4','Power BI · Call center performance'],
+    ['../media/sales.mp4','Excel · Interactive sales dashboard'],
+    ['../media/sales2.mp4','Excel · Second sales design']
+  ];
+  var v=document.getElementById('heroVid'),tag=document.getElementById('heroTag'),dots=document.getElementById('dots'),i=0,t;
+  clips.forEach(function(c,k){var b=document.createElement('button');b.setAttribute('aria-label','Show '+c[1]);b.onclick=function(){go(k)};dots.appendChild(b)});
+  var posters=['../media/pbi_alerts.jpg','../media/contracting.jpg','../media/after_fuel.jpg','../media/after_callcenter.jpg','../media/after_sales1.jpg','../media/after_sales1.jpg'];
+  function go(k){i=k;v.poster=posters[k];v.src=clips[k][0];tag.textContent=clips[k][1];v.play&&v.play().catch(function(){});
+    [].forEach.call(dots.children,function(d,n){d.className=n===k?'on':''});clearTimeout(t);t=setTimeout(function(){go((i+1)%clips.length)},9000)}
+  go(0);
+
+  var BA={"complex": {"t": "Station & market complex", "tool": "Power BI", "b": "Item movements & purchases: from the system plus manual entry", "ch": ["Same item under several names → one item with a code", "Quantities in pieces and cartons → one unit of measure", "Manual notes like “negative balance?” → automatic alerts with cause and suggestion"], "live": "../live/complex.html", "bi": "../media/ba/before_complex.jpg", "ai": "../media/ba/after_complex.jpg"}, "contracting": {"t": "Contracting", "tool": "HTML", "b": "Project cost sheet as it arrives from site", "ch": ["20 names for five projects → a fixed code per project", "Amounts as text (thousand, SAR, ر.س) → numbers you can sum", "Nobody knows where the overrun is → estimated cost at completion per project"], "live": "../live/contracting.html", "bi": "../media/ba/before_contracting.jpg", "ai": "../media/ba/after_contracting.jpg"}, "fuel": {"t": "Fuel station", "tool": "Tableau", "b": "Purchases, sales and expenses in one sheet", "ch": ["91 / green / petrol91 → one product", "Liters and cubic meters → liters", "Expenses mixed with transactions → profit per product after expenses"], "live": "../live/fuel.html", "bi": "../media/ba/before_fuel.jpg", "ai": "../media/ba/after_fuel.jpg"}, "pl": {"t": "Income statement", "tool": "HTML", "b": "Account transactions exported from the system", "ch": ["Duplicate account names → a properly ordered income statement", "Dates in three formats → filterable months", "Numbers without margins → monthly gross & net profit and margins"], "live": "../live/factory.html", "bi": "../media/ba/before_pl.jpg", "ai": "../media/ba/after_pl.jpg"}, "callcenter": {"t": "Call center", "tool": "Power BI", "b": "System export plus manual entry", "ch": ["Dates in four formats and duplicate rows → clean data", "Missing N/A values → documented handling", "Raw numbers → efficiency and response time per agent"], "live": "../live/callcenter.html", "bi": "../media/ba/before_callcenter.jpg", "ai": "../media/ba/after_callcenter.jpg"}, "sales": {"t": "Sales", "tool": "Excel", "b": "An orders sheet everyone writes in", "ch": ["Product under three names → one name", "Prices in different currencies and formats → one number", "Statuses like “received/done/returned?” → one standard status and a filter"], "live": "../live/sales.html", "bi": "../media/ba/before_sales.jpg", "ai": "../media/ba/after_sales.jpg"}, "inv": {"t": "Invoice converter", "tool": "Tool", "b": "Supplier PDF invoices in different layouts, some scanned", "ch": ["Manual line-by-line entry → an Excel file ready to import", "Risk of duplicate invoices → automatic exclusion by supplier invoice number", "Manual numbering → document sequence continuing from the last number"], "live": null, "bi": "../media/ba/inv_before.jpg", "ai": "../media/ba/inv_after.jpg"}}, order=["complex", "contracting", "fuel", "pl", "callcenter", "sales", "inv"];
+  var cmp=document.getElementById('cmp'),rng=document.getElementById('rng'),tabs=document.getElementById('baTabs'),steps=[].slice.call(document.querySelectorAll('#steps span')),timers=[];
+  function setPos(v){cmp.style.setProperty('--pos',v+'%');rng.value=v}
+  function clearT(){timers.forEach(clearTimeout);timers=[]}
+  function lightSteps(n){steps.forEach(function(s,i){s.classList.toggle('on',i<n)})}
+  function play(){clearT();cmp.classList.remove('anim');setPos(0);lightSteps(1);
+    [].forEach.call(document.querySelectorAll('#baChanges li'),function(li){li.classList.remove('in')});
+    timers.push(setTimeout(function(){cmp.classList.add('anim');setPos(100)},350));
+    timers.push(setTimeout(function(){lightSteps(2)},900));timers.push(setTimeout(function(){lightSteps(3)},1800));
+    timers.push(setTimeout(function(){lightSteps(4);cmp.classList.remove('anim')},3000));
+    [].forEach.call(document.querySelectorAll('#baChanges li'),function(li,i){timers.push(setTimeout(function(){li.classList.add('in')},900+i*650))});}
+  function show(k,auto){var d=BA[k];
+    [].forEach.call(tabs.children,function(b){b.classList.toggle('on',b.dataset.k===k)});
+    document.getElementById('bImg').src=d.bi;document.getElementById('aImg').src=d.ai;
+    document.getElementById('baTool').textContent=d.tool;document.getElementById('baTitle').textContent=d.t;
+    document.getElementById('baBefore').textContent='Before: '+d.b;
+    document.getElementById('baChanges').innerHTML=d.ch.map(function(c){var p=c.split(' → ');return '<li>'+p[0]+' → <b>'+p[1]+'</b></li>'}).join('');
+    var lv=document.getElementById('baLive');if(d.live){lv.style.display='';lv.href=d.live}else{lv.style.display='none'}
+    if(auto)play();else{clearT();setPos(50);lightSteps(4);[].forEach.call(document.querySelectorAll('#baChanges li'),function(li){li.classList.add('in')})}}
+  order.forEach(function(k){var b=document.createElement('button');b.dataset.k=k;b.setAttribute('role','tab');b.innerHTML=BA[k].t+'<small>'+BA[k].tool+'</small>';b.onclick=function(){show(k,true)};tabs.appendChild(b)});
+  rng.addEventListener('input',function(){clearT();cmp.classList.remove('anim');cmp.style.setProperty('--pos',rng.value+'%');lightSteps(4)});
+  document.getElementById('play').onclick=play;
+  show(order[0],false);
+  window.__baEnter=function(){play()};
+
+  // counters
+  function countUp(){[].forEach.call(document.querySelectorAll('[data-count]'),function(el){var t=+el.dataset.count,p=el.dataset.pre||'',st=null;function f(ts){if(!st)st=ts;var k=Math.min((ts-st)/1100,1);el.textContent=p+Math.round(t*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
+  countUp();
+  // rotating phrase
+  var ph=['where the money leaks','which project is over budget','which branch really makes money','which item sells at a loss'],pi=0,rot=document.getElementById('rot');
+  setInterval(function(){rot.classList.add('out');setTimeout(function(){pi=(pi+1)%ph.length;rot.textContent=ph[pi];rot.classList.remove('out')},350)},2800);
+  // spotlight
+  [].forEach.call(document.querySelectorAll('.card'),function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+  // sector filter
+  [].forEach.call(document.querySelectorAll('#secF button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('#secF button'),function(x){x.classList.toggle('on',x===b)});var f=b.dataset.f;[].forEach.call(document.querySelectorAll('#works .card[data-sec]'),function(c){c.classList.toggle('hide',f!=='all'&&c.dataset.sec.split(' ').indexOf(f)<0)})}});
+  // quiz
+  var ans=[],demos={contracting:['../live/contracting.html','Contracting dashboard'],fuel:['../live/fuel.html','Fuel station dashboard'],retail:['../live/complex.html','Station & market system'],factory:['../live/factory.html','Industrial branches dashboard'],services:['../live/callcenter.html','Call center dashboard']};
+  [].forEach.call(document.querySelectorAll('.qstep'),function(st,qi){[].forEach.call(st.querySelectorAll('button'),function(b){b.onclick=function(){ans[qi]=b.dataset.v;st.classList.remove('on');var nx=document.querySelector('.qstep[data-q="'+(qi+1)+'"]');if(nx)nx.classList.add('on');else result()}})});
+  function result(){var pk,why;
+    if(ans[2]==='once'){pk='One-time cost review';why='You need a quick, clear picture to make a decision, with no monthly commitment.'}
+    else if(ans[2]==='live'||ans[1]==='mess'){pk='Custom KPI dashboard';why='Your data needs to be collected and standardized once, then you follow it yourself every day.'}
+    else{pk='Monthly cost report';why='You need a fixed report every month saying what happened, why, and what to do.'}
+    var d=demos[ans[0]]||demos.retail,q=document.getElementById('qres');
+    q.innerHTML='<h3>I recommend: '+pk+'</h3><p>'+why+' Try the closest sample for your sector: '+d[1]+'.</p><div class="cta-row"><a class="btn btn-gold" href="'+d[0]+'">Open the sample →</a><a class="btn btn-ghost" href="https://wa.me/966535212052?text='+encodeURIComponent('Hello, I’m interested in the package: '+pk)+'" target="_blank" rel="noopener">Request it on WhatsApp</a><button class="btn btn-ghost" id="qagain" type="button">Retake the quiz</button></div>';
+    q.classList.add('on');document.getElementById('qagain').onclick=function(){ans=[];q.classList.remove('on');document.querySelector('.qstep[data-q="0"]').classList.add('on')}}
+
+  [].forEach.call(document.querySelectorAll('details.case'),function(d){d.addEventListener('toggle',function(){var v=d.querySelector('video');if(v){if(d.open){v.play&&v.play().catch(function(){})}else{v.pause&&v.pause()}}
+    if(d.open){[].forEach.call(document.querySelectorAll('details.case'),function(o){if(o!==d&&o.open)o.open=false})}})});
+
+  function fmsg(){var g=function(i){return (document.getElementById(i)||{}).value||''};return 'Hello Islam,\nName: '+g('fN')+'\nCompany: '+g('fC')+'\nSector: '+g('fS')+'\nService: '+g('fP')+'\nDetails: '+g('fQ')}
+  function fupd(){var m=fmsg();var w=document.getElementById('fWa'),e=document.getElementById('fMail');if(w)w.href='https://wa.me/966535212052?text='+encodeURIComponent(m);if(e)e.href='mailto:islamzidan92@gmail.com?subject='+encodeURIComponent('Service request: '+(document.getElementById('fP')||{}).value)+'&body='+encodeURIComponent(m)}
+  ['fN','fC','fS','fP','fQ'].forEach(function(i){var el=document.getElementById(i);if(el){el.addEventListener('input',fupd);el.addEventListener('change',fupd)}});fupd();
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  var SECN={contracting:'Contracting',fuel:'Fuel stations',factory:'Manufacturing',retail:'Trading & retail',services:'Services'};function route(){var id=(location.hash||'#home').slice(1);var sec=null;try{id=decodeURIComponent(id)}catch(e){}if(/^sec[-=]/.test(id)){sec=id.slice(4);id='works'}document.body.className=document.body.className.replace(/\bpg-\S+/g,'')+' pg-'+id;var p=document.getElementById(id);
+    if(!p||!p.classList.contains('page')){id='home';p=document.getElementById('home')}
+    pages.forEach(function(x){x.classList.toggle('on',x===p);
+      [].forEach.call(x.querySelectorAll('video'),function(vd){if(x===p){vd.play&&vd.play().catch(function(){})}else{vd.pause&&vd.pause()}})});
+    [].forEach.call(document.querySelectorAll('#links a'),function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});
+    [].forEach.call(p.querySelectorAll('.rv'),function(el){setTimeout(function(){el.classList.add('in')},60)});
+    window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},0);if(id==='ba'&&window.__baEnter)setTimeout(window.__baEnter,500);if(id==='home'&&typeof countUp==='function')countUp();var sb=document.getElementById('secB');if(sec&&SECN[sec]){var fb=document.querySelector('#secF button[data-f="'+sec+'"]');if(fb)fb.click();if(sb){sb.hidden=false;sb.textContent='Selected for you: my work in the sector of '+SECN[sec]+' — you can see the rest under “All”.'}}else if(sb){sb.hidden=true}}
+  window.addEventListener('hashchange',route);route();
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    [].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
+  } else {[].forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.add('in')})}
+})();
+</script>
+<a class="wa" href="https://wa.me/966535212052" target="_blank" rel="noopener" aria-label="Message me on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg>WhatsApp</a>
+<script>
+(function(){
+  function go(e){if(e)e.preventDefault();var x=document.getElementById('xm');if(x)x.classList.remove('on');var to=function(){var h=document.getElementById('hc');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})};if((location.hash||'#home')!=='#home'){location.hash='#home';setTimeout(to,250)}else to()}
+  var g=document.getElementById('hcGo');if(g)g.addEventListener('click',go);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-hc]'),function(a){a.addEventListener('click',go)});
+  var G=[['Profit per branch or project is unclear','One branch or project may be eating the others\' profit without you noticing. The fix: a P&L for every branch.','#sec-retail','See an example'],
+         ['Reports arrive late','A late decision costs more than a mistake. The fix: a monthly report ready within 3 working days of receiving the data.','#services','Monthly cost report'],
+         ['Inventory doesn\'t match reality','An inventory gap is lost money that never shows in profit. In one case I uncovered negative stock worth SAR 50,212.','#cases','The case study'],
+         ['No actual-vs-budget comparison','Overruns are found too late. The fix: an actual-vs-budget dashboard with variance alerts.','#sec-contracting','See an example'],
+         ['KPIs are scattered across files','Your team\'s time goes into compiling instead of analyzing. The fix: one KPI dashboard refreshed every month.','#works','See the dashboards'],
+         ['The VAT return needs manual fixes','Manual adjustments mean penalty risk. The fix: a tool that prepares the return from your system data.','#tools','VAT Return Maker']];
+  var Q=document.getElementById('hcQ');if(!Q)return;var items=Q.querySelectorAll('.hc-i'),A=[];
+  Array.prototype.forEach.call(items,function(it,i){Array.prototype.forEach.call(it.querySelectorAll('button'),function(b){b.addEventListener('click',function(){Array.prototype.forEach.call(it.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});A[i]=+b.getAttribute('data-v');upd()})})});
+  function upd(){var n=0,sum=0;for(var i=0;i<items.length;i++)if(A[i]!=null){n++;sum+=A[i]}document.getElementById('hcBar').style.width=(n/items.length*100)+'%';if(n<items.length)return;
+    var pct=Math.round(sum/(items.length*2)*100),t,d;
+    if(pct>=80){t='Your numbers are in good shape';d='The foundation is solid. The next step is turning your numbers into a competitive edge with a dashboard that flags problems before they happen.'}
+    else if(pct>=50){t='Possible leakage at specific points';d='Your numbers work, but they have blind spots where money can leak. Start with the first item on the list.'}
+    else{t='Your numbers can\'t see the money leaking';d='Decisions are currently based more on estimates than on numbers. One quick analysis can reveal the biggest source of leakage.'}
+    var gl=[],gt=[];for(var j=0;j<items.length;j++)if(A[j]<2){gl.push('<li'+(A[j]===1?' class="u"':'')+'><b>'+G[j][0]+'</b>'+G[j][1]+' <a href="'+G[j][2]+'">'+G[j][3]+' →</a></li>');gt.push('- '+G[j][0])}
+    var msg='Hello Islam, I took the numbers check on your website.\nResult: '+pct+'%'+(gt.length?'\nWeak spots:\n'+gt.join('\n'):'')+'\nI would like a free analysis.';
+    var r=document.getElementById('hcR');r.innerHTML='<div class="hc-score"><b>'+pct+'%</b><div><h3>'+t+'</h3><p>'+d+'</p></div></div>'+(gl.length?'<ul class="hc-gaps">'+gl.join('')+'</ul>':'')+
+      '<div class="cta-row" style="margin-top:18px"><a class="btn btn-gold" target="_blank" rel="noopener" href="https://wa.me/966535212052?text='+encodeURIComponent(msg)+'">Send the result and get a free analysis →</a><a class="btn btn-ghost" href="#contact" id="hcF">Complete the request form</a></div>';
+    r.classList.add('on');var f=document.getElementById('hcF');if(f)f.addEventListener('click',function(){var q=document.getElementById('fQ');if(q){q.value='Numbers check result: '+pct+'%'+(gt.length?'\n'+gt.join('\n'):'');q.dispatchEvent(new Event('input'))}});
+    setTimeout(function(){r.scrollIntoView({behavior:'smooth',block:'nearest'})},60)}
+})();
+</script>
+<script>
+(function(){
+  var x=document.getElementById('xm');if(!x)return;var t0=Date.now(),k='xm_seen';
+  function seen(){try{return sessionStorage.getItem(k)}catch(e){return 0}}
+  function close(){x.classList.remove('on')}
+  x.addEventListener('click',function(e){if(e.target===x||e.target.closest('.xm-x')||e.target.closest('a'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  if(!(window.matchMedia&&matchMedia('(pointer:fine)').matches))return;
+  document.addEventListener('mouseout',function(e){if(e.relatedTarget||e.clientY>8||seen()||Date.now()-t0<12000||/pg-contact/.test(document.body.className))return;try{sessionStorage.setItem(k,1)}catch(err){}x.classList.add('on')});
+})();
+</script>
+<script>[].forEach.call(document.querySelectorAll('.lang-sw'),function(a){a.onclick=function(e){e.preventDefault();location.href=a.dataset.to+location.hash}});</script>
+</body>
+</html>
