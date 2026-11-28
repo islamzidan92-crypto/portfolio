@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call Center Overview — Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="lib/chart.umd.min.js"></script>
+<script src="lib/chartjs-plugin-datalabels.min.js"></script>
+<style>
+/* Same look as the original Power BI report: blue→green backdrop, dark slate canvas, white icon strip, pastel KPI cards with icons, mint charts, English labels */
+:root{--bg:#1e2b33;--card:#1e2b33;--line:rgba(255,255,255,.75);--txt:#fff;--sub:#cfe7df;--mint:#2ee59d;--mint2:#7ff5c8}
+body.light{--bg:#f4f8f7;--card:#fff;--line:#2aa57a;--txt:#16302a;--sub:#3b5b52}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:'Segoe UI',Cairo,Arial,sans-serif;min-height:100vh;padding:22px;color:var(--txt);
+ background:linear-gradient(115deg,#0d1b2a 0%,#0f3355 38%,#1477b8 55%,#18c98a 78%,#12e08c 100%)}
+.shell{max-width:1700px;margin:0 auto;display:flex;gap:14px;background:linear-gradient(90deg,#1a6fb0,#19c58c);padding:10px;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.strip{flex:0 0 54px;background:#fff;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:space-around;padding:18px 0;margin:4px 0}
+.strip button{border:0;background:none;cursor:pointer;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;position:relative}
+.strip button.on{background:#e6fbf2;box-shadow:-14px 0 0 -8px #2a9d8f}
+.strip svg{width:30px;height:30px;stroke:#7a8a96;fill:none;stroke-width:1.6}
+.strip button.on svg{stroke:#1aa37a}
+.strip .tip{position:absolute;left:52px;top:10px;background:#0d1b2a;color:#fff;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s;z-index:5}
+.strip button:hover .tip{opacity:1}
+.canvas{flex:1;background:var(--bg);border-radius:4px;padding:14px 18px 20px;transition:background .4s;position:relative;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px;position:relative}
+h1{margin:0;font-size:26px;font-weight:800}h1 .a{color:#2f8cff}h1 .b{color:#2ee59d}
+.tools{position:absolute;right:0;top:0;display:flex;gap:8px;align-items:center}
+.tools button{font-family:inherit;font-weight:700;font-size:12.5px;border:1px solid var(--line);background:transparent;color:var(--txt);border-radius:999px;padding:4px 12px;cursor:pointer;min-height:32px}
+.demo{position:absolute;left:0;top:4px;font-size:12px;font-weight:700;background:rgba(46,229,157,.15);color:var(--mint);border:1px solid var(--mint);border-radius:999px;padding:2px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:-2px 0 12px;font-size:13px;color:var(--sub);min-height:22px}
+.chips b{background:rgba(46,229,157,.18);color:var(--mint);border-radius:999px;padding:1px 10px;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;margin-bottom:14px}
+.kpi{border-radius:18px;padding:8px 12px;display:flex;align-items:center;gap:8px;color:#111;position:relative;cursor:default}
+.kpi svg{flex:0 0 46px;height:46px}
+.kpi div{flex:1;text-align:center}.kpi span{display:block;font-size:15px;font-weight:600}.kpi b{display:block;font-size:22px;font-weight:800}
+.k1{background:#f7dde6}.k2{background:#d6f2e7}.k3{background:#e4e0f5}.k4{background:#f9e2c9}
+.kpi .tt{position:absolute;top:100%;left:50%;transform:translate(-50%,6px);background:#fff;color:#111;border:1px solid #bbb;border-radius:8px;padding:8px 10px;font-size:12.5px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.2s;z-index:9;text-align:left}
+.kpi:hover .tt{opacity:1}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:8px 14px;transition:background .4s}
+.card h3{margin:0 0 4px;text-align:center;font-size:16px;font-weight:700}
+.fig{position:relative;height:220px}.fig.t{height:230px}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border:1px solid var(--mint);padding:7px 8px;text-align:center}th{font-weight:700}
+td.r{text-align:right}.up{color:#2ee59d}.dn{color:#ff4d4d}
+tr{cursor:pointer}tr.on td{background:rgba(46,229,157,.15)}
+.page{display:none}.page.on{display:block;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#fp{position:absolute;left:0;top:0;bottom:0;width:250px;background:#0d1b2a;border-right:2px solid var(--mint);padding:16px;transform:translateX(-110%);transition:transform .3s;z-index:20;color:#fff;border-radius:4px 0 0 4px}
+#fp.on{transform:none}#fp h4{margin:0 0 10px;font-size:17px}
+#fp label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px;color:var(--mint2)}
+#fp select{width:100%;font-family:inherit;padding:6px;border-radius:8px;border:1px solid var(--mint);background:#13232d;color:#fff;min-height:34px}
+.ins{display:none;position:absolute;right:18px;top:60px;width:min(380px,90%);background:#0d1b2a;border:2px solid var(--mint);border-radius:16px;padding:14px;z-index:20;color:#fff;font-size:14px}
+.ins.on{display:block;animation:in .3s}.ins li{margin:6px 0}
+.hint{text-align:center;font-size:12px;color:var(--sub);margin:-6px 0 8px}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr);gap:12px}.c3,.c4,.c5,.c6,.c7,.c8{grid-column:span 12}.shell{flex-direction:column}.strip{flex-direction:row;border-radius:20px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="strip" id="strip"></nav>
+  <div class="canvas">
+    <aside id="fp"><h4>Filters</h4>
+      <label for="sP">Project</label><select id="sP"></select>
+      <label for="sM">Month</label><select id="sM"></select>
+      <label for="sA">Agent</label><select id="sA"></select>
+      <button id="clr" style="margin-top:16px;width:100%;font-family:inherit;font-weight:700;border:0;border-radius:8px;padding:8px;background:var(--mint);color:#0d1b2a;cursor:pointer">Clear all filters</button>
+    </aside>
+    <div class="ins" id="ins"><b style="color:var(--mint)">Insights</b><ul id="insL"></ul></div>
+    <div class="top"><span class="demo">Demo · hypothetical data</span><h1 id="ttl"><span class="a">Call Center</span> <span class="b">Overview</span></h1>
+      <div class="tools"><button id="theme">Light mode</button></div></div>
+    <div class="chips" id="chips"></div>
+    <div class="kpis">
+      <div class="kpi k1"><svg viewBox="0 0 48 48"><rect x="16" y="4" width="20" height="34" rx="4" fill="#fff" stroke="#e86a8a" stroke-width="2"/><circle cx="26" cy="14" r="6" fill="#ff8fa3"/><path d="M6 30c4 0 8 4 10 8l-4 6c-4-2-8-8-6-14z" fill="#e86a8a"/></svg><div><span>Forecasted Calls</span><b id="kF">0</b></div><p class="tt" id="t1"></p></div>
+      <div class="kpi k2"><svg viewBox="0 0 48 48"><circle cx="30" cy="18" r="12" fill="#cfe9ff" stroke="#2f6fe0" stroke-width="2.5"/><path d="M24 18h12M24 22h8" stroke="#2f6fe0" stroke-width="2"/><path d="M6 24c0-4 3-7 6-7l4 7-3 3c2 4 5 7 9 9l3-3 7 4c0 3-3 6-7 6C14 43 6 34 6 24z" fill="#2f6fe0"/></svg><div><span>Calls Offered</span><b id="kO">0</b></div><p class="tt" id="t2"></p></div>
+      <div class="kpi k3"><svg viewBox="0 0 48 48"><circle cx="22" cy="26" r="16" fill="#cbb8f5"/><path d="M12 22c0-3 2-5 4-5l3 5-2 2c1 3 4 6 7 7l2-2 5 3c0 2-2 4-5 4-8 0-14-7-14-14z" fill="#6a3fc4"/><path d="M30 10a10 10 0 0 1 8 8M30 4a16 16 0 0 1 14 14" stroke="#6a3fc4" stroke-width="2.4" fill="none"/></svg><div><span>Calls Handled</span><b id="kH">0</b></div><p class="tt" id="t3"></p></div>
+      <div class="kpi k4"><svg viewBox="0 0 48 48"><path d="M8 34c0-8 6-18 12-18l3 6-4 4c2 4 4 6 7 7l4-3 6 3c0 5-4 9-9 9C16 42 8 40 8 34z" fill="#c77b3a"/><path d="M26 10h14m0 0l-4-4m4 4l-4 4M40 20H26m0 0l4-4m-4 4l4 4" stroke="#c77b3a" stroke-width="2.4" fill="none"/></svg><div><span>Calls Handled With in Thrshold</span><b id="kT">0</b></div><p class="tt" id="t4"></p></div>
+    </div>
+    <p class="hint">Click any bar, slice, point or table row to cross-filter the page · click again to clear</p>
+
+    <section class="page on" id="ov">
+      <div class="grid">
+        <div class="card c6"><h3>Top Three Agents With Answer Time</h3><div class="fig"><canvas id="cTop"></canvas></div></div>
+        <div class="card c3"><h3>Calls Abandon by Month</h3><div class="fig"><canvas id="cAb"></canvas></div></div>
+        <div class="card c3"><h3>Calls Handled by Project</h3><div class="fig"><canvas id="cProj"></canvas></div></div>
+        <div class="card c6"><h3>Average ASA by Agent</h3><div class="fig"><canvas id="cAsa"></canvas></div></div>
+        <div class="card c6"><h3>Calls Abandon by month and Month Change Rate</h3><table><thead><tr><th>Month</th><th>Sum of Calls Abandon</th><th>Month Over Month</th><th>Month Change Rate</th></tr></thead><tbody id="tb"></tbody></table></div>
+      </div>
+    </section>
+    <section class="page" id="pf">
+      <div class="grid">
+        <div class="card c4"><h3>Handled vs Offered</h3><div class="fig"><canvas id="g1"></canvas></div></div>
+        <div class="card c4"><h3>Within Threshold vs Handled</h3><div class="fig"><canvas id="g2"></canvas></div></div>
+        <div class="card c4"><h3>Average ASA by Month</h3><div class="fig"><canvas id="cAm"></canvas></div></div>
+        <div class="card c12"><h3>Calls Handled Within Threshold by Agent (and % of total)</h3><div class="fig t"><canvas id="cTh"></canvas></div></div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+{
+Chart.register(ChartDataLabels);
+const AG=['Ahmed','Ali','Dina','Fatma','Hassan','Huda','Khaled','Laila','Mona','Nour','Omar','Rania','Samir','Sara','Tariq','Youssef'];
+const PR=['Project A','Project B','Project C'],MO=['February','March','April'];
+let seed=11;const r=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const R=[];
+AG.forEach((a,ai)=>MO.forEach((m,mi)=>PR.forEach((p,pi)=>{
+  if(pi===2&&r()<0.75)return;
+  const f=Math.round((pi===2?3000:16000)+r()*14000),o=Math.round(f*(0.68+r()*0.08));
+  const ab=Math.round(o*(mi===1?0.035+r()*0.02:0.003+r()*0.003));const h=o-ab;const t=Math.round(h*(0.9+r()*0.06));
+  R.push({a,p,mi,f,o,h,t,ab,asa:Math.round(3+r()*13+(ai%4)),ans:Math.round(h*(2.4+r()*1.2))});
+})));
+const fmt=n=>n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(n>=1e5?0:1)+'K':String(Math.round(n));
+const num=n=>Math.round(n).toLocaleString('en-US');
+// filters
+let F={p:'all',m:'all',a:'all'};
+const opt=(id,list,k)=>{const s=document.getElementById(id);s.add(new Option('All','all'));list.forEach((t,i)=>s.add(new Option(t,k==='m'?String(i):t)));s.onchange=()=>{F[k]=s.value;draw()};return s};
+const sP=opt('sP',PR,'p'),sM=opt('sM',MO,'m'),sA=opt('sA',AG,'a');
+const tog=(k,v)=>{F[k]=F[k]===v?'all':v;draw()};
+// icon strip
+const IC={filter:'<path d="M5 6h22l-8 10v9l-6 3V16z"/>',home:'<path d="M5 15l11-9 11 9M8 13v13h16V13"/><path d="M13 26v-7h6v7"/>',chart:'<path d="M4 26h24M5 26V6"/><path d="M8 20l5-6 4 3 5-8 4 4"/><circle cx="13" cy="14" r="1.6"/><circle cx="22" cy="9" r="1.6"/>',team:'<circle cx="16" cy="11" r="3.5"/><circle cx="8" cy="15" r="2.8"/><circle cx="24" cy="15" r="2.8"/><path d="M9 26c0-4 3-7 7-7s7 3 7 7M3 26c0-3 2-5 5-5M29 26c0-3-2-5-5-5"/>',bulb:'<path d="M11 19c-2-2-3-4-3-7a8 8 0 0 1 16 0c0 3-1 5-3 7v3H11z"/><path d="M12 25h8M13 28h6"/>'};
+const NAV=[['filter','Filters'],['home','Overview'],['chart','Performance'],['team','Agents view'],['bulb','Insights']];
+const strip=document.getElementById('strip');
+NAV.forEach(([k,t])=>{const b=document.createElement('button');b.dataset.k=k;b.setAttribute('aria-label',t);b.innerHTML='<svg viewBox="0 0 32 32">'+IC[k]+'</svg><span class="tip">'+t+'</span>';b.onclick=()=>nav(k);strip.appendChild(b)});
+function nav(k){if(k==='filter'){fp.classList.toggle('on');return}
+  if(k==='bulb'){ins.classList.toggle('on');return}
+  const pg=k==='home'?'ov':'pf';if(k==='team'){document.getElementById('pf').scrollIntoView({behavior:'smooth'})}
+  strip.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===pg));
+  ttl.innerHTML='<span class="a">Call Center</span> <span class="b">'+(pg==='ov'?'Overview':'Performance')+'</span>';
+  setTimeout(()=>{all.forEach(c=>{c.resize();c.reset();c.update()})},30)}
+// charts
+Chart.defaults.font.family="'Segoe UI',Cairo,Arial";Chart.defaults.font.weight='600';
+const tip={backgroundColor:'#fff',titleColor:'#111',bodyColor:'#111',borderColor:'#999',borderWidth:1,padding:9,displayColors:false};
+const DL={color:()=>getComputedStyle(document.body).getPropertyValue('--txt'),font:{size:11,weight:'700'}};
+const o=(x={})=>{const b={maintainAspectRatio:false,animation:{duration:900,easing:'easeOutCubic'},layout:{padding:{top:16,right:30}},plugins:{legend:{display:false},tooltip:tip,datalabels:DL}};return Object.assign(b,x,{plugins:Object.assign({},b.plugins,x.plugins||{})})};
+const mk=(id,c)=>new Chart(document.getElementById(id),c);
+const top=mk('cTop',{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:['#2ee59d','#5aefb4','#9ff6d4'],barPercentage:.75}]},options:o({indexAxis:'y',scales:{x:{display:false,grace:'12%'},y:{grid:{display:false}}},onClick:(e,els)=>{if(els.length)tog('a',top.data.labels[els[0].index])},plugins:{datalabels:Object.assign({},DL,{anchor:'end',align:'right',formatter:v=>fmt(v)}),tooltip:Object.assign({},tip,{callbacks:{label:c=>'Answer time: '+num(c.raw)+' sec'}})}})});
+const ab=mk('cAb',{type:'pie',data:{labels:MO,datasets:[{data:[],backgroundColor:['#7ff5c8','#2ee59d','#b9f9e0'],borderColor:'#1e2b33',borderWidth:1}]},options:o({onClick:(e,els)=>{if(els.length)tog('m',String(els[0].index))},layout:{padding:{top:30,bottom:30,left:40,right:40}},plugins:{datalabels:Object.assign({},DL,{anchor:'end',align:'end',offset:2,textAlign:'center',font:{size:10.5,weight:'700'},formatter:(v,c)=>{const t=c.dataset.data.reduce((a,b)=>a+b,0);return c.chart.data.labels[c.dataIndex]+'\n'+fmt(v)+' ('+Math.round(v/t*100)+'%)'}}),tooltip:Object.assign({},tip,{callbacks:{label:c=>c.label+': '+num(c.raw)+' abandoned'}})}})});
+const pj=mk('cProj',{type:'bar',data:{labels:PR,datasets:[{data:[],backgroundColor:'#2ee59d'}]},options:o({scales:{y:{display:false,grace:'15%'},x:{grid:{display:false}}},onClick:(e,els)=>{if(els.length)tog('p',PR[els[0].index])},plugins:{datalabels:Object.assign({},DL,{anchor:'end',align:'top',formatter:v=>fmt(v)}),tooltip:Object.assign({},tip,{callbacks:{label:c=>'Handled: '+num(c.raw)}})}})});
+const asa=mk('cAsa',{type:'line',data:{labels:AG,datasets:[{data:[],borderColor:'#2ee59d',backgroundColor:'#2ee59d',pointRadius:6,pointHoverRadius:9,borderWidth:2.5,pointBorderColor:'#9ff6d4'}]},options:o({scales:{y:{display:false,grace:'20%'},x:{grid:{display:false},ticks:{maxRotation:40,minRotation:40}}},onClick:(e,els)=>{if(els.length)tog('a',AG[els[0].index])},plugins:{datalabels:Object.assign({},DL,{align:'top'}),tooltip:Object.assign({},tip,{callbacks:{label:c=>'Avg ASA: '+c.raw+' sec'}})}})});
+const gauge=id=>mk(id,{type:'doughnut',data:{labels:['Achieved','Remaining'],datasets:[{data:[0,1],backgroundColor:['#2ee59d','rgba(127,127,127,.25)'],borderWidth:0}]},options:o({circumference:180,rotation:-90,cutout:'72%',plugins:{datalabels:{display:false},tooltip:Object.assign({},tip,{callbacks:{label:c=>c.label+': '+(c.raw*100).toFixed(1)+'%'}})}}),plugins:[{id:'t',afterDraw(c){const{ctx,chartArea:a}=c;ctx.save();ctx.font='800 26px Segoe UI, Arial';ctx.fillStyle='#2ee59d';ctx.textAlign='center';ctx.fillText((c.data.datasets[0].data[0]*100).toFixed(1)+'%',(a.left+a.right)/2,a.bottom-12);ctx.restore()}}]});
+const g1=gauge('g1'),g2=gauge('g2');
+const am=mk('cAm',{type:'line',data:{labels:MO,datasets:[{data:[],borderColor:'#2ee59d',backgroundColor:'rgba(46,229,157,.2)',fill:true,tension:.4,pointRadius:6,borderWidth:3}]},options:o({scales:{y:{display:false,grace:'25%'},x:{grid:{display:false}}},onClick:(e,els)=>{if(els.length)tog('m',String(els[0].index))},plugins:{datalabels:Object.assign({},DL,{align:'top',formatter:v=>v+' s'})}})});
+const th=mk('cTh',{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:'#2ee59d'}]},options:o({scales:{y:{display:false,grace:'15%'},x:{grid:{display:false}}},onClick:(e,els)=>{if(els.length)tog('a',th.data.labels[els[0].index])},plugins:{datalabels:Object.assign({},DL,{anchor:'end',align:'top',font:{size:10,weight:'700'},formatter:v=>fmt(v)+'\n'+(v/th._tot*100).toFixed(1)+'%',textAlign:'center'}),tooltip:Object.assign({},tip,{callbacks:{label:c=>num(c.raw)+' calls · '+(c.raw/th._tot*100).toFixed(1)+'% of total'}})}})});
+const all=[top,ab,pj,asa,g1,g2,am,th];
+function colors(){const t=getComputedStyle(document.body).getPropertyValue('--txt').trim();all.forEach(c=>{['x','y'].forEach(k=>{if(c.options.scales&&c.options.scales[k]){c.options.scales[k].ticks=Object.assign(c.options.scales[k].ticks||{},{color:t})}});c.update()})}
+// count-up
+const prev={};const count=(id,v)=>{const b=document.getElementById(id),a=prev[id]||0,t0=performance.now();prev[id]=v;(function f(t){const p=Math.min((t-t0)/900,1),e=1-Math.pow(1-p,3);b.textContent=fmt(a+(v-a)*e);if(p<1)requestAnimationFrame(f)})(t0)};
+function draw(){
+  sP.value=F.p;sM.value=F.m;sA.value=F.a;
+  const ok=(x,skip)=>(skip==='p'||F.p==='all'||x.p===F.p)&&(skip==='m'||F.m==='all'||x.mi===+F.m)&&(skip==='a'||F.a==='all'||x.a===F.a);
+  const sel=R.filter(x=>ok(x));const s=(k,xs=sel)=>xs.reduce((a,x)=>a+x[k],0);
+  const Fc=s('f'),O=s('o'),H=s('h'),T=s('t'),AB=s('ab');
+  count('kF',Fc);count('kO',O);count('kH',H);count('kT',T);
+  const tipH=`Offered: <b>${num(O)}</b><br>Handled: <b>${num(H)}</b> (${(H/O*100).toFixed(1)}%)<br>Within threshold: <b>${num(T)}</b><br>Abandoned: <b>${num(AB)}</b>`;
+  ['t1','t2','t3','t4'].forEach(t=>document.getElementById(t).innerHTML=tipH);
+  const chips=[];if(F.p!=='all')chips.push(['p',F.p]);if(F.m!=='all')chips.push(['m',MO[+F.m]]);if(F.a!=='all')chips.push(['a',F.a]);
+  document.getElementById('chips').innerHTML=chips.length?'Filtered by: '+chips.map(c=>'<b data-k="'+c[0]+'">'+c[1]+' ✕</b>').join(' '):'';
+  document.querySelectorAll('#chips b').forEach(b=>b.onclick=()=>{F[b.dataset.k]='all';draw()});
+  const byA={};sel.forEach(x=>{const v=byA[x.a]=byA[x.a]||{ans:0,t:0,asa:[]};v.ans+=x.ans;v.t+=x.t;v.asa.push(x.asa)});
+  const t3=Object.entries(byA).sort((a,b)=>b[1].ans-a[1].ans).slice(0,3);top.data.labels=t3.map(x=>x[0]);top.data.datasets[0].data=t3.map(x=>x[1].ans);top.update();
+  const base=R.filter(x=>ok(x,'m'));const abM=MO.map((_,i)=>s('ab',base.filter(x=>x.mi===i)));
+  ab.data.datasets[0].data=abM;ab.data.datasets[0].backgroundColor=MO.map((_,i)=>F.m==='all'||+F.m===i?['#7ff5c8','#2ee59d','#b9f9e0'][i]:'rgba(127,127,127,.3)');ab.update();
+  const pbase=R.filter(x=>ok(x,'p'));pj.data.datasets[0].data=PR.map(p=>s('h',pbase.filter(x=>x.p===p)));pj.data.datasets[0].backgroundColor=PR.map(p=>F.p==='all'||F.p===p?'#2ee59d':'rgba(46,229,157,.25)');pj.update();
+  const abase=R.filter(x=>ok(x,'a'));asa.data.datasets[0].data=AG.map(a=>{const xs=abase.filter(x=>x.a===a);return xs.length?Math.round(xs.reduce((q,x)=>q+x.asa,0)/xs.length):null});
+  asa.data.datasets[0].pointBackgroundColor=AG.map(a=>F.a==='all'||F.a===a?'#2ee59d':'rgba(127,127,127,.4)');asa.update();
+  document.getElementById('tb').innerHTML=MO.map((m,i)=>{const pv=i?abM[i-1]:null,ch=pv?((abM[i]-pv)/pv*100):null;
+    return `<tr data-m="${i}" class="${F.m===String(i)?'on':''}"><td class="r">${m}</td><td class="r">${num(abM[i])}</td><td class="r">${pv==null?'':num(pv)}</td><td class="r">${ch==null?'':(ch>0?'<span class="up">🡑</span> ':'<span class="dn">🡓</span> ')+ch.toFixed(2)+'%'}</td></tr>`}).join('');
+  document.querySelectorAll('#tb tr').forEach(tr=>tr.onclick=()=>tog('m',tr.dataset.m));
+  g1.data.datasets[0].data=[O?H/O:0,O?1-H/O:1];g1.update();g2.data.datasets[0].data=[H?T/H:0,H?1-T/H:1];g2.update();
+  am.data.datasets[0].data=MO.map((_,i)=>{const xs=base.filter(x=>x.mi===i);return xs.length?+(xs.reduce((q,x)=>q+x.asa,0)/xs.length).toFixed(1):null});am.update();
+  const ths=Object.entries(byA).sort((a,b)=>b[1].t-a[1].t);th._tot=T||1;th.data.labels=ths.map(x=>x[0]);th.data.datasets[0].data=ths.map(x=>x[1].t);th.update();
+  const peak=abM.indexOf(Math.max(...abM)),best=ths[0];
+  document.getElementById('insL').innerHTML=[`Abandoned calls peak in <b>${MO[peak]}</b> (${num(abM[peak])}) — check staffing for that month.`,`Handled rate is <b>${(H/O*100).toFixed(1)}%</b> of offered calls; ${(T/H*100).toFixed(1)}% within threshold.`,best?`<b>${best[0]}</b> handles the most calls within threshold.`:'',`Forecast accuracy: offered calls are ${(O/Fc*100).toFixed(1)}% of forecast.`].map(x=>'<li>'+x+'</li>').join('');
+}
+document.getElementById('clr').onclick=()=>{F={p:'all',m:'all',a:'all'};draw()};
+document.getElementById('theme').onclick=e=>{document.body.classList.toggle('light');e.target.textContent=document.body.classList.contains('light')?'Dark mode':'Light mode';colors()};
+strip.children[1].classList.add('on');colors();draw();
+}
+</script>
+<a href="../index.html#works" dir="rtl" style="position:fixed;bottom:16px;right:16px;z-index:9999;background:#0d1b2a;color:#2ee59d;border:1px solid #2ee59d;border-radius:999px;padding:9px 16px;font-family:Cairo,sans-serif;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4)">→ العودة إلى أعمالي</a>
+</body>
+</html>
