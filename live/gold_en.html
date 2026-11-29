@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<script>/*iz-tr-runtime*/(function(){var ALL=[["مركز القيادة هو نظام إدارة قانوني متكامل يجمع القضايا والجلسات والعملاء والمهام والمستندات في لوحة تحكم واحدة: جدولة الجلسات ومتابعة تعارضاتها لحظيًا، تنبيهات ذكية للمهام والمواعيد المتأخرة، مؤشرات جودة بيانات وتقارير أداء تحليلية، أرشفة مرتبطة بمستندات Drive، ومزامنة مباشرة مع Google Sheets — لتسريع سير العمل داخل المكتب وتقليل الأخطاء التشغيلية اليومية", "Command Center is an integrated legal management system that brings cases, hearings, clients, tasks and documents into one dashboard: hearing scheduling with live conflict checks, smart alerts for overdue tasks and deadlines, data-quality indicators and performance reports, archiving linked to Drive documents, and live sync with Google Sheets — to speed up the firm's workflow and cut daily operational errors"], ["قراءة Google Sheet ممكنة مباشرة عبر CSV/GViz، لكن الكتابة (تعديل رصيد افتتاحي) تحتاج صلاحية كتابة حقيقية، وGoogle لا تسمح بذلك من متصفح مباشرة بدون Backend. لذلك يجب نشر Google Apps Script كـ Web App يملك صلاحية الكتابة على نفس الملف، وربط رابطه هنا. بدون هذا الرابط، ستعمل الأرصدة بقراءة فقط من الورقة وتُحفظ التعديلات محليًا كنسخة احتياطية غير متزامنة", "Reading a Google Sheet is possible directly via CSV/GViz, but writing (editing an opening balance) needs real write access, which Google does not allow straight from a browser without a backend. So a Google Apps Script must be published as a Web App with write access to the same file, and its link set here. Without it, balances are read-only from the sheet and edits are saved locally as an unsynced backup"], ["بعد الضغط على «حفظ»، اضغط الزر التالي لتنزيل نسخة جديدة من نفس الملف ومعها الرابط مضمّن بداخلها فعليًا. بعدها استبدل بها الملف القديم في أي مكان تشاركه (Google Drive، فلاشة، سيرفر الشركة...). أي شخص يفتح هذه النسخة الجديدة سيجد الرابط جاهزًا دون أي إعداد، والنسخة الموزّعة لن تحتوي على هذا الزر", "After pressing “Save”, press the next button to download a new copy of the same file with the link embedded inside it. Then replace the old file wherever you share it (Google Drive, USB, company server...). Anyone opening the new copy will find the link ready with no setup, and the distributed copy will not include this button"], ["هذا القسم اختياري ومخصص فقط لمن يريد تفعيل الحفظ/التعديل/الحذف الفعلي (وليس التجريبي) على جوجل شيتس والتقويم و Drive. الملف نفسه لا يحتوي على أي كلمات مرور أو صلاحيات — كل عملية حساسة تُرسل إلى سكربت خارجي (Google Apps Script) تقوم أنت بإنشائه ونشره، وهو من يتصل فعليًا بحسابك بأمان", "This section is optional and only for those who want real (not demo) save/edit/delete on Google Sheets, Calendar and Drive. The file itself holds no passwords or permissions — every sensitive operation is sent to an external script (Google Apps Script) that you create and publish, and that script is what securely connects to your account"], ["هذه عملية موسومة كتحويل داخلي لكن لم يتم العثور على الحركة المقابلة لها (بنفس المبلغ، اتجاه معاكس، حساب آخر، خلال 3 أيام). هذا يُنتج غالبًا رصيدًا سالبًا خاطئًا في أحد الحسابين — إما بتسجيل نصف التحويل فقط، أو بخطأ في المبلغ أو الحساب أو الاتجاه. صحّح أو أكمل هذه العملية في المصدر", "This transaction is tagged as an internal transfer but its matching entry was not found (same amount, opposite direction, another account, within 3 days). This usually creates a wrong negative balance in one of the two accounts — either only half the transfer was recorded, or the amount, account or direction is wrong. Fix or complete this transaction at the source"], ["الأسباب المحتملة: (١) لم يُدخل رصيد افتتاحي صحيح لهذا الحساب من صفحة «الحسابات الشخصية»، (٢) تسجيل مصروف من هذا الحساب دون تسجيل الدخل أو التحويل الداخلي المقابل له، (٣) خطأ في تحديد «الاتجاه» (داخل/خارج) لإحدى العمليات. راجع الرصيد الافتتاحي أولًا ثم تدقيق حركات هذا الحساب", "Possible causes: (1) no correct opening balance was entered for this account on the “Personal accounts” page, (2) an expense was recorded from this account without the matching income or internal transfer, (3) the “direction” (in/out) of a transaction is wrong. Check the opening balance first, then audit this account's movements"], ["لقطة تنفيذية للحسابات والسيولة والحركة. الرصيد الافتتاحي لكل حساب (الرصيد الفعلي قبل بدء تسجيل الحركات) مرتبط الآن بورقة Google Sheet مخصّصة بدل تخزينه داخل الملف — أي تعديل هنا يُكتب في الورقة مباشرة، وتبقى نسخة محلية للطوارئ فقط عند انقطاع الاتصال", "An executive snapshot of accounts, liquidity and movement. Each account's opening balance (the real balance before recording started) is now linked to a dedicated Google Sheet tab instead of being stored in the file — any change here is written to the sheet directly, with a local copy kept only for emergencies when offline"], ["الملف مفتوح مباشرة (file://). المزامنة تعمل عبر مسار اتصال احتياطي تلقائيًا في هذه الحالة، وقد تكون أبطأ قليلًا من الاستضافة العادية. إن فشلت المزامنة، أعد المحاولة، أو فضّل استضافة الملف (GitHub Pages ونحوها) لأفضل أداء", "The file is opened directly (file://). Sync uses an automatic fallback connection in this case and may be a bit slower than normal hosting. If sync fails, retry, or host the file (GitHub Pages or similar) for best performance"], ["لا يتم تخزين OAuth Tokens أو كلمات مرور داخل هذا الملف. العمليات الحساسة تعتمد على Apps Script Backend بعد ضبطه. إن تركت هذا القسم فارغًا، يبقى النظام يعمل بشكل طبيعي في الوضع التجريبي أو للقراءة فقط من جوجل شيتس", "No OAuth tokens or passwords are stored in this file. Sensitive operations rely on the Apps Script backend once set up. If you leave this section empty, the system keeps working normally in demo mode or read-only from Google Sheets"], ["بياناتك تبقى في متصفحك (LocalStorage) فقط. لا تتبع، لا تحليلات خارجية، ولا إرسال لعملياتك إلى أي خادم. الاتصالات الخارجية الوحيدة: جدول Google الخاص بك ومزود سعر الذهب المختار", "Your data stays in your browser (LocalStorage) only. No tracking, no external analytics, and your transactions are never sent to any server. The only external connections: your Google Sheet and the chosen gold price provider"], ["نسخة مطابقة لداشبورد Excel الأصلي: لوحة كحلية، شريط جانبي قرمزي بتبويبين، عنوان أسود-أحمر، بطاقات كريمية بتظليل، أعمدة ثلاثية الأبعاد، وصفحة «الدوائر المضيئة» للتصميم البديل", "Faithful copy of the original Excel dashboard: navy panel, crimson two-tab sidebar, black-red title, shaded cream cards, 3D columns, and a “glowing circles” page for the alternate design"], ["أنشئ مشروع Apps Script مرتبط بجدول البيانات، أضف كودًا يستقبل أوامر مثل CREATE_OR_UPDATE_CASE و DELETE_CASE وغيرها وينفذها على الشيت، ثم انشره كـ Web App والصق رابط exec هنا", "Create an Apps Script project bound to the spreadsheet, add code that receives commands such as CREATE_OR_UPDATE_CASE and DELETE_CASE and runs them on the sheet, then publish it as a Web App and paste the exec link here"], ["نمط القراءة المباشر يحتاج إلى ورقة متاحة للرابط أو طريقة نشر مناسبة. تكامل OAuth الكامل يحتاج طبقة مصادقة/Backend مناسبة مستقبلًا، ولا يتم تخزين أي Google credentials داخل", "Direct reading needs a sheet open to link viewers or a suitable publish method. Full OAuth integration needs an authentication/backend layer in the future, and no Google credentials are stored inside"], ["يتم تجاهل الصفوف الفارغة وصف «الاجمالي» تلقائيًا لأنها ليست عمليات شراء. الصفوف التي بها أخطاء حرجة (وزن/سعر/تاريخ) تُستبعد من الحسابات وتظهر هنا", "Empty rows and the “Total” row are skipped automatically because they are not purchases. Rows with critical errors (weight/price/date) are excluded from calculations and listed here"], ["معرّف مجلد Google Drive (اختياري، لاستخدامات مستقبلية). فتح روابط المستندات الحالي لا يحتاج هذا الحقل إطلاقًا — يكفي أن تضع رابط كل مستند في عمود", "Google Drive folder ID (optional, for future use). Opening document links does not need this field at all — just put each document's link in the column"], ["تُحفظ نسخة من بيانات القضايا والعملاء مؤقتًا داخل متصفحك (Local Storage) لتسريع التحميل، بما قد يشمل بيانات سرية. تُحذف هذه النسخة تلقائيًا بعد", "A copy of case and client data is cached in your browser (Local Storage) to speed up loading, which may include confidential data. This copy is deleted automatically after"], ["أسعار المزودين هي أسعار الذهب العالمية (بدون مصنعية أو ضرائب محلية). للحصول على أسعار السوق المحلي أدخل السعر يدويًا أو خصّص سعر كل عيار", "Provider prices are global gold prices (no making charges or local taxes). For local market prices, enter the price manually or set a price per karat"], ["نسخة مطابقة لتصميم Tableau الأصلي: إطار برتقالي ← قرمزي، لوحة خوخية، شريط جانبي منحني بأيقونات المضخات، بطاقات بإطار برتقالي سميك", "Faithful copy of the original Tableau design: orange-to-crimson frame, peach panel, curved sidebar with pump icons, thick orange-framed cards"], ["سيتم حذف كل بيانات القضايا والعملاء المخزنة مؤقتًا في هذا المتصفح. لن يتم حذف أي شيء من المصدر (Google Sheets). هل تريد المتابعة؟", "All case and client data cached in this browser will be deleted. Nothing will be deleted from the source (Google Sheets). Continue?"], ["يجب أن يكون الجدول مشاركًا للقراءة العامة («أي شخص لديه الرابط») أو منشورًا كـ CSV. لا يتم تخزين أي مفاتيح سرية في هذا الملف", "The sheet must be shared for public viewing (“Anyone with the link”) or published as CSV. No secret keys are stored in this file"], ["تم تنزيل نسخة محدّثة (بدون أدوات المدير) — استبدل بها الملف القديم في أي مكان تشاركه ليظهر الرابط والاسم في أي متصفح أو جهاز", "Updated copy downloaded (without admin tools) — replace the old file wherever you share it so the link and name appear on any browser or device"], ["لم يتم ربط رابط Google Apps Script؛ تم الحفظ محليًا فقط ولن يظهر التعديل في الورقة حتى تربط الرابط من مركز اتصال البيانات", "Google Apps Script link is not set; saved locally only, and the change will not appear in the sheet until you set the link in the data connection center"], ["هذه عملية مالية متوقعة وليست حركة نقدية فعلية بعد. يجب متابعتها قبل موعدها والتأكد من توفر السيولة في الحساب المحدد للخصم", "This is an expected financial transaction, not an actual cash movement yet. Follow it up before its date and make sure the chosen account has enough cash"], ["تعذر الوصول إلى Google Sheet. قد تكون الصلاحيات أو طريقة النشر غير مناسبة، أو أن رابط CSV المنشور غير متاح مباشرة", "Could not reach the Google Sheet. Permissions or the publish method may be unsuitable, or the published CSV link is not directly available"], ["لا توجد التزامات قادمة ضمن الفترة المحددة. الالتزامات السابقة المستحقة أصبح لها شاشة مخصصة من القائمة الجانبية", "No upcoming commitments in the selected period. Past-due commitments now have their own screen in the sidebar"], ["سيتم مسح رابط Google Sheet المحفوظ من هذا المتصفح نهائيًا. لن يتم حذف أي شيء من الشيت نفسه. هل تريد المتابعة؟", "The saved Google Sheet link will be removed from this browser permanently. Nothing will be deleted from the sheet itself. Continue?"], ["تعذر الكتابة في Google Sheet (تحقق من رابط Apps Script والصلاحيات). تم حفظ القيمة محليًا كنسخة احتياطية فقط", "Could not write to Google Sheet (check the Apps Script link and permissions). The value was saved locally as a backup only"], ["البند 15: أدخل الرصيد الدائن المُرحّل بالسالب. المبلغ الإضافي يُضاف للبند (مثلاً مشتريات صفرية بدون ملف", "Line 15: enter the carried-forward credit as a negative. The extra amount is added to the line (e.g. zero-rated purchases without a file"], ["الاتجاه الحالي لا يحقق تعادلاً خلال أفق التوقع — يستوجب تدخلاً لخفض المصروفات أو زيادة الإيرادات", "The current trend does not break even within the horizon — cut expenses or grow revenue"], ["معرّف تقويم Google الذي تريد أن تُضاف إليه مواعيد الجلسات تلقائيًا (تجده في إعدادات التقويم على", "The Google Calendar ID where hearing dates should be added automatically (find it in the calendar settings on"], ["لا يوجد سعر ذهب حالي. أدخل سعرًا يدويًا أو اختر مزودًا في الإعدادات — القيم الحالية غير محسوبة", "No current gold price. Enter a manual price or choose a provider in settings — current values are not calculated"], ["قائمة الدخل للتغليف والبلاستيك حقيقية (يناير–أبريل 2026) · فرع المعادن وBOM والطاقة افتراضية", "Packaging & plastics income statements are real (Jan–Apr 2026) · metals branch, BOM and energy are simulated"], ["والصق رابط Google Sheet (مشارك للقراءة العامة) ثم اضغط «مزامنة الآن»، أو ارفع ملف CSV محليًا", "and paste a Google Sheet link (shared for public viewing), then press “Sync now”, or upload a CSV file locally"], ["الداخل والخارج حسب الفترة — مرّر الفأرة لعرض التفاصيل، واضغط على أي يوم لعرض تفاصيله الكاملة", "Money in and out by period — hover for details, click any day for the full breakdown"], ["يظهر هذا الاسم في الشريط الجانبي، عنوان الصفحة، تحية لوحة التحكم، وتذييل المستندات المطبوعة", "This name appears in the sidebar, page title, dashboard greeting and printed document footer"], ["اضغط على أي منتج أو منصة أو مسؤول توصيل أو نوع عميل لتفلتر اللوحة · اضغط مرة ثانية للإلغاء", "Click any product, platform, delivery agent or customer type to filter · click again to clear"], ["أنت غير متصل بالإنترنت. يتم العرض من آخر بيانات وآخر سعر معروف محليًا — الأسعار ليست لحظية", "You are offline. Showing the last data and last known price stored locally — prices are not live"], ["الالتزامات التي فات موعد استحقاقها ولم تُسدَّد بعد — يُفضّل مراجعتها وتسويتها في أقرب وقت", "Commitments past their due date and not yet paid — review and settle them as soon as possible"], ["إطار عسلي منقّط، قائمة قطرات جانبية، شريط عنوان كالشريطة، زر ON/OFF للوضع الفاتح والداكن", "honey dotted frame, side drop menu, ribbon title bar, ON/OFF light/dark switch"], ["يستخدم نموذج انحدار خطي على البيانات التاريخية. الخطوط المتصلة = فعلي، والمتقطعة = متوقع", "Regression model on historical data. Solid lines = actual, dashed = forecast"], ["يظهر هنا فقط ما يستحق اليوم أو بعد اليوم — أما الالتزامات السابقة فتظل ضمن سجل المعاملات", "Only items due today or later appear here — past commitments stay in the transaction log"], ["ريال. مطلوب تدبير هذا المبلغ خلال الفترة القادمة من خلال تحصيل العملاء أو تسهيلات بنكية", "SAR. Cover it soon through collections or bank facilities"], ["التصحيحات من الفترات السابقة تتجاوز ±5,000 ريال — يلزم تقديم إقرار معدّل للفترة السابقة", "Corrections from previous periods exceed ±SAR 5,000 — an amended return for the previous period is required"], ["بند المواد تجاوز الموازنة بسبب ارتفاع سعر الحديد — يُقترح تثبيت السعر للكميات المتبقية", "Materials went over budget because steel prices rose — lock the price for the remaining quantities"], ["توزيع المصاريف التشغيلية حسب الفئات الرئيسية باستخدام الأعمدة الأفقية لتسهيل المقارنة", "Operating expenses by main category, shown as horizontal bars for easy comparison"], ["يتعرّف البرنامج على نوع كل ملف وكل ورقة تلقائيًا — ترتيب الأوراق واسم الملف غير مهمين", "The tool detects each file and sheet type automatically — sheet order and file names don't matter"], ["ملف التفاصيل + تقرير المبيعات الحكومية + إقرار السيستم (+ المشتريات الصفرية إن وجدت", "Details file + government sales report + system return (+ zero-rated purchases, if any"], ["قيمة سالبة تم تصحيح إشارتها تلقائيًا حسب عمود «الاتجاه»، يُفضّل مراجعتها في المصدر", "Negative value whose sign was fixed automatically by the “direction” column — review it at the source"], ["تم تفعيل ملء الشاشة. الرجاء تدوير الجهاز أفقياً يدوياً (تأكد أن قفل الدوران مغلق", "Full screen is on. Please rotate your device to landscape (make sure rotation lock is off"], ["مقارنة بند بند بين المبالغ المخططة والمصروفات الفعلية مع نسب التجاوز أو التوفير", "Line-by-line planned vs. actual, with overrun or saving %"], ["يوضح التطور الشهري للإيرادات (المبيعات)، المصروفات الفعلية، وصافي الربح الشهري", "Monthly revenue (sales), actual expenses and net profit"], ["الرابط محفوظ حاليًا في هذا المتصفح — يبقى محفوظًا بعد إغلاق الملف وإعادة فتحه", "The link is saved in this browser — it stays saved after closing and reopening the file"], ["التصنيفات بعد استبعاد التحويلات الداخلية — مرّر الفأرة على القطاع لعرض المبلغ", "Categories excluding internal transfers — hover over a slice to see the amount"], ["لا يتم الادعاء بإنشاء Event بدون Apps Script Backend. اضبط Backend URL أولًا", "No event is claimed without the Apps Script backend. Set the Backend URL first"], ["تعذر الوصول إلى ورقة الأرصدة الافتتاحية. تأكد من اسم الورقة وصلاحيات الوصول", "Could not reach the opening balances sheet. Check the sheet name and access rights"], ["نسبة البيانات غير الصالحة مرتفعة؛ تم إيقاف الاستبدال الآمن للبيانات الحالية", "The share of invalid data is high; safe replacement of the current data was stopped"], ["ارفع ملفات السيستم ← يُجهَّز ملف Excel ضريبي منسّق ومطابَق مع إقرار السيستم", "Upload the system files → get a formatted VAT Excel file reconciled with the system return"], ["عملية. السيناريوهات تحرك سعر عيار 24 وتُشتق باقي الأعيرة نسبيًا حسب النقاء", "transactions. Scenarios move the 24K price and derive other karats by purity"], ["هل تريد فتح الداشبورد في وضع ملء الشاشة (عرض أفقي) للحصول على أفضل تجربة؟", "Open the dashboard in full screen (landscape) for the best experience?"], ["تعذّر إنشاء النسخة المحدّثة — لم يتم العثور على مواضع الإعدادات في الملف", "Could not create the updated copy — settings positions not found in the file"], ["لا توجد التزامات سابقة مستحقة حاليًا. جميع الالتزامات إما مسددة أو قادمة", "No past-due commitments right now. All commitments are either paid or upcoming"], ["تم تحميل البيانات لكن أسماء الأعمدة غير كافية للتعرف على الحقول الأساسية", "Data loaded but the column names are not enough to detect the main fields"], ["فاتورة حكومية غير موجودة في «فاتورة مبيعات» — تأكد أنها ضمن ملف التفاصيل", "Government invoice not found in “Sales invoice” — make sure it is in the details file"], ["قائمة الأرباح والخسائر التفاعلية &middot; نسخة تجريبية ببيانات افتراضية", "Interactive P&L &middot; demo with sample data"], ["السعر الحالي غير متاح، يتم استخدام آخر سعر معروف — هذا ليس سعرًا لحظيًا", "Current price unavailable, using the last known price — this is not a live price"], ["البيع قبل إدخال فاتورة الشراء، أو خطأ في الجرد، أو تكرار فاتورة مبيعات", "Selling before the purchase invoice is posted, a stock-count error, or a duplicated sales invoice"], ["ساعة من آخر مزامنة، ويمكنك حذفها فورًا من هنا — خصوصًا على جهاز مشترك", "hours from the last sync, and you can delete it now from here — especially on a shared device"], ["عند فشل المزامنة يستمر النظام باستخدام آخر Snapshot ناجح محفوظ محليًا", "If sync fails, the system keeps using the last successful snapshot saved locally"], ["مطلوب اتخاذ إجراء فوري لتدبير سيولة إضافية أو إعادة جدولة الالتزامات", "Act now to raise liquidity or reschedule commitments"], ["لم يتم حذف أي بيانات تلقائيًا؛ المطلوب مراجعة العمليات المتشابهة فقط", "No data was deleted automatically; just review the similar transactions"], ["طلب كميات زائدة عن الحاجة، أو تغير ذوق المستهلك، أو عرض سيئ للمنتج", "Over-ordering, a change in customer taste, or poor product display"], ["يوضح كيف تطورت المبيعات والأرباح شهراً تلو الآخر للمقارنة المباشرة", "Shows how sales and profit moved month by month for direct comparison"], ["هل تريد فتح الداشبورد بوضع ملء الشاشة للحصول على أفضل تجربة عرض؟", "Open the dashboard in full screen for the best view?"], ["تعتبر منخفضة. يوصى برفعها إلى 1.5x أو أكثر لتأمين هامش أمان مالي", "is low. Raise it to 1.5x or more for a safety margin"], ["لا يوجد رابط محفوظ حاليًا. الصق الرابط ثم اضغط «حفظ» ليتم تسجيله", "No saved link yet. Paste the link and press “Save” to store it"], ["المبيعات للمواطنين (الخدمات الصحية الخاصة / التعليم الأهلي الخاص", "Sales to citizens (private healthcare / private education"], ["لا توجد عمليات صالحة للتحليل بعد. اربط Google Sheet أو ارفع ملف", "No valid transactions to analyze yet. Link a Google Sheet or upload a file"], ["المبيعات للمواطنين (الخدمات الصحية الخاصة/والتعليم الاهلي الخاص", "Sales to citizens (private healthcare / private education"], ["رابط Google Sheet غير صالح. الصق رابط الجدول أو رابط CSV منشور", "Invalid Google Sheet link. Paste the sheet link or a published CSV link"], ["مشكلة في البيانات تمنع احتساب صفوف — راجع تبويب «جودة البيانات", "A data issue prevents calculating rows — check the “Data quality” tab"], ["خطأ في تسعير البيع، أو ارتفاع سعر التكلفة دون تحديث سعر البيع", "Pricing error, or cost went up without updating the selling price"], ["مقارنة المصروفات: الفعلي مقابل التقديري (مقارنة أكبر 20 مصروف", "Expenses: actual vs. estimated (top 20"], ["كميات الحفر أعلى من المقايسة — يلزم أمر تغيير معتمد من المالك", "Excavation quantities exceed the BOQ — an owner-approved change order is needed"], ["هوية المكتب، مصدر البيانات، الواجهة الخلفية، وإعدادات التحديث", "Firm identity, data source, backend and refresh settings"], ["الاستيرادات الخاضعة للضريبة ويُطبق عليها آلية الاحتساب العكسي", "Taxable imports under the reverse-charge mechanism"], ["اضغط على أي صنف في الرسوم أو أي شهر في المنحنى لتفلتر اللوحة", "Click any item in the charts or any month on the curve to filter the dashboard"], ["إيجار معدات الرفع يومي — التحويل إلى إيجار شهري يخفض التكلفة", "Lifting equipment is rented daily — switching to monthly rent cuts the cost"], ["الاستيرادات الخاضعة للضريبة ويطبق عليها الية الاحتساب العكسي", "Taxable imports under the reverse-charge mechanism"], ["اضغط على أي شهر في المنحنى، أو أي مركز تكلفة، لتفلتر الصفحة", "Click any month on the curve or any cost center to filter the page"], ["سيتم الاستمرار باستخدام آخر نسخة بيانات ناجحة محفوظة محليًا", "Continuing with the last successful data copy saved locally"], ["تأكيد أخير: سيتم حذف Snapshot والكاش والإعدادات المحلية فقط", "Final confirmation: only the snapshot, cache and local settings will be deleted"], ["ملاحظات وتوصيات صادرة عن الإدارة المالية بخصوص هذا المشروع", "Notes and recommendations from the finance team on this project"], ["توقع الإيرادات والمصروفات وصافي الربح للأشهر الستة القادمة", "Revenue, expense and net profit forecast for the next 6 months"], ["من إجمالي الالتزامات. يستحق متابعة خاصة من الإدارة المالية", "of total commitments. Needs close finance follow-up"], ["سعر الذهب الحالي (عيار 24) أقل من متوسط تكلفة الشراء بنسبة", "The current gold price (24K) is below your average purchase cost by"], ["يوضح التوزيع النسبي للمصروفات الفعلية حسب الفئات الرئيسية", "Share of actual expenses by main category"], ["يومي، أسبوعي، شهري، أو مخصص اعتمادًا على البيانات الحالية", "Daily, weekly, monthly or custom, based on current data"], ["مراجعة العملية ومقارنتها بالنمط المعتاد قبل إغلاق التنبيه", "Review the transaction and compare it with the usual pattern before closing the alert"], ["متابعة العملية والتأكد من الإجراء المناسب في الوقت المحدد", "Follow up the transaction and take the right action on time"], ["إجمالي الإيرادات، المصروفات، وصافي الربح للفترة المختارة", "Total revenue, expenses and net profit for the selected period"], ["تأخر مقاول الباطن في الأسفلت يرفع تكلفة المعدات المتوقفة", "The asphalt subcontractor's delay raises idle equipment cost"], ["من إجمالي المديونيات. التنويع ضروري لتقليل مخاطر التركيز", "of total receivables. Diversify to cut concentration risk"], ["المصدر أعاد HTML أو استجابة فارغة — تأكد أن مشاركة الشيت", "The source returned HTML or an empty response — make sure the sheet is shared as"], ["هو المصدر الخارجي الأساسي، مع Cache محلي كطبقة استمرارية", "is the main external source, with a local cache as a continuity layer"], ["يجب إدخال رابط Google Sheet في مركز اتصال البيانات أولًا", "Enter the Google Sheet link in the data connection center first"], ["صافي المردودات الحكومية المستبعدة لا يطابق تقرير الحكومي", "Net excluded government returns does not match the government report"], ["لم يُرفع «إقرار السيستم» — المطابقة مع السيستم غير متاحة", "“System return” not uploaded — reconciliation with the system is unavailable"], ["عروض ترويجية للأصناف الراكدة وتقليل كميات الطلب القادمة", "Promote slow movers and cut the next order quantities"], ["مراجعة فواتير الشراء المعلقة وجرد الأصناف السالبة فوراً", "Review pending purchase invoices and count negative items now"], ["متوسط تكلفة الشراء لديك أقل من سعر عيار 24 الحالي بنسبة", "Your average purchase cost is below the current 24K price by"], ["لا يوجد اتصال بالإنترنت. يتم عرض آخر نسخة محفوظة محليًا", "No internet connection. Showing the last copy saved locally"], ["ثانيًا: الفواتير الحكومية المستبعدة من المبيعات العادية", "2. Government invoices excluded from regular sales"], ["ر.س خلال الفترة المختارة، وهو الأكبر بين فئات المصاريف", "SAR in the selected period, the largest expense category"], ["قواعد متابعة محلية لاكتشاف الحالات التي تستحق الانتباه", "Local monitoring rules that flag cases worth attention"], ["رابط Google Apps Script Web App (مطلوب للكتابة/التعديل", "Google Apps Script Web App link (required for writing/editing"], ["إجمالي ضريبة القيمة المضافة المستحقة عن الفترة الحالية", "Total VAT due for the current period"], ["تحديث أسعار البيع لهذه الأصناف وربطها بآخر تكلفة شراء", "Update the selling prices of these items and link them to the latest purchase cost"], ["الشراء المفرط مما يجمّد السيولة مقارنة بحجم المبيعات", "Over-buying that ties up cash relative to sales volume"], ["رصيد العميل المستحق يحتاج متابعة قبل المستخلص القادم", "The client's outstanding balance needs follow-up before the next progress claim"], ["اتركها «تلقائي» ليتعرّف النظام على الأعمدة تلقائيًا", "Leave it on “Automatic” to detect columns automatically"], ["ضريبة القيمة المضافة التي تم ترحيلها من فترات سابقة", "VAT carried forward from previous periods"], ["إليك ملخص وضعك المالي الشخصي في صورة تنفيذية واضحة", "Here is your personal financial position in a clear executive view"], ["قيمة العملية مرتفعة مقارنة بقواعد المتابعة الحالية", "The transaction value is high compared with the current monitoring rules"], ["تنبيه: الرقم الضريبي عادةً 15 رقمًا يبدأ وينتهي بـ", "Note: a VAT number is usually 15 digits starting and ending with"], ["نسخة تجريبية ببيانات افتراضية · تصميم إسلام زيدان", "Demo with sample data · designed by Islam Zidan"], ["تعكس قدرة قوية على الوفاء بالالتزامات قصيرة الأجل", "shows strong ability to meet short-term commitments"], ["يمسح Snapshot والكاش والإعدادات المحلية، ولا يلمس", "Clears the snapshot, cache and local settings, and does not touch"], ["أصفر وبرتقالي وذهبي على كريمي (ON) أو أسود (OFF)", "yellow, orange and gold on cream (ON) or black (OFF)"], ["إدارة الاتصال، الكاش، المزامنة التلقائية، والعرض", "Manage connection, cache, auto sync and display"], ["المبيعات للجهات الحكومية الخاضعة للنسبة الأساسية", "Sales to government entities subject to the standard rate"], ["نموذج اقرار ضريبة القيمة المضافة  عن شهر اكتوبر", "VAT return form for the month of October"], ["الاستيرادات الخاضعة للضريبة والتي تُدفع للجمارك", "Taxable imports paid at customs"], ["لا توجد مشتريات صفرية هذا الشهر (البند 10 = صفر", "No zero-rated purchases this month (line 10 = zero"], ["من المتوقع أن تتساوى الإيرادات مع المصروفات في", "Revenue is expected to match expenses in"], ["لجعل الرابط يظهر تلقائيًا على أي متصفح أو جهاز", "To make the link appear automatically on any browser or device"], ["الرجاء السماح بالنوافذ المنبثقة لتفعيل الطباعة", "Please allow pop-ups to enable printing"], ["اضغط على أي جلسة لفتح تفاصيلها أو تعديل موعدها", "Click any hearing to open its details or change its time"], ["لا توجد معاملات غير معتادة وفق القواعد الحالية", "No unusual transactions under the current rules"], ["الاستيرادات الخاضعة للضريبة والتي تدفع للجمارك", "Taxable imports paid at customs"], ["رصيد بالسالب — راجع الرصيد الافتتاحي والحركات", "Negative balance — check the opening balance and movements"], ["الرصيد الافتتاحي (يُضاف قبل بدء تسجيل الحركات", "Opening balance (added before recording started"], ["تم الوصول للورقة لكن لم يتم العثور على بيانات", "The sheet was reached but no data was found"], ["استبعاد الفواتير الحكومية من المبيعات العادية", "Exclude government invoices from regular sales"], ["غرفة تحكم لثلاثة فروع (تغليف، بلاستيك، معادن", "control room for three branches (packaging, plastics, metals"], ["الإيرادات مقابل المصروفات وصافي الربح شهرياً", "Monthly revenue vs. expenses and net profit"], ["إعادة تحميل البيانات التجريبية؟ لن يتم تعديل", "Reload demo data? Nothing will change in"], ["بطاقات ذهبية بيضاوية بأيقونات دائرية + رسوم", "Oval gold cards with round icons + charts"], ["كشف تفصيلي لجميع الحسابات — نموذج فرع تجاري", "Detailed statement of all accounts — trading branch model"], ["مقارنة الفروع + تكلفة الوحدة + BOM + الطاقة", "Branch comparison + unit cost + BOM + capacity"], ["الفجوة بين الالتزامات والسيولة المتاحة تبلغ", "The gap between commitments and available liquidity is"], ["لم يتم إدخال سعر يدوي لعيار 24 في الإعدادات", "No manual 24K price entered in settings"], ["تعذّر جلب السعر — يتم استخدام آخر سعر معروف", "Could not fetch the price — using the last known price"], ["حذف كل البيانات والإعدادات المخزّنة محليًا؟", "Delete all locally stored data and settings?"], ["؟ (لن يتم حذف الملف من Drive، فقط السجل هنا", "? (the file will not be deleted from Drive, only the record here"], ["اضغط على أي مهمة لفتحها وتعديلها أو إغلاقها", "Click any task to open, edit or close it"], ["مهمة مرتبطة. لا يمكن التراجع عن هذا الإجراء", "linked tasks. This cannot be undone"], ["ورقة الأرصدة الافتتاحية فارغة أو غير موجودة", "The opening balances sheet is empty or missing"], ["تصحيحات من الفترات السابقة (بين ±5,000 ريال", "Corrections from previous periods (within ±SAR 5,000"], ["هذا التقرير سري ومعد للاستخدام الداخلي فقط", "This report is confidential and for internal use only"], ["تم جلب السعر بالدولار لكن تعذّر تحويله إلى", "Price fetched in USD but could not be converted to"], ["تنزيل نسخة محدّثة من الملف بالرابط المضمّن", "Download an updated copy with the link embedded"], ["بحث وتصفية وفرز وتحليل كل العمليات الشخصية", "Search, filter, sort and analyze all personal transactions"], ["ارتفع إجمالي الإنفاق في آخر 30 يومًا بنسبة", "Total spending in the last 30 days rose by"], ["ر.س فقط، يحتاج لمراجعة المبيعات والمصاريف", "SAR only — sales and expenses need review"], ["مكتب محاماة (نموذج تجريبي) | مركز القيادة", "Law firm (demo) | Command Center"], ["يعمل بدون إنترنت — الملفات لا تغادر جهازك", "Works offline — files never leave your device"], ["تصحيحات من الفترات السابقة (بين 5000 ريال", "Corrections from previous periods (within SAR 5000"], ["انحراف تكلفة الوحدة الفعلية عن المعيارية", "Actual vs. standard unit cost variance"], ["زر العرض الأفقي (Landscape) + ملء الشاشة", "Landscape + full-screen button"], ["كشف تفصيلي لجميع الحسابات (مرتب محاسبياً", "Detailed statement of all accounts (in accounting order"], ["اختر الأقسام التى ستظهر فى نسخة المشاركة", "Choose the sections to include in the shared copy"], ["تنزيل نسخة جاهزة للمشاركة تضم كل الشركات", "Download a shareable copy with all companies"], ["المصدر أعاد صفحة تسجيل دخول. اجعل الجدول", "The source returned a sign-in page. Share the sheet as"], ["القيمة التقديرية عند البيع تحتسب خصم بيع", "Estimated sale value applies a selling discount of"], ["اسم المكتب كما سيظهر في الواجهة والطباعة", "Firm name as shown in the interface and printouts"], ["جلستان لنفس المحامي في نفس الوقت: القضية", "Two hearings for the same lawyer at the same time: case"], ["هل تريد مسح البيانات المحلية والإعدادات؟", "Clear local data and settings?"], ["تُنقل للبند 1-أ وتُطابق أرقامها تلقائيًا", "Moved to line 1-a and reconciled automatically"], ["مكونات كل بند + الفروقات + حالة المطابقة", "Each line's components + differences + match status"], ["الإقرار يتحدّث تلقائيًا لو عدّلت أي حركة", "The return updates automatically if you edit any transaction"], ["من (المبلغ − التعديل) — مثل نموذج الزكاة", "From (amount − adjustment) — like the official form"], ["المبيعات للجهات الحكومية الخاضعة بالنسبة", "Sales to government entities subject to the"], ["نموذج اقرار ضريبة القيمة المضافة  عن شهر", "VAT return form for the month of"], ["اضغط على أي شهر لتفلتر البطاقات والرسوم", "Click any month to filter the cards and charts"], ["محلل مالي وتكاليف &middot; نسخة تجريبية", "Financial & cost analyst &middot; demo"], ["الاستثمار التراكمي مقابل القيمة الحالية", "Cumulative investment vs. current value"], ["للمحاماة والاستشارات القانونية والتوثيق", "Law, legal consulting & notarization"], ["أداة إدارية — لا تظهر في النسخ الموزّعة", "Admin tool — hidden in distributed copies"], ["رابط Google Sheet غير صالح لهذه الطريقة", "Invalid Google Sheet link for this method"], ["المبيعات المحلية الخاضعة للنسبة الصفرية", "Domestic zero-rated sales"], ["فاتورة حكومية من المبيعات العادية (صافي", "government invoices from regular sales (net"], ["كمية الاستهلاكات الأخرى من الوقود (لتر", "Other fuel consumption (liters"], ["سجل المستندات مؤرشف حسب القضية والجلسة", "Document log archived by case and hearing"], ["المبلغ أعلى من متوسط العمليات المشابهة", "The amount is above the average of similar transactions"], ["مقارنة بالـ30 يومًا السابقة، مع إجمالي", "compared with the previous 30 days, with a total of"], ["مردود حكومي غير موجود في «مردود مبيعات", "Government return not found in “Sales return"], ["المقروء لا يطابق سطر الإجمالي في الملف", "The amount read does not match the total row in the file"], ["إصدار أوامر شراء للأصناف سريعة الحركة", "Issue purchase orders for fast movers"], ["تحليل الأداء المالي — نموذج فرع تجاري", "Financial performance analysis — trading branch model"], ["مجمع محطة وهايبر ماركت — نسخة تجريبية", "Station & hypermarket complex — demo"], ["اليوم · القادمة · التجهيز · التعارضات", "Today · upcoming · prep · conflicts"], ["ترتيب الحركات بالتاريخ ثم رقم المستند", "Sort transactions by date then document number"], ["قيمة الأصناف المباعة بأقل من التكلفة", "Value of items sold below cost"], ["يرجى السماح بالنوافذ المنبثقة لتحميل", "Please allow pop-ups to download"], ["ر.س يجب إدراجها في الموازنات القادمة", "SAR to include in future budgets"], ["ابحث بالتاريخ، النوع، المالك، العيار", "Search by date, type, owner, karat"], ["تطور أسعار الشراء مقابل السعر الحالي", "Purchase prices vs. current price"], ["مستندات عامة للقضية (بدون جلسة محددة", "General case documents (no specific hearing"], ["رابط Google Sheet / رابط CSV المنشور", "Google Sheet link / published CSV link"], ["التزامات خلال الأسبوع القادم بإجمالي", "commitments in the coming week totaling"], ["يتم استخدام البيانات المحلية الحالية", "Using the current local data"], ["تقدر تغيّر تصنيف أي ورقة أو تستبعدها", "You can change any sheet's type or exclude it"], ["اجمالي ضريبة القيمة المضافة المستحقة", "Total VAT due"], ["تم التفريغ — ارفع ملفات الشهر الجديد", "Cleared — upload the new month's files"], ["ربط كميات الشراء بمعدل البيع الشهري", "Tie purchase quantities to the monthly sales rate"], ["رابط جوجل شيت غير صالح في الإعدادات", "Invalid Google Sheet link in settings"], ["وقت النهاية يجب أن يكون بعد البداية", "End time must be after the start"], ["مجموع الأرصدة قبل بدء تسجيل الحركات", "Sum of balances before recording started"], ["لا توجد حسابات ضمن البيانات الحالية", "No accounts in the current data"], ["تقريب مبالغ الحركات لخانتين عشريتين", "Round transaction amounts to two decimals"], ["قد يسبب فروق هللات بسيطة مع السيستم", "may cause small halala differences with the system"], ["مردود حكومي من مردود المبيعات (صافي", "government returns from sales returns (net"], ["اضغط على أي صنف وقود لتفلتر الصفحة", "Click any fuel type to filter the page"], ["نسخة مطابقة لتصميم Power BI الأصلي", "Faithful copy of the original Power BI design"], ["بناءً على اتجاه البيانات التاريخية", "Based on the historical trend"], ["محفظة الذهب الذكية · نسخة ملف واحد", "Smart Gold Portfolio · single-file edition"], ["التوزيع حسب النوع (بالقيمة الحالية", "Split by type (by current value"], ["لا يوجد رابط جوجل شيت في الإعدادات", "No Google Sheet link in settings"], ["لا توجد بيانات مخزنة محليًا حاليًا", "No data stored locally right now"], ["تم إنشاء هذا المستند من نظام إدارة", "This document was generated by the management system of"], ["لا يمكن حذف هذا العميل لارتباطه بـ", "This client cannot be deleted because it is linked to"], ["تقرير تنفيذي — المكتب المالي الخاص", "Executive report — Private Finance Office"], ["تمت إعادة تحميل البيانات التجريبية", "Demo data reloaded"], ["مثل «البيان» لو كان فارغًا بالكامل", "e.g. “Description” if completely empty"], ["ضريبة القيمة المضافة علي المشتريات", "VAT on purchases"], ["ضريبة القيمة المضافة على المشتريات", "VAT on purchases"], ["صافي الضريبة المستحقة (أو المستردة", "Net VAT due (or refundable"], ["صانع الإقرار الضريبي — اسلام زيدان", "VAT Return Maker — Islam Zidan"], ["قيمة الاستهلاكات الأخرى من الوقود", "Value of other fuel consumption"], ["ابحث في القضايا والجلسات والعملاء", "Search cases, hearings and clients"], ["ملف عالي الخطورة مع مستندات ناقصة", "High-risk file with missing documents"], ["إجابات مباشرة من البيانات المحلية", "Direct answers from local data"], ["اسحب الملفات هنا أو اضغط للاختيار", "Drag files here or click to choose"], ["ضريبة القيمة المضافة علي المبيعات", "VAT on sales"], ["المشتريات الخاضعة للنسبة الاساسية", "Purchases subject to the standard rate"], ["صافي الضريبة المستحقة او المستردة", "Net VAT due or refundable"], ["ضريبة القيمة المضافة على المبيعات", "VAT on sales"], ["المشتريات الخاضعة للنسبة الأساسية", "Purchases subject to the standard rate"], ["ثالثًا: المطابقة مع إقرار السيستم", "3. Reconciliation with the system return"], ["المبيعات حسب الشهر ومركز التكلفة", "Sales by month and cost center"], ["تحليل الانحراف (موجب = غير ملائم", "Variance analysis (positive = unfavorable"], ["ثانياً: مردودات وخصومات المبيعات", "2. Sales returns & discounts"], ["داشبورد المشروعات — نسخة تجريبية", "Projects dashboard — demo"], ["محفظتك حققت ربحًا غير محقق بنسبة", "Your portfolio has an unrealized gain of"], ["مسح البيانات المخزنة محليًا الآن", "Clear locally stored data now"], ["قضية. أغلق أو انقل القضايا أولًا", "cases. Close or move the cases first"], ["تم حذف القضية والبيانات المرتبطة", "Case and linked data deleted"], ["تمت مزامنة الأرصدة الافتتاحية من", "Opening balances synced from"], ["لا توجد حركات نقدية في هذا اليوم", "No cash movement on this day"], ["ورقة الملخص والمطابقة مع السيستم", "Summary & reconciliation sheet"], ["المبيعات الخاضعة للنسبة الاساسية", "Sales subject to the standard rate"], ["المشتريات الخاضعة للنسبة الصفرية", "Zero-rated purchases"], ["المبيعات الخاضعة للنسبة الأساسية", "Sales subject to the standard rate"], ["صافي الفواتير الحكومية المستبعدة", "Net excluded government invoices"], ["صافي الضريبة يطابق إقرار السيستم", "Net VAT matches the system return"], ["فواتير مستبعدة من «فاتورة مبيعات", "Invoices excluded from “Sales invoice"], ["مردودات مستبعدة من «مردود مبيعات", "Returns excluded from “Sales return"], ["تم نسخ مبالغ الإقرار — الصقها في", "Return amounts copied — paste them into"], ["إسلام زيدان — محلل مالي وتكاليف", "Islam Zidan — Financial & Cost Analyst"], ["التحليلات الإضافية (محطة الوقود", "Additional analysis (fuel station"], ["المصروفات التي تؤثر على الأرباح", "Expenses hitting profit"], ["لوحة مبيعات أثاث — نسخة تجريبية", "Furniture sales dashboard — demo"], ["ر.س خلال الأشهر الثلاثة القادمة", "SAR over the next three months"], ["محفظتك في خسارة غير محققة بنسبة", "Your portfolio has an unrealized loss of"], ["القيمة التقديرية عند البيع (خصم", "Estimated value on sale (discount"], ["نزاع تجاري بشأن تنفيذ عقد توريد", "Commercial dispute over a supply contract"], ["هل أنت متأكد من حذف سجل المستند", "Are you sure you want to delete the document record"], ["هل أنت متأكد من حذف جلسة القضية", "Are you sure you want to delete the hearing for case"], ["الحساب • الرصيد الفعلي التقديري", "Account • estimated actual balance"], ["بالإضافة إلى عملية مرتفعة بقيمة", "plus a high-value transaction of"], ["مبلغ ضريبة القيمة المضافة (ريال", "VAT amount (SAR"], ["المشتريات والمبيعات حسب الشهور", "Purchases and sales by month"], ["شريط تبويبات + فلتر فرع + شبكة", "tab bar + branch filter + grid"], ["نسخة تجريبية · بيانات افتراضية", "Demo · sample data"], ["صافي خسارة متوقعة للربع القادم", "Expected net loss next quarter"], ["لا تظهر نقطة تعادل خلال 6 أشهر", "No break-even within 6 months"], ["تلقائي (أسعار أونلاين مع بدائل", "Automatic (online prices with fallbacks"], ["تعذّر جلب سعر الذهب من أي مزود", "Could not fetch the gold price from any provider"], ["سعر افتراضي لعيار 24 (لكل جرام", "Hypothetical 24K price (per gram"], ["تم مسح البيانات المخزنة محليًا", "Local data cleared"], ["قضية في انتظار استكمال مستندات", "Case awaiting missing documents"], ["وصف، جهة، حساب، تصنيف، ملاحظات", "Description, party, account, category, notes"], ["إعادة تحميل البيانات التجريبية", "Reload demo data"], ["أوراق التفاصيل مرتبطة بمعادلات", "Detail sheets linked by formulas"], ["ستظهر المعاينة بعد رفع الملفات", "The preview will appear after uploading files"], ["الرصيد أقل من حد الطلب المحدد", "Balance below the set reorder level"], ["المشاكل العامة (الهايبر ماركت", "General issues (hypermarket"], ["ر.س. (بيانات افتراضية للتوضيح", "SAR. (Sample data for illustration"], ["لوحة المصنع — الفروع الصناعية", "Factory dashboard — industrial branches"], ["نسخة تجريبية ببيانات افتراضية", "Demo with sample data"], ["هامش مجمل وصافي الربح لكل فرع", "Gross and net margin by branch"], ["جودة ملاءمة الانحدار للبيانات", "Regression goodness of fit"], ["الموازنة الإجمالية ضمن المخطط", "Total budget is within plan"], ["القيمة غير موجودة — تم حسابها", "Value missing — calculated"], ["يتم العرض من آخر بيانات محلية", "Showing the last local data"], ["السعر الحالي/جرام (نفس العيار", "Current price/g (same karat"], ["مزامنة دون إعادة تحميل الصفحة", "Sync without reloading the page"], ["في الشيت، وسيظهر تلقائيًا كزر", "in the sheet, and it will appear automatically as a button"], ["تمت مزامنة البيانات التجريبية", "Demo data synced"], ["لا يمكن حذف عميل مرتبط بقضايا", "A client linked to cases cannot be deleted"], ["رابعًا: الإقرار مقابل السيستم", "4. Return vs. system"], ["صافي المبيعات (البنود 1 + 1-أ", "Net sales (lines 1 + 1-a"], ["التحليل العام (الهايبر ماركت", "General analysis (hypermarket"], ["مشروع مستودعات صناعية (نموذج", "Industrial warehouses project (sample"], ["تقرير الأداء المالي التفاعلي", "Interactive financial performance report"], ["إيرادات متوقعة (3 أشهر قادمة", "Expected revenue (next 3 months"], ["مصروفات متوقعة (3 أشهر قادمة", "Expected expenses (next 3 months"], ["معدل التغير الشهري للإيرادات", "Monthly revenue change"], ["الاتجاه التقديري (انحدار خطي", "Estimated trend (linear regression"], ["من آخر شهر متوفر في البيانات", "from the last month in the data"], ["الارصدة والسيولة والالتزامات", "Balances, liquidity & commitments"], ["سعر الجرام مفقود أو غير رقمي", "Price per gram missing or not numeric"], ["استجابة غير متوقعة من المزود", "Unexpected response from provider"], ["أكبر جزء من المحفظة مملوك لـ", "The largest share of the portfolio is owned by"], ["لا توجد بيانات كافية للتحليل", "Not enough data to analyze"], ["ساعة إن لم تحدث مزامنة جديدة", "hours if no new sync happens"], ["لا توجد أحداث في الخط الزمني", "No timeline events"], ["تم تحديث الرصيد الافتتاحي في", "Opening balance updated in"], ["أدخل رابط Google Sheet أولًا", "Enter the Google Sheet link first"], ["حذف الأعمدة الفارغة والزائدة", "Remove empty and extra columns"], ["صافي الضريبة المستحقة (البند", "Net VAT due (line"], ["صافي الربح حسب مركز التكلفة", "Net profit by cost center"], ["قائمة المواد للمنتج المختار", "Bill of materials for the selected product"], ["المصاريف والايرادات الفعلية", "Actual revenue & expenses"], ["تجاوز في الموازنة الإجمالية", "Total budget overrun"], ["تركيز عالٍ في بندين رئيسيين", "High concentration in two main items"], ["معدل تراجع الإيرادات الشهري", "Monthly revenue decline"], ["صافي ربح متوقع للربع القادم", "Expected net profit next quarter"], ["لا تغطي الالتزامات المستحقة", "does not cover commitments due"], ["المزود لا يوفر سعرًا للعملة", "The provider has no price for currency"], ["القيمة الحالية (سوقية نظرية", "Current value (theoretical market"], ["قضية / عميل / محكمة / محامٍ", "Case / client / court / lawyer"], ["فشل المصدر — تم استخدام آخر", "Source failed — using the last"], ["لا توجد تعارضات في المواعيد", "No schedule conflicts"], ["الالتزامات السابقة المستحقة", "Past-due commitments"], ["ملاحظة حول الخصوصية والوصول", "Privacy & access note"], ["اسم ورقة الأرصدة الافتتاحية", "Opening balances sheet name"], ["صانع الإقرار الضريبي الشهري", "Monthly VAT Return Maker"], ["بعد استبعاد الجهات الحكومية", "after excluding government entities"], ["إجمالي المردودات والخصومات", "Total returns & discounts"], ["الأصناف التي وصلت حد الطلب", "Items at reorder level"], ["الإيرادات مقابل صافي الربح", "Revenue vs. net profit"], ["المبيعات حسب مسؤول التوصيل", "Sales by delivery agent"], ["المشتريات حسب مركز التكلفة", "Purchases by cost center"], ["تبديل الوضع الفاتح والداكن", "Toggle light/dark mode"], ["خدمات (هاتف، كهرباء، بنكية", "Utilities (phone, power, bank"], ["رابعاً: المصاريف التشغيلية", "4. Operating expenses"], ["قائمة الدخل ومقارنة الفروع", "Income statement & branch comparison"], ["محطة الوقود — نسخة تجريبية", "Fuel station — demo"], ["القيمة التقديرية عند البيع", "Estimated value on sale"], ["التوزيع حسب العيار (بالوزن", "Split by karat (by weight"], ["متوسط الفترة بين المشتريات", "Average days between purchases"], ["آخر نسخة محفوظة محليًا منذ", "Last local copy saved"], ["مراجعة وصياغة مذكرة الجلسة", "Review and draft the hearing memo"], ["المهام · المواعيد النهائية", "Tasks · deadlines"], ["نشط — الاختبار المحلي ناجح", "Active — local test passed"], ["هل أنت متأكد من حذف العميل", "Are you sure you want to delete the client"], ["هل أنت متأكد من حذف القضية", "Are you sure you want to delete the case"], ["رقم القضية والعميل مطلوبان", "Case number and client are required"], ["هل أنت متأكد من حذف المهمة", "Are you sure you want to delete the task"], ["يوجد تعارض. هل تريد الحفظ؟", "There is a conflict. Save anyway?"], ["رابط Google Sheet غير صالح", "Invalid Google Sheet link"], ["الضريبة الفعلية من الحركات", "Actual VAT from transactions"], ["أولًا: مكونات بنود الإقرار", "1. Return line components"], ["إقرار ضريبة القيمة المضافة", "VAT return"], ["إجمالي المصاريف التشغيلية", "Total operating expenses"], ["المشاكل والتنبيهات النشطة", "Active issues & alerts"], ["تصميم وتنفيذ: إسلام زيدان", "Design & build: Islam Zidan"], ["صافي الربح شهرياً لكل فرع", "Monthly net profit by branch"], ["كحلي + أزرق بترولي + ذهبي", "navy + petrol blue + gold"], ["رسوم حكومية وتجديد إقامات", "Government fees & iqama renewals"], ["المؤشرات المالية الرئيسية", "Key financial indicators"], ["مقارنة الفعلي مع الموازنة", "Actual vs. budget"], ["توزيع المصاريف حسب الفئات", "Expenses by category"], ["صافي خسارة متوقعة (3 أشهر", "Expected net loss (3 months"], ["معدل نمو الإيرادات الشهري", "Monthly revenue growth"], ["النموذج المختار للإيرادات", "Chosen revenue model"], ["النموذج المختار للمصروفات", "Chosen expense model"], ["نقطة التعادل المتوقعة بعد", "Expected break-even after"], ["ر.س. وأدنى نقطة متوقعة في", "SAR. Lowest expected point in"], ["مباشر (يعمل عند الاستضافة", "Direct (works when hosted"], ["أي شخص لديه الرابط - قارئ", "Anyone with the link - Viewer"], ["لا مشاكل — البيانات سليمة", "No issues — the data is clean"], ["سعر يدوي — عيار 24 / جرام", "Manual price — 24K / gram"], ["مكتب محاماة (نموذج تجريبي", "Law firm (demo"], ["قضية / عميل / خصم / محكمة", "Case / client / opponent / court"], ["المهمة / القضية / المسؤول", "Task / case / owner"], ["فشل إنشاء النسخة المحدّثة", "Failed to create the updated copy"], ["لا يوجد رابط لهذا المستند", "No link for this document"], ["مزامنة الأرصدة الافتتاحية", "Sync opening balances"], ["عملية ضمن مجموعات متشابهة", "transactions in similar groups"], ["ما العمليات غير المعتادة؟", "Which transactions are unusual?"], ["إجمالي التحويلات الداخلية", "Total internal transfers"], ["يتم عرض آخر Snapshot ناجح", "Showing the last successful snapshot"], ["يُقرأ تلقائيًا من الملفات", "Read automatically from the files"], ["طريقة احتساب ضريبة البنود", "How line VAT is calculated"], ["ضريبة المدخلات (المشتريات", "Input VAT (purchases"], ["غير موجود في ملف التفاصيل", "not found in the details file"], ["ملف لم يُتعرّف على محتواه", "file with unrecognized content"], ["تكلفة الوحدة والانحرافات", "Unit cost & variances"], ["توزيع المصاريف التشغيلية", "Operating expense breakdown"], ["هامش صافي الربح الإجمالي", "Overall net profit margin"], ["مواد خرسانة وحديد (توريد", "Concrete & rebar materials (supply"], ["إجمالي الإيرادات (الصافي", "Total revenue (net"], ["ملف الموازنة: تم التحميل", "Budget file: loaded"], ["لا توجد بيانات (ارفع ملف", "No data (upload a file"], ["متوسط الإيرادات التاريخي", "Historical average revenue"], ["الربح/الخسارة غير المحقق", "Unrealized profit/loss"], ["الربح التقديري عند البيع", "Estimated profit on sale"], ["أو ارفع CSV/Excel محليًا", "or upload a CSV/Excel file locally"], ["القيمة الحالية التراكمية", "Cumulative current value"], ["المحكمة التجارية بالرياض", "Riyadh Commercial Court"], ["التقويم التشغيلي للجلسات", "Hearings calendar"], ["عبء العمل ومحفظة القضايا", "Workload & case portfolio"], ["الخصوصية والتخزين المحلي", "Privacy & local storage"], ["محضر تجهيز جلسة — القضية", "Hearing prep minutes — case"], ["لماذا نحتاج Apps Script؟", "Why do we need Apps Script?"], ["تقديري من الحركة المتاحة", "Estimated from available movement"], ["إجمالي السيولة التقديرية", "Estimated total liquidity"], ["إجمالي الإنفاق هذا الشهر", "Total spending this month"], ["ضريبة المخرجات (المبيعات", "Output VAT (sales"], ["، لكن أعلى هامش صافٍ هو", ", but the highest net margin is"], ["أعلى فرع في المبيعات هو", "The top branch by sales is"], ["الأرباح حسب الصنف (أعلى", "Profit by item (top"], ["التشغيل واستغلال الطاقة", "Operations & capacity"], ["المبيعات حسب نوع العميل", "Sales by customer type"], ["نسبتها من صافي المبيعات", "as % of net sales"], ["صيانة المعدات والسيارات", "Equipment & vehicle maintenance"], ["ملاحظات الإدارة المالية", "Finance team notes"], ["التقرير المالي التفصيلي", "Detailed financial report"], ["تاريخ غير صحيح أو مفقود", "Invalid or missing date"], ["الوزن مفقود أو غير رقمي", "Weight missing or not numeric"], ["العودة إلى مركز القيادة", "Back to Command Center"], ["تأجيل سابق لطلب مستندات", "Previously adjourned for documents"], ["معرف مجلد Drive الرئيسي", "Main Drive folder ID"], ["تم تعليم الإشعار كمقروء", "Notification marked as read"], ["عدد الالتزامات المتأخرة", "Overdue commitments"], ["ورقة الأرصدة الافتتاحية", "Opening balances sheet"], ["إجمالي الرصيد الافتتاحي", "Total opening balance"], ["بدون التحويلات الداخلية", "excluding internal transfers"], ["داخل — لا تُحتسب كإنفاق", "in — not counted as spending"], ["أين ذهبت أكبر مصروفاتي؟", "Where did my biggest expenses go?"], ["ماذا يعني هذا الالتزام؟", "What does this commitment mean?"], ["صافي الضريبة في الإقرار", "Net VAT in the return"], ["ثالثاً: تكلفة المبيعات", "3. Cost of sales"], ["مجمل الأرباح حسب الصنف", "Gross profit by item"], ["تأمينات اجتماعية وطبية", "Social & medical insurance"], ["الموازنة وتحليل الأداء", "Budget & performance"], ["صافي ربح متوقع (3 أشهر", "Expected net profit (3 months"], ["مشروع طريق خدمي (نموذج", "Service road project (sample"], ["السيولة في الحد الأدنى", "Liquidity at the minimum"], ["العيار مفقود — سيُفترض", "Karat missing — assuming"], ["لكل جرام (خليط الأعيرة", "per gram (mixed karats"], ["الربح/الخسارة التراكمي", "Cumulative profit/loss"], ["محاكي سيناريوهات الذهب", "Gold scenario simulator"], ["القيمة السوقية النظرية", "Theoretical market value"], ["القيمة ≠ الوزن × السعر", "value ≠ weight × price"], ["الواجهة الخلفية الآمنة", "Secure backend"], ["فتح في تبويب المستندات", "Open in the documents tab"], ["غير متصل بورقة الأرصدة", "Not connected to the balances sheet"], ["إدارة البيانات المحلية", "Local data management"], ["لا توجد التزامات قادمة", "No upcoming commitments"], ["ما الالتزامات القادمة؟", "What are the upcoming commitments?"], ["ما الحساب الأكثر حركة؟", "Which account is most active?"], ["سيتم اكتشافها تلقائيًا", "will be detected automatically"], ["تعذر تحديث البيانات من", "Could not refresh data from"], ["لا يوجد سجل مزامنة بعد", "No sync log yet"], ["لا يطابق تقرير الحكومي", "does not match the government report"], ["يختلف عن إقرار السيستم", "differs from the system return"], ["الملخص ومطابقة السيستم", "Summary & system reconciliation"], ["قالب الإقرار غير موجود", "Return template not found"], ["إجمالي تكلفة المبيعات", "Total cost of sales"], ["استغلال الطاقة شهرياً", "Monthly capacity utilization"], ["القيم بالريال السعودي", "Values in SAR"], ["المبيعات حسب المنتجات", "Sales by product"], ["ساعات التشغيل الفعلية", "Actual run hours"], ["صافي الربح أو الخسارة", "Net profit / loss"], ["عرض أفقي / ملء الشاشة", "Landscape / full screen"], ["قيمة المبيعات الخاسرة", "Loss-making sales value"], ["كشف الحسابات التفصيلي", "Detailed account statement"], ["مخزون الأصناف السالبة", "Negative stock items"], ["ملخص المصاريف الشهرية", "Monthly expense summary"], ["التحليل التنبؤي الذكي", "Smart forecasting"], ["التكاليف غير المباشرة", "Indirect costs"], ["نسبة استهلاك الموازنة", "Budget used"], ["من الموازنة التقديرية", "of the estimated budget"], ["مشروع برج سكني (نموذج", "Residential tower project (sample"], ["تكلفة البضاعة المباعة", "Cost of goods sold"], ["يتم عرض بياناتها الآن", "is shown now"], ["تحذير: نقص في السيولة", "Warning: liquidity shortfall"], ["سعر عالمي بدون مصنعية", "Global price without making charges"], ["لا توجد عمليات مطابقة", "No matching transactions"], ["الربح/الخسارة المتوقع", "Expected profit/loss"], ["تم الحفظ وتحديث السعر", "Saved and price updated"], ["شركة المدار للمقاولات", "Al-Madar Contracting Co."], ["المحكمة العمالية بجدة", "Jeddah Labor Court"], ["جمع المستندات الناقصة", "Collect missing documents"], ["الموجز القانوني لليوم", "Today's legal brief"], ["تم تعليم كل التنبيهات", "All alerts marked"], ["إجمالي المستحق سابقًا", "Total past due"], ["تنبيهات وقواعد متابعة", "Alerts & monitoring rules"], ["تحويل داخلي غير مطابق", "Unmatched internal transfer"], ["لا توجد تنبيهات حالية", "No current alerts"], ["لا توجد ملاحظات مسجلة", "No notes recorded"], ["لا توجد تغييرات جديدة", "No new changes"], ["عاد الاتصال بالإنترنت", "Back online"], ["المصروفات (قيود يومية", "Expenses (journal entries"], ["الاجمالي شامل الضريبة", "Total incl. VAT"], ["الإجمالي شامل الضريبة", "Total incl. VAT"], ["ضريبة المخرجات (البند", "Output VAT (line"], ["صافي المشتريات (البند", "Net purchases (line"], ["ضريبة المدخلات (البند", "Input VAT (line"], ["حدث خطأ أثناء الإنشاء", "An error occurred while creating"], ["المشتريات حسب الشهور", "Purchases by month"], ["المشتريات حسب المورد", "Purchases by supplier"], ["ر.س من إجمالي مبيعات", "SAR out of total sales of"], ["رؤى ذكية وتحليل سريع", "Smart insights"], ["قائمة الدخل المقارنة", "Comparative income statement"], ["قيمة الأصناف الراكدة", "Slow-moving stock value"], ["لوحة الفروع الصناعية", "Industrial branches dashboard"], ["مصاريف تسويق ومبيعات", "Sales & marketing expenses"], ["ضريبة القيمة المضافة", "VAT"], ["إجمالي المبيعات (آجل", "Total sales (credit"], ["إيرادات إيجارات/أخرى", "Rental/other income"], ["صافي الربح / الخسارة", "Net profit / loss"], ["الموازنة والالتزامات", "Budget & commitments"], ["درجة المخاطر المالية", "Financial risk level"], ["تركز أعلى 3 التزامات", "Top-3 commitment concentration"], ["أكتوبر 2024 — سبتمبر", "Oct 2024 — Sep"], ["متعدد الحدود (تربيعي", "Polynomial (quadratic"], ["متعدد الحدود (تكعيبي", "Polynomial (cubic"], ["نسبة الربح / الخسارة", "Profit / loss %"], ["تقرير الربح والخسارة", "Profit & loss report"], ["حذف البيانات المحلية", "Delete local data"], ["الوزن التراكمي (جرام", "Cumulative weight (g"], ["فتح القائمة الجانبية", "Open sidebar"], ["معرف المحامي المسؤول", "Responsible lawyer ID"], ["لا توجد تنبيهات حرجة", "No critical alerts"], ["تنبيهات تشغيلية ذكية", "Smart operational alerts"], ["تمت مزامنة جوجل شيتس", "Google Sheets synced"], ["في وقت متداخل بتاريخ", "overlapping on"], ["تم حفظ القضية محليًا", "Case saved locally"], ["اختبار قراءة الأرصدة", "Test reading balances"], ["مسح البيانات المحلية", "Clear local data"], ["التزام (قادم + متأخر", "Commitments (upcoming + overdue"], ["موعد الاستحقاق اليوم", "Due today"], ["ما أكثر تصنيف ارتفع؟", "Which category rose most?"], ["ما إجمالي التحويلات؟", "What is the total of transfers?"], ["مبالغ يدوية وتعديلات", "Manual amounts & adjustments"], ["اختر ملفات Excel فقط", "Choose Excel files only"], ["تنبيه، راجع الفحوصات", "warning(s), review the checks"], ["تم إنشاء ملف الإقرار", "Return file created"], ["أسباب التوقف (ساعات", "Downtime causes (hours"], ["أصناف وصلت حد الطلب", "Items at reorder level"], ["إعاشة ووجبات موظفين", "Staff meals"], ["المبيعات حسب الشهور", "Sales by month"], ["المبيعات حسب المنصة", "Sales by platform"], ["المشتريات حسب الصنف", "Purchases by item"], ["حبيبات بولي إيثيلين", "Polyethylene granules"], ["حساب تكلفة المبيعات", "Cost of sales account"], ["صافي الربح الإجمالي", "Total net profit"], ["قيمة المخزون الحالي", "Current inventory value"], ["قيمة المخزون السالب", "Negative inventory value"], ["مصاريف صيانة سيارات", "Vehicle maintenance"], ["مكونات تكلفة الوحدة", "Unit cost components"], ["نسبة استغلال الطاقة", "Capacity utilization"], ["رواتب وأجور العمالة", "Labor salaries & wages"], ["عمولات وخطابات ضمان", "Commissions & bank guarantees"], ["التشغيل والمستهلكات", "Operations & consumables"], ["المصروفات التشغيلية", "Operating expenses"], ["كل المشاريع (إجمالي", "All projects (total"], ["السيولة والالتزامات", "Liquidity & commitments"], ["ملخص الفترة المحددة", "Selected period summary"], ["من إجمالي المصروفات", "of total expenses"], ["تحميل نسخة للمشاركة", "Download shareable copy"], ["البيانات الافتراضية", "Sample data"], ["جدول تفصيل الموازنة", "Budget detail table"], ["ابحث عن بند أو حساب", "Search an item or account"], ["يستوجب مراجعة فورية", "Needs immediate review"], ["ثم يبدأ تحقيق أرباح", "then profit begins"], ["رفع/تغيير ملف إكسيل", "Upload/change Excel file"], ["تغيير ملف المشروعات", "Change projects file"], ["فجوة تمويلية متوقعة", "Expected funding gap"], ["أعلى 3 عملاء يمثلون", "Top 3 clients make up"], ["تعذّر الوصول للشبكة", "Network unreachable"], ["صف مكرر (مطابق للصف", "Duplicate row (same as row"], ["سعر يدوي (الإعدادات", "Manual price (settings"], ["إجمالي تكلفة الشراء", "Total purchase cost"], ["تقرير جودة البيانات", "Data quality report"], ["انقطع الاتصال — وضع", "Connection lost — mode"], ["لم تتم المزامنة بعد", "Not synced yet"], ["ستُحذف تلقائيًا بعد", "will be deleted automatically after"], ["المحكمة العامة بجدة", "Jeddah General Court"], ["عرض الدفوع الجوهرية", "Present the key defenses"], ["رفع الأدلة المطلوبة", "Upload the required evidence"], ["لا توجد جلسات اليوم", "No hearings today"], ["لا توجد مهام مفتوحة", "No open tasks"], ["القضايا حسب المحامي", "Cases by lawyer"], ["التقارير والتحليلات", "Reports & analytics"], ["القضايا حسب المخاطر", "Cases by risk"], ["اسم المكتب / الشركة", "Firm / company name"], ["معرف المجلد من رابط", "Folder ID from the link"], ["مراجعة الحكم السابق", "Review the prior judgment"], ["لا يوجد ملخص للقضية", "No case summary"], ["لا توجد مهام متأخرة", "No overdue tasks"], ["جلستان لنفس المحامي", "Two hearings for the same lawyer"], ["المكتب المالي الخاص", "Private Finance Office"], ["مركز اتصال البيانات", "Data connection center"], ["الوضع المالي الحالي", "Current financial position"], ["آخر عمليات المزامنة", "Recent syncs"], ["قراءة من نسخة محلية", "Reading from a local copy"], ["عمليات تحتاج انتباه", "Transactions needing attention"], ["موعد الاستحقاق غدًا", "Due tomorrow"], ["صافي الحركة المسجلة", "Net recorded movement"], ["كم أنفقت هذا الشهر؟", "How much did I spend this month?"], ["تم تصدير JSON بنجاح", "JSON exported successfully"], ["لم تتوفر نسخة محلية", "No local copy available"], ["مردود مبيعات حكومية", "Government sales return"], ["حسب التقرير الحكومي", "Per government report"], ["أكبر مصدر للانحراف", "Largest variance source"], ["الأرباح حسب الشهور", "Profit by month"], ["الاستهلاكات الأخرى", "Other consumption"], ["المبيعات حسب الصنف", "Sales by item"], ["المشاكل والتنبيهات", "Issues & alerts"], ["المصاريف التشغيلية", "Operating expenses"], ["خروج من ملء الشاشة", "Exit full screen"], ["رواتب وأجور العمال", "Worker wages"], ["كرتون مضلع 5 طبقات", "5-ply corrugated board"], ["سكن ووجبات العمالة", "Labor housing & meals"], ["صافي المركز النقدي", "Net cash position"], ["تغيير ملف الموازنة", "Change budget file"], ["النسبة من الإجمالي", "% of total"], ["نطاق ثقة الإيرادات", "Revenue confidence band"], ["نطاق ثقة المصروفات", "Expense confidence band"], ["لم يتم رفع ملف بعد", "No file uploaded yet"], ["اضغط لعرض بياناتها", "Click to show its data"], ["محفظة الذهب الذكية", "Smart Gold Portfolio"], ["تم تحديث الإعدادات", "Settings updated"], ["الوزن × سعر الجرام", "weight × price per gram"], ["تحديث سعر الذهب من", "Gold price updated from"], ["متوسط التكلفة/جرام", "Average cost/g"], ["التحليل حسب المالك", "By owner"], ["التحليل حسب العيار", "By karat"], ["أكثر عيار امتلاكًا", "Most-held karat"], ["أكثر مالك امتلاكًا", "Largest owner"], ["ربح/خسارة كل عملية", "Profit/loss per transaction"], ["سعر عيار 24 الحالي", "Current 24K price"], ["تصدير تقرير الجودة", "Export quality report"], ["الاستثمار التراكمي", "Cumulative investment"], ["سعر عيار 24 / جرام", "24K price / gram"], ["تم تحديث سعر الذهب", "Gold price updated"], ["تم استعادة الاتصال", "Connection restored"], ["شركة النور للتجارة", "Al-Noor Trading Co."], ["محكمة جدة التجارية", "Jeddah Commercial Court"], ["شركة البناء الحديث", "Modern Building Co."], ["استكمال ملف الأدلة", "Complete the evidence file"], ["طلب استكمال الأدلة", "Request to complete evidence"], ["مراجعة محضر الجلسة", "Review the hearing minutes"], ["جمع مستندات العميل", "Collect client documents"], ["تضارب مواعيد مكتشف", "Schedule conflicts found"], ["لا توجد قضايا حرجة", "No critical cases"], ["القضايا حسب الحالة", "Cases by status"], ["تصفية حسب الأولوية", "Filter by priority"], ["إظهار كل المستندات", "Show all documents"], ["مستند / قضية / نوع", "Document / case / type"], ["مسح الرابط المحفوظ", "Clear saved link"], ["أي شخص لديه الرابط", "Anyone with the link"], ["لا توجد أسباب حرجة", "No critical reasons"], ["تم حذف سجل المستند", "Document record deleted"], ["الالتزامات القادمة", "Upcoming commitments"], ["التقارير التنفيذية", "Executive reports"], ["أقدم استحقاق متأخر", "Oldest overdue item"], ["الأرصدة الافتتاحية", "Opening balances"], ["المزامنة التلقائية", "Auto sync"], ["تحويل بين الحسابات", "Transfer between accounts"], ["التزام سابق (مستحق", "Past commitment (due"], ["متصل بورقة الأرصدة", "Connected to the balances sheet"], ["التحويلات الداخلية", "Internal transfers"], ["أيام على الاستحقاق", "days until due"], ["اضغط لعرض التفاصيل", "Click for details"], ["تحتاج إلى المتابعة", "that needs follow-up"], ["أعلى تصنيف إنفاقًا", "Highest spending category"], ["الحساب الأكثر حركة", "Most active account"], ["لماذا ظهر التنبيه؟", "Why did this alert appear?"], ["تم تصدير CSV بنجاح", "CSV exported successfully"], ["ارفع الملفات أولاً", "Upload the files first"], ["الفحوصات والمطابقة", "Checks & reconciliation"], ["لم تُرفع ملفات بعد", "No files uploaded yet"], ["مبلغ التعديل (ريال", "Adjustment amount (SAR"], ["جارٍ قراءة الملفات", "Reading files"], ["استهلاكات المؤسسة", "Internal consumption"], ["الأرباح حسب الصنف", "Profit by item"], ["العودة إلى أعمالي", "Back to my work"], ["تضخم قيمة المخزون", "Inflated inventory value"], ["لوحة إدارة صناعية", "Industrial management dashboard"], ["مستلزمات وتشغيلية", "Supplies & operations"], ["مسح فلتر المحافظة", "Clear governorate filter"], ["مصاريف وقود وزيوت", "Fuel & oil expenses"], ["إيجار معدات ثقيلة", "Heavy equipment rental"], ["التكاليف المباشرة", "Direct costs"], ["إجمالي الالتزامات", "Total commitments"], ["تركز أعلى 3 عملاء", "Top-3 client concentration"], ["إيرادات − مصروفات", "Revenue − expenses"], ["داشبورد المشروعات", "Projects dashboard"], ["المصروفات الفعلية", "Actual expenses"], ["إجمالي صافي الربح", "Total net profit"], ["تم تحديث البيانات", "Data updated"], ["ر.س بنسبة استهلاك", "SAR, budget used"], ["ر.س — تجاوز بنسبة", "SAR — over by"], ["صافي الربح (متوقع", "Net profit (forecast"], ["ر.س مقابل مصروفات", "SAR vs. expenses of"], ["توقع الشهر السادس", "Month-6 forecast"], ["أعلى ربح متوقع في", "Highest expected profit in"], ["رفع ملف المشروعات", "Upload projects file"], ["تركز ائتماني عالٍ", "High credit concentration"], ["أعلى التزام مستحق", "Largest commitment due"], ["سعر يدوي (احتياطي", "Manual price (fallback"], ["السعر الحالي/جرام", "Current price/g"], ["التحليل حسب النوع", "By type"], ["القيمة حسب المالك", "Value by owner"], ["أكثر نوع امتلاكًا", "Most-held type"], ["تراكم الوزن (جرام", "Cumulative weight (g"], ["ملخص قابل للطباعة", "Printable summary"], ["سعر الذهب والعملة", "Gold price & currency"], ["الخصوصية والتخزين", "Privacy & storage"], ["البريد الإلكتروني", "Email"], ["تعارض في المواعيد", "Schedule conflict"], ["المواعيد النهائية", "Deadlines"], ["المستندات المعلقة", "Pending documents"], ["ملف العميل الشامل", "Full client file"], ["تعليم الكل كمقروء", "Mark all as read"], ["المنشور / التصدير", "Published / export"], ["المراجعة النهائية", "Final review"], ["مركز تجهيز الجلسة", "Hearing prep center"], ["رصيد حساب بالسالب", "Negative account balance"], ["معاملة غير معتادة", "Unusual transaction"], ["لم يتم إدخال رابط", "No link entered"], ["تمت القراءة بنجاح", "Read successfully"], ["إنشاء ملف الإقرار", "Create return file"], ["مبيعات نقاط البيع", "POS sales"], ["المشتريات المعفاة", "Exempt purchases"], ["المشتريات الصفرية", "Zero-rated purchases"], ["فرق مع السيستم في", "Difference with the system in"], ["المبيعات الحكومية", "Government sales"], ["كل الفحوصات سليمة", "All checks passed"], ["أعلى بند مصروفات", "Top expense item"], ["أولاً: الإيرادات", "1. Revenue"], ["إجمالي الإيرادات", "Total revenue"], ["إجمالي المشتريات", "Total purchases"], ["إجمالي المصروفات", "Total expenses"], ["استلام من المعرض", "Showroom pickup"], ["المعادن (افتراضي", "Metals (simulated"], ["ماستر باتش ألوان", "Color masterbatch"], ["مستلزمات تشغيلية", "Operating supplies"], ["مطبوعات وقرطاسية", "Printing & stationery"], ["من صافي المبيعات", "of net sales"], ["التقرير التفصيلي", "Detailed report"], ["رؤى ذكية وتوصيات", "Smart insights & recommendations"], ["متوسط شهري متوقع", "Expected monthly average"], ["سيولة − التزامات", "Liquidity − commitments"], ["سيولة ÷ التزامات", "Liquidity ÷ commitments"], ["رؤى وتنبؤات ذكية", "Smart insights & forecasts"], ["النسبة من المخطط", "% of plan"], ["ر.س مقابل المخطط", "SAR vs. plan"], ["صافي الربح (فعلي", "Net profit (actual"], ["بناءً على بيانات", "Based on data for"], ["اجمالي المصروفات", "Total expenses"], ["الافتراضي الجديد", "New default"], ["اسم المالك مفقود", "Owner name missing"], ["القيمة عند البيع", "Value on sale"], ["سعر الذهب الحالي", "Current gold price"], ["متوسط سعر الشراء", "Average purchase price"], ["التنبيهات الذكية", "Smart alerts"], ["الوزن حسب العيار", "Weight by karat"], ["القيمة حسب النوع", "Value by type"], ["التحليل التاريخي", "Historical analysis"], ["تقرير حسب المالك", "Report by owner"], ["تقرير حسب العيار", "Report by karat"], ["المشاكل المكتشفة", "Issues found"], ["الصفوف المستبعدة", "Excluded rows"], ["حفظ وتحديث السعر", "Save & update price"], ["تحديث السعر الآن", "Update price now"], ["جارٍ تحديث السعر", "Updating price"], ["تم حفظ الإعدادات", "Settings saved"], ["استيراد ملف محلي", "Import local file"], ["معرف حدث التقويم", "Calendar event ID"], ["تقديم مذكرة دفاع", "Submit a defense memo"], ["جلسة خلال ساعتين", "Hearing within two hours"], ["صباح الخير، فريق", "Good morning, team"], ["بحث في المستندات", "Search documents"], ["الرؤية التنفيذية", "Executive view"], ["عبء عمل المحامين", "Lawyer workload"], ["التحديث التلقائي", "Auto refresh"], ["تم الاتصال بنجاح", "Connected successfully"], ["تعارضات المواعيد", "Schedule conflicts"], ["؟ سيتم أيضًا حذف", "? This will also delete"], ["اسم المهمة مطلوب", "Task name is required"], ["الحسابات الشخصية", "Personal accounts"], ["أين تذهب أموالي؟", "Where does my money go?"], ["التنبيهات المهمة", "Key alerts"], ["آخر مزامنة ناجحة", "Last successful sync"], ["تواصل عبر واتساب", "Contact via WhatsApp"], ["رفض الخادم الطلب", "The server rejected the request"], ["الأوراق المكتشفة", "Detected sheets"], ["مردود نقاط البيع", "POS return"], ["المبيعات المعفاة", "Exempt sales"], ["فاتورة المشتريات", "Purchase invoice"], ["اجمالي المشتريات", "Total purchases"], ["استيرادات (جمارك", "Imports (customs"], ["الملخص والمطابقة", "Summary & reconciliation"], ["مبلغ إضافي للبند", "Extra amount for line"], ["أفضل شهر ربحياً", "Most profitable month"], ["إجمالي المبيعات", "Total sales"], ["الأصناف الراكدة", "Slow-moving items"], ["الساعات المتاحة", "Available hours"], ["الهوامش الشهرية", "Monthly margins"], ["مستلزمات منزلية", "Household supplies"], ["مسح فلتر الحالة", "Clear status filter"], ["نسبة من التكلفة", "% of cost"], ["هامش صافي الربح", "Net profit margin"], ["هامش مجمل الربح", "Gross margin"], ["وجود مخزون سالب", "Negative stock on hand"], ["مقارنة الموازنة", "Budget comparison"], ["التحليل التنبؤي", "Forecasting"], ["تحليل المصروفات", "Expense analysis"], ["معلومات المشروع", "Project info"], ["السيولة المتاحة", "Available liquidity"], ["من إجمالي الذمم", "of total receivables"], ["ر.س على إيرادات", "SAR on revenue of"], ["اتجاه الإيرادات", "Revenue trend"], ["اتجاه المصروفات", "Expense trend"], ["سعر الشراء/جرام", "Purchase price/g"], ["حسب سعر كل عيار", "at each karat's price"], ["الربح / الخسارة", "Profit / loss"], ["أفضل عملية شراء", "Best purchase"], ["أسوأ عملية شراء", "Worst purchase"], ["القيمة المتوقعة", "Expected value"], ["تقرير حسب النوع", "Report by type"], ["أو رابط CSV عام", "or a public CSV link"], ["تحميل هذا الملف", "Download this file"], ["فشل قراءة الملف", "Failed to read file"], ["مزامنة البيانات", "Sync data"], ["أرشفة المستندات", "Document archiving"], ["تاريخ الاستحقاق", "Due date"], ["الإجراء المطلوب", "Required action"], ["الدائرة الخامسة", "Fifth Circuit"], ["الدائرة الثالثة", "Third Circuit"], ["الدائرة الثانية", "Second Circuit"], ["الدائرة السابعة", "Seventh Circuit"], ["تم إغلاق القضية", "Case closed"], ["الجلسات القادمة", "Upcoming hearings"], ["المهام المتأخرة", "Overdue tasks"], ["العملاء النشطون", "Active clients"], ["لا توجد مستندات", "No documents"], ["لا توجد إشعارات", "No notifications"], ["المحامي المسؤول", "Responsible lawyer"], ["تجهيز المستندات", "Prepare documents"], ["الملخص التنفيذي", "Executive summary"], ["إعدادات الاتصال", "Connection settings"], ["تفاصيل المعاملة", "Transaction details"], ["المحفظة الشخصية", "Personal wallet"], ["لا توجد تنبيهات", "No alerts"], ["تفاصيل الالتزام", "Commitment details"], ["الإجراء المقترح", "Recommended action"], ["اجمالي المبيعات", "Total sales"], ["مردود المشتريات", "Purchase return"], ["الضريبة الدائنة", "Credit VAT"], ["الضريبة المدينة", "Debit VAT"], ["الاقرار الضريبي", "VAT return"], ["الضريبة الفعلية", "Actual VAT"], ["الإقرار الضريبي", "VAT return"], ["مستردة / مرحّلة", "Refundable / carried forward"], ["أجور نقل بضاعة", "Freight-in"], ["إيجار المستودع", "Warehouse rent"], ["التحليل المالي", "Financial analysis"], ["تحليل المصاريف", "Expense analysis"], ["تكلفة المبيعات", "Cost of sales"], ["ر.س بهامش صافي", "SAR, net margin"], ["رول تغليف شفاف", "Clear wrap roll"], ["عرض ملء الشاشة", "Full screen"], ["لحام ومستهلكات", "Welding & consumables"], ["مردود المبيعات", "Sales returns"], ["مصروفات متنوعة", "Misc. expenses"], ["معدات ومحروقات", "Equipment & fuel"], ["صافي الإيرادات", "Net revenue"], ["تجاوز الموازنة", "Over budget"], ["أكبر عميل مدين", "Largest debtor client"], ["إجمالي السيولة", "Total liquidity"], ["المشروع المحلل", "Project analyzed"], ["بنود غير مخططة", "Unplanned items"], ["إيرادات (متوقع", "Revenue (forecast"], ["مصروفات (متوقع", "Expenses (forecast"], ["إيرادات متوقعة", "Expected revenue"], ["صافي ربح متوقع", "Expected net profit"], ["عيار غير معروف", "Unknown karat"], ["عملتك، للأوقية", "your currency, per ounce"], ["تركّز مرتفع في", "High concentration in"], ["القيمة الحالية", "Current value"], ["إجمالي التكلفة", "Total cost"], ["الربح التقديري", "Estimated profit"], ["تقرير العمليات", "Transactions report"], ["صفوف غير صالحة", "invalid rows"], ["اختبار الاتصال", "Test connection"], ["تخصيص سعر عيار", "Custom karat price"], ["لا توجد بيانات", "No data"], ["تم تحميل الملف", "File loaded"], ["مزامنة التقويم", "Calendar sync"], ["قاموس البيانات", "Data dictionary"], ["المسمى الوظيفي", "Job title"], ["الإجراء التالي", "Next action"], ["الموعد النهائي", "Deadline"], ["تخلف عن الحضور", "No-show"], ["بيانات تجريبية", "Demo data"], ["القضايا النشطة", "Active cases"], ["القضايا الحرجة", "Critical cases"], ["مستندات القضية", "Case documents"], ["مركز المستندات", "Documents center"], ["طريقة المزامنة", "Sync method"], ["الوضع التجريبي", "Demo mode"], ["ملف القضية رقم", "Case file no."], ["مراجعة المذكرة", "Review the memo"], ["إجمالي القضايا", "Total cases"], ["الحركة المالية", "Cash movement"], ["عدد الالتزامات", "Commitments"], ["رابط CSV مباشر", "Direct CSV link"], ["تحديث البيانات", "Refresh data"], ["حساب المصروفات", "Expenses account"], ["حساب الاستثمار", "Investment account"], ["مصروفات منزلية", "Household expenses"], ["فشل الكتابة في", "Write failed in"], ["إجمالي الإنفاق", "Total spending"], ["احتمالات تكرار", "Possible duplicates"], ["ما أكبر عملية؟", "What is the largest transaction?"], ["موعد الاستحقاق", "Due date"], ["تفاصيل التنبيه", "Alert details"], ["أعلى التصنيفات", "Top categories"], ["بيانات الإقرار", "Return details"], ["إجمالي الحركات", "Total transactions"], ["معاينة الإقرار", "Return preview"], ["الرصيد النهائي", "Closing balance"], ["اجمالي السجلات", "Total records"], ["الاجمالي الكلي", "Grand total"], ["تفاصيل الضريبة", "VAT details"], ["صافي المشتريات", "Net purchases"], ["جارٍ تجهيز ملف", "Preparing file"], ["جارٍ حفظ الملف", "Saving file"], ["أكياس بلاستيك", "Plastic bags"], ["إدارية وتسويق", "Admin & marketing"], ["إلغاء الفلاتر", "Clear filters"], ["السبب المحتمل", "Likely cause"], ["الهايبر ماركت", "Hypermarket"], ["انقطاع كهرباء", "Power outage"], ["تاريخ التقرير", "Report date"], ["حساب المبيعات", "Sales account"], ["رواتب وعمولات", "Salaries & commissions"], ["زوايا ومفصلات", "Brackets & hinges"], ["صافي المبيعات", "Net sales"], ["صيانات مختلفة", "Misc. maintenance"], ["مبيعات بخسارة", "Sales at a loss"], ["متجر إلكتروني", "Online store"], ["مستهلكات لحام", "Welding consumables"], ["مصاريف متنوعة", "Misc. expenses"], ["يناير - أبريل", "Jan – Apr"], ["مقاولو الباطن", "Subcontractors"], ["مستهلكات وعدد", "Consumables & tools"], ["مصروفات نثرية", "Petty expenses"], ["اتصالات وهاتف", "Telecom & phone"], ["القوى البشرية", "Manpower"], ["أرصدة العملاء", "Client balances"], ["نسبة الانحراف", "Variance %"], ["الشركة النشطة", "Active company"], ["إدارة الشركات", "Companies"], ["بداية المشروع", "Project start"], ["نهاية المشروع", "Project end"], ["أكبر 20 مصروف", "Top 20 expenses"], ["ر.س من تقديري", "SAR of estimated"], ["تجاوز كبير في", "Large overrun in"], ["من المستخلصات", "of progress claims"], ["للتنعيم الأسي", "exponential smoothing"], ["إيرادات (فعلي", "Revenue (actual"], ["مصروفات (فعلي", "Expenses (actual"], ["وضع سيولة جيد", "Healthy liquidity"], ["استجابة فارغة", "Empty response"], ["وزن غير منطقي", "Implausible weight"], ["سعر شراء سالب", "Negative purchase price"], ["فشل جلب السعر", "Price fetch failed"], ["الربح/الخسارة", "Profit/loss"], ["سعر 24 الحالي", "Current 24K price"], ["آخر تحديث سعر", "Last price update"], ["جودة البيانات", "Data quality"], ["آخر سعر معروف", "Last known price"], ["للجرام · عيار", "per gram · karat"], ["حالة البيانات", "Data status"], ["أفضل سعر شراء", "Best purchase price"], ["تركّز المحفظة", "Portfolio concentration"], ["الأساس: تكلفة", "Base: cost"], ["تقرير المحفظة", "Portfolio report"], ["سجل التغييرات", "Change log"], ["مصدر البيانات", "Data source"], ["حفظ الإعدادات", "Save settings"], ["جارٍ المزامنة", "Syncing"], ["رابط غير صالح", "Invalid link"], ["تشغيل التطبيق", "Start app"], ["محلي / تجريبي", "Local / demo"], ["عن هذا النظام", "About this system"], ["إدارة القضايا", "Case management"], ["جدولة الجلسات", "Hearing scheduling"], ["متابعة المهام", "Task tracking"], ["إغلاق النافذة", "Close window"], ["مستوى الخطورة", "Risk level"], ["تاريخ التسجيل", "Filing date"], ["القرار السابق", "Previous decision"], ["تاريخ الإنشاء", "Created on"], ["شركة المستقبل", "Al-Mustaqbal Co."], ["أحمد القحطاني", "Ahmed Al-Qahtani"], ["سلمان العتيبي", "Salman Al-Otaibi"], ["مراجعة المحضر", "Review the minutes"], ["مؤسسة الإتقان", "Al-Itqan Est."], ["إمهال الطرفين", "Time granted to both parties"], ["متوقفة مؤقتًا", "Paused"], ["توزيع المخاطر", "Risk split"], ["محفظة القضايا", "Case portfolio"], ["لا توجد جلسات", "No hearings"], ["مركز المحامين", "Lawyers center"], ["بحث في المهام", "Search tasks"], ["مراجعة القضية", "Case review"], ["مراجعة الأدلة", "Review the evidence"], ["تم حذف العميل", "Client deleted"], ["الاستحقاق كان", "was due"], ["تم حذف المهمة", "Task deleted"], ["تم حفظ المهمة", "Task saved"], ["تم حذف الجلسة", "Hearing deleted"], ["تم حفظ الجلسة", "Hearing saved"], ["تحديث التقرير", "Refresh report"], ["طريقة الاتصال", "Connection method"], ["تلقائي + يدوي", "Automatic + manual"], ["البنك الرئيسي", "Main bank"], ["جهة استثمارية", "Investment party"], ["مصروفات شخصية", "Personal expenses"], ["استحقاق مجدول", "Scheduled payment"], ["متأخر منذ يوم", "Overdue by a day"], ["إجمالي الداخل", "Total in"], ["إجمالي الخارج", "Total out"], ["جهة غير محددة", "Unspecified party"], ["اضغط للتفاصيل", "Click for details"], ["لا توجد نتائج", "No results"], ["أكبر مصروفاتي", "My biggest expenses"], ["تاريخ العملية", "Transaction date"], ["أكبر العمليات", "Largest transactions"], ["ملفات السيستم", "System files"], ["الرقم الضريبي", "VAT number"], ["فاتورة مبيعات", "Sales invoice"], ["مبيعات حكومية", "Government sales"], ["مشتريات معفاة", "Exempt purchases"], ["ضريبة السيستم", "System VAT"], ["إقرار السيستم", "System return"], ["مستحقة السداد", "Payable"], ["، والمردودات", ", and returns"], ["أثر الانحراف", "Variance impact"], ["إهلاك سيارات", "Vehicle depreciation"], ["إيجار المحطة", "Station rent"], ["ابحث عن حساب", "Search accounts"], ["البحر الأحمر", "Red Sea"], ["قطرات + لوحة", "drops + panel"], ["تغيير مقاسات", "Size change"], ["تكلفة المواد", "Material cost"], ["تكلفة الوحدة", "Unit cost"], ["تنزيل وتحميل", "Loading & unloading"], ["حقق صافي ربح", "made a net profit of"], ["خصم مسموح به", "Discount allowed"], ["ساعات التوقف", "Downtime hours"], ["صافي الأرباح", "Net profit"], ["عمالة مباشرة", "Direct Labor"], ["قيمة الخسارة", "Loss value"], ["قيمة المخزون", "Inventory value"], ["كمية المخزون", "Stock qty"], ["كهرباء ومياه", "Power & water"], ["مجمل الأرباح", "Gross profit"], ["نسخة تجريبية", "Demo"], ["هاتف وإنترنت", "Phone & internet"], ["حكومية ورسوم", "Government & fees"], ["قيمة المشروع", "Contract value"], ["نسبة السيولة", "Liquidity ratio"], ["يحتاج متابعة", "Needs follow-up"], ["منطقة التوقع", "Forecast zone"], ["مؤشر المخاطر", "Risk index"], ["الرصيد (ريال", "Balance (SAR"], ["صافي التشغيل", "Operating net"], ["اختر مشروعاً", "Choose a project"], ["نسبة الإنجاز", "Completion"], ["تجاوز بمقدار", "Over by"], ["بند غير مخطط", "Unplanned item"], ["ضمن الموازنة", "Within budget"], ["صافي الخسارة", "Net loss"], ["توفير قوي في", "Strong saving in"], ["جاري التحميل", "Loading"], ["نسبة التغطية", "Coverage ratio"], ["فتح جوجل شيت", "Open Google Sheet"], ["مزامنة ناجحة", "Sync successful"], ["تمت المزامنة", "Synced"], ["فشل المزامنة", "Sync failed"], ["عدد العمليات", "Transactions"], ["إجمالي الوزن", "Total weight"], ["السيناريوهات", "Scenarios"], ["إجمالي الذهب", "Total gold"], ["رسوم التوزيع", "Distribution charts"], ["السعر الحالي", "Current price"], ["عملية · صفحة", "transactions · page"], ["أعلى استثمار", "Largest investment"], ["قيمة المحفظة", "Portfolio value"], ["بيانات ناقصة", "missing data"], ["أخطاء حسابية", "calculation errors"], ["الاتصال ناجح", "Connection successful"], ["مخزّن محليًا", "stored locally"], ["مركز القيادة", "Command Center"], ["تاريخ الجلسة", "Hearing date"], ["بداية الجلسة", "Hearing start"], ["نهاية الجلسة", "Hearing end"], ["معرف المحامي", "Lawyer ID"], ["معرف المستند", "Document ID"], ["رابط المستند", "Document link"], ["رابط الوثيقة", "Document link"], ["موعد الإجراء", "Action date"], ["قضايا حرجة و", "critical cases and "], ["تنبيهات حرجة", "Critical alerts"], ["تحتاج مراجعة", "need review"], ["مركز الجلسات", "Hearings center"], ["مركز العملاء", "Clients center"], ["الملف الشخصي", "Profile"], ["إدارة المهام", "Task management"], ["تعليم كمقروء", "Mark as read"], ["معرف التقويم", "Calendar ID"], ["لا توجد مهام", "No tasks"], ["جارٍ الاتصال", "Connecting"], ["مركز-القيادة", "command-center"], ["سلامة القضية", "Case health"], ["السجل الزمني", "Timeline"], ["تأكيد العميل", "Client confirmation"], ["لا يوجد رابط", "No link"], ["تعديل القضية", "Edit case"], ["تعديل المهمة", "Edit task"], ["تعديل الجلسة", "Edit hearing"], ["اسأل بياناتك", "Ask your data"], ["أقرب استحقاق", "Next due"], ["التزام متأخر", "Overdue commitment"], ["برصيد تقديري", "with an estimated balance of"], ["أولوية عالية", "High priority"], ["غير المعتادة", "Unusual"], ["استحقاق فائت", "Past due"], ["تعديل (يُطرح", "Adjustment (deducted"], ["صافي الضريبة", "Net VAT"], ["المبلغ (ريال", "Amount (SAR"], ["جارٍ القراءة", "Reading"], ["مردود مبيعات", "Sales return"], ["الاساسية (١٥", "standard rate (15"], ["مبيعات صفرية", "Zero-rated sales"], ["مبيعات معفاة", "Exempt sales"], ["رقم الفاتورة", "Invoice no."], ["قيمة الضريبة", "VAT amount"], ["نوع الفاتورة", "Invoice type"], ["صافي السيستم", "System net"], ["تعذّرت قراءة", "Could not read"], ["إجمالي الملف", "File total"], ["جاهز للإنشاء", "Ready to create"], ["أحبار طباعة", "Printing inks"], ["إعادة تشغيل", "Rework"], ["انتظار مواد", "Waiting for materials"], ["تحميل الكشف", "Download statement"], ["تغيير قوالب", "Mold change"], ["رسوم تراخيص", "License fees"], ["رسوم حكومية", "Government fees"], ["رواتب وأجور", "Salaries & wages"], ["زيوت سيارات", "Motor oils"], ["عدد الطلبات", "Orders"], ["فلتر الشهور", "Month filter"], ["قراءة سريعة", "Quick read"], ["كمية المواد", "Material quantity"], ["كهرباء وماء", "Power & water"], ["من المبيعات", "of sales"], ["نقل وسيارات", "Transport & vehicles"], ["وجبات خفيفة", "Snacks"], ["تمويل وأصول", "Financing & assets"], ["كل المشاريع", "All projects"], ["ر.س والفعلي", "SAR, actual"], ["صافي المركز", "Net position"], ["تقديري (ر.س", "Estimated (SAR"], ["دقة النموذج", "Model accuracy"], ["تاريخ بداية", "Start date"], ["تاريخ نهاية", "End date"], ["خسارة بنسبة", "Loss of"], ["إجمالي فعلي", "Total actual"], ["ر.س — تجاوز", "SAR — over"], ["ر.س — توفير", "SAR — saving"], ["بدقة ملاءمة", "with fit"], ["تحديث السعر", "Update price"], ["مزامنة الآن", "Sync now"], ["تحميل الملف", "Download file"], ["الوزن (جرام", "Weight (g"], ["ذاكرة محلية", "Local cache"], ["أو انشره كـ", "or publish it as"], ["كل المالكين", "All owners"], ["مسح الفلاتر", "Clear filters"], ["على التكلفة", "on cost"], ["تركّز مرتفع", "High concentration"], ["تركّز متوسط", "Medium concentration"], ["مؤشرات ذكية", "Smart indicators"], ["سعر 24/جرام", "24K price/g"], ["طباعة / حفظ", "Print / save"], ["صفوف مقروءة", "rows read"], ["ربط الأعمدة", "Column mapping"], ["رقم العملية", "Transaction no."], ["تقارير ذكية", "Smart reports"], ["فكرة وتنفيذ", "Idea & build"], ["إسلام زيدان", "Islam Zidan"], ["أقل من ساعة", "less than an hour"], ["معرف القضية", "Case ID"], ["معرف الدعوى", "Lawsuit ID"], ["معرف العميل", "Client ID"], ["الطرف الآخر", "Other party"], ["معرف الجلسة", "Hearing ID"], ["موعد الجلسة", "Hearing time"], ["وقت البداية", "Start time"], ["وقت النهاية", "End time"], ["اسم المحامي", "Lawyer name"], ["قيمة القضية", "Case value"], ["ملخص القضية", "Case summary"], ["معرف المهمة", "Task ID"], ["اسم المستند", "Document name"], ["نوع المستند", "Document type"], ["درجة السرية", "Confidentiality level"], ["تاريخ الرفع", "Upload date"], ["مؤسسة الشرق", "Al-Sharq Est."], ["مريم الشريف", "Mariam Al-Sharif"], ["شركة الرواد", "Al-Rowad Co."], ["خالد الحربي", "Khaled Al-Harbi"], ["مهمة متأخرة", "Overdue task"], ["قيد التنفيذ", "In progress"], ["جلسات اليوم", "Today's hearings"], ["مهام متأخرة", "Overdue tasks"], ["مرتفع / حرج", "High / critical"], ["مواعيد نشطة", "active deadlines"], ["أقرب المهام", "Next tasks"], ["عرض مستندات", "View documents"], ["هوية المكتب", "Firm identity"], ["فتح المستند", "Open document"], ["يحتاج إعداد", "Needs prep"], ["جلسة القضية", "Case hearing"], ["نوع العملية", "Transaction type"], ["خلال 3 أيام", "Within 3 days"], ["نوع التقرير", "Report type"], ["حالة المصدر", "Source status"], ["كل 15 دقيقة", "Every 15 minutes"], ["كل 30 دقيقة", "Every 30 minutes"], ["اتصال مباشر", "Call directly"], ["عملية شخصية", "Personal transaction"], ["شركة عقارية", "Real estate company"], ["معرض سيارات", "Car dealer"], ["مستفيد شخصي", "Personal beneficiary"], ["تحويل داخلي", "Internal transfer"], ["التزام قادم", "Upcoming commitment"], ["صافي الحركة", "Net movement"], ["بنسبة تقارب", "by about"], ["التزام قريب", "Commitment due soon"], ["سبب التنبيه", "Alert reason"], ["عملية نقدية", "cash transactions"], ["فشل الاتصال", "Connection failed"], ["اسم المنشأة", "Entity name"], ["نسخ المبالغ", "Copy amounts"], ["اسلام زيدان", "Islam Zidan"], ["أوراق العمل", "Worksheets"], ["الاستيرادات", "Imports"], ["المبلغ دائن", "Credit amount"], ["المبلغ مدين", "Debit amount"], ["رقم المستند", "Document no."], ["صافي المبلغ", "Net amount"], ["عدد الحركات", "Transactions"], ["حسب الإقرار", "Per return"], ["حسب السيستم", "Per system"], ["تعديل البند", "Adjust line"], ["إزالة الملف", "Remove file"], ["تعذّر النسخ", "Could not copy"], ["استحوذ على", "accounted for"], ["الإسكندرية", "Alexandria"], ["تحويل بنكي", "Bank transfer"], ["تم التسليم", "Delivered"], ["حديد مقاطع", "Steel sections"], ["رسوم بنكية", "Bank charges"], ["سعر المواد", "Material price"], ["صافي الربح", "Net profit"], ["علب مطبوعة", "Printed boxes"], ["غير مباشرة", "Indirect"], ["كرتون مقوى", "Cardboard"], ["ماركت بليس", "Marketplace"], ["متوسط شهري", "Monthly avg"], ["مجمل الربح", "Gross profit"], ["مخزون راكد", "Slow-moving stock"], ["هيكل معدني", "Metal frame"], ["نقل وترحيل", "Transport & haulage"], ["خصم العميل", "Client discount"], ["الفرق (ر.س", "Difference (SAR"], ["نسبة الصرف", "Spend %"], ["أفق التوقع", "Forecast horizon"], ["المستخلصات", "Progress claims"], ["انحدار خطي", "Linear regression"], ["دقة التنبؤ", "Forecast accuracy"], ["اسم الشركة", "Company name"], ["تم التحميل", "Loaded"], ["إسم الحساب", "Account name"], ["سعر الجرام", "Price per gram"], ["اسم المالك", "Owner name"], ["ربح تقديري", "Estimated profit"], ["مصدر السعر", "Price source"], ["آخر مزامنة", "Last sync"], ["كل الأعيرة", "All karats"], ["كل الأنواع", "All types"], ["لا تنبيهات", "No alerts"], ["نظرة سريعة", "Quick view"], ["صفوف صالحة", "valid rows"], ["عدد الصفوف", "Rows"], ["سعر الشراء", "Purchase price"], ["قيمة حالية", "current value"], ["حسب العيار", "by karat"], ["حسب المالك", "by owner"], ["صفوف مكررة", "duplicate rows"], ["مزود السعر", "Price provider"], ["تم استيراد", "Imported"], ["إنشاء جديد", "Create new"], ["مزامنة حية", "Live sync"], ["المستخدمون", "Users"], ["رقم القضية", "Case no."], ["رقم الدعوى", "Lawsuit no."], ["اسم العميل", "Client name"], ["نوع القضية", "Case type"], ["وصف المهمة", "Task description"], ["رابط الملف", "File link"], ["رقم الهاتف", "Phone"], ["نوع العميل", "Client type"], ["رفع بواسطة", "Uploaded by"], ["عرض الدفوع", "Present the defenses"], ["مذكرة دفاع", "Defense memo"], ["سري للغاية", "Strictly confidential"], ["مصدر مباشر", "Live source"], ["قضايا نشطة", "active cases"], ["قضية جديدة", "New case"], ["بدون تاريخ", "No date"], ["جلسة جديدة", "New hearing"], ["مهمة جديدة", "New task"], ["غير مقروءة", "Unread"], ["اسم الورقة", "Sheet name"], ["رابط تطبيق", "App link"], ["في التطبيق", "in the app"], ["جلسة قريبة", "Hearing soon"], ["حذف العميل", "Delete client"], ["خلال أسبوع", "Within a week"], ["كل 5 دقائق", "Every 5 minutes"], ["أكبر مصروف", "Largest expense"], ["أكبر عملية", "Largest transaction"], ["الالتزامات", "Commitments"], ["أكثر تصنيف", "Top category"], ["تفاصيل يوم", "Day details"], ["صافي اليوم", "Net for the day"], ["مبلغ إضافي", "Extra amount"], ["اشعار مدين", "Debit note"], ["إشعار مدين", "Debit note"], ["اسم الشاشة", "Screen name"], ["اسم المورد", "Supplier name"], ["تم استبعاد", "Excluded"], ["صفحة &P من", "Page &P of"], ["صافي الملف", "File net"], ["جارٍ قراءة", "Reading"], ["البلاستيك", "Plastics"], ["القليوبية", "Qalyubia"], ["المردودات", "Returns"], ["المشتريات", "Purchases"], ["المصروفات", "Expenses"], ["خصم مكتسب", "Discount received"], ["عميل عادي", "Walk-in customer"], ["كل الشهور", "All months"], ["كل الفروع", "All branches"], ["منصة أثاث", "Furniture platform"], ["نشا ولاصق", "Starch & glue"], ["نظرة عامة", "Overview"], ["هامش صافي", "Net margin"], ["هامش صافٍ", "net margin"], ["ورق كرافت", "Kraft paper"], ["الإيرادات", "Revenue"], ["حساب بنكي", "Bank account"], ["فعلي (ر.س", "Actual (SAR"], ["نعم، افتح", "Yes, open"], ["تم إنجازه", "Completed"], ["ر.س بنسبة", "SAR,"], ["ريال يمثل", "SAR, which is"], ["خصم البيع", "Selling discount"], ["التحليلات", "Analytics"], ["الإعدادات", "Settings"], ["إلى تاريخ", "To date"], ["آخر تحديث", "Last update"], ["توزيع جيد", "Well spread"], ["حسب النوع", "by type"], ["السيناريو", "Scenario"], ["غير مربوط", "Not linked"], ["في المصدر", "in source"], ["المستندات", "Documents"], ["الإشعارات", "Notifications"], ["رقم الملف", "File no."], ["اسم الملف", "File name"], ["محمد سالم", "Mohammed Salem"], ["أحمد محمد", "Ahmed Mohammed"], ["غير مقروء", "Unread"], ["تبدأ خلال", "Starts in"], ["جوجل شيتس", "Google Sheets"], ["خطة العمل", "Action plan"], ["إعادة ضبط", "Reset"], ["عبء العمل", "Workload"], ["بدون قضية", "No case"], ["الاستحقاق", "Due"], ["التحذيرات", "Warnings"], ["التكرارات", "Duplicates"], ["داخل ورقة", "in the sheet"], ["غير مضبوط", "Not set"], ["المعاملات", "Transactions"], ["تحليل آلي", "Automated analysis"], ["الملاحظات", "Notes"], ["عند توفره", "when available"], ["مبلغ داخل", "Money in"], ["استثمارات", "Investments"], ["مزود خدمة", "Service provider"], ["متأخر منذ", "Overdue by"], ["هذا الشهر", "This month"], ["التحويلات", "Transfers"], ["قريب جدًا", "Very soon"], ["تم التعرف", "Detected"], ["من الصافي", "of net"], ["مبلغ يدوي", "Manual amount"], ["غير مطابق", "Not matched"], ["تمت قراءة", "Read"], ["ملف بنجاح", "file(s) successfully"], ["غير معروف", "Unknown"], ["نوع عملية", "Transaction type"], ["جاهز — مع", "Ready — with"], ["أضعف شهر", "Weakest month"], ["إنستجرام", "Instagram"], ["الإجمالي", "Total"], ["المبيعات", "Sales"], ["المحافظة", "Governorate"], ["المصاريف", "Expenses"], ["المنتجات", "Products"], ["باب حديد", "Steel door"], ["حد الطلب", "Reorder level"], ["دفع مقدم", "Prepaid"], ["شركة شحن", "Courier"], ["صاج حديد", "Steel sheet"], ["صافي ربح", "Net profit"], ["عجز وقود", "Fuel shortage"], ["غير محدد", "Unspecified"], ["جيد جداً", "Very good"], ["التقديري", "Estimated"], ["لا شكراً", "No thanks"], ["عرض أفقي", "Landscape"], ["غير مخطط", "Unplanned"], ["هامش ربح", "Profit margin"], ["تجاوز في", "Overrun in"], ["تم تحصيل", "Collected"], ["الموازنة", "Budget"], ["الاجمالي", "Total"], ["البيانات", "Data"], ["سعر يدوي", "Manual price"], ["من الوزن", "of weight"], ["عملية من", "transactions from"], ["المجموعة", "Group"], ["الرئيسية", "Home"], ["العمليات", "Transactions"], ["التقارير", "Reports"], ["من تاريخ", "From date"], ["غير متاح", "Unavailable"], ["وزن فعلي", "actual weight"], ["غير محقق", "unrealized"], ["غير متصل", "Offline"], ["الوزن (ج", "Weight (g"], ["لا سجلات", "No entries"], ["عرض الصف", "View row"], ["ملف محلي", "Local file"], ["لا مشاكل", "No issues"], ["المحامون", "Lawyers"], ["بحث شامل", "Global search"], ["الأولوية", "Priority"], ["علي يوسف", "Ali Youssef"], ["حكم سابق", "Prior judgment"], ["عرض الكل", "View all"], ["الثلاثاء", "Tuesday"], ["الأربعاء", "Wednesday"], ["غير صالح", "invalid"], ["خلال شهر", "Within a month"], ["المزامنة", "Sync"], ["شركة سفر", "Travel agency"], ["التزامات", "Commitments"], ["المستفيد", "Beneficiary"], ["آخر حركة", "Last movement"], ["التفاصيل", "Details"], ["شهر جديد", "New month"], ["الخيارات", "Options"], ["الصادرات", "Exports"], ["يوجد فرق", "Difference found"], ["تم إنشاء", "Created"], ["جنيه ذهب", "Gold coin"], ["المالك 1", "Owner 1"], ["المالك 2", "Owner 2"], ["آخر بيع", "Last sale"], ["إيجارات", "Rents"], ["التحليل", "Analysis"], ["التغليف", "Packaging"], ["الرواتب", "Salaries"], ["الشرقية", "Sharqia"], ["الضرائب", "Taxes"], ["العمالة", "Labor"], ["القاهرة", "Cairo"], ["الماركت", "Market"], ["المصروف", "Expense"], ["المقترح", "Recommended action"], ["ترابيزة", "Table"], ["شيزلونج", "Chaise longue"], ["فيس بوك", "Facebook"], ["مشروبات", "Beverages"], ["معيارية", "Standard"], ["محروقات", "Fuel"], ["ر.س فوق", "SAR above"], ["المشروع", "Project"], ["مصروفات", "Expenses"], ["إيرادات", "Revenue"], ["تأمينات", "Insurance"], ["التاريخ", "Date"], ["للأوقية", "per ounce"], ["التكلفة", "Cost"], ["المحفظة", "Portfolio"], ["خصم بيع", "selling discount"], ["الاتصال", "Connection"], ["متوسط/ج", "Avg/g"], ["المتوقع", "Expected"], ["تحذيرات", "warnings"], ["المستوى", "Level"], ["الإصدار", "Version"], ["المشاكل", "Issues"], ["القضايا", "Cases"], ["الجلسات", "Hearings"], ["التقويم", "Calendar"], ["العملاء", "Clients"], ["الأنشطة", "Activity"], ["المحكمة", "Court"], ["الدائرة", "Circuit"], ["المحامي", "Lawyer"], ["الوظيفة", "Position"], ["الإجراء", "Action"], ["المسؤول", "Owner"], ["للإنجاز", "To do"], ["السلامة", "Health"], ["المخاطر", "Risk"], ["الاثنين", "Monday"], ["الأخطاء", "Errors"], ["التفعيل", "Enable"], ["الدقائق", "Minutes"], ["والقضية", "and case"], ["المستند", "Document"], ["البداية", "Start"], ["النهاية", "End"], ["التصنيف", "Category"], ["الاتجاه", "Direction"], ["كل ساعة", "Every hour"], ["المعرّف", "ID"], ["تحويلات", "Transfers"], ["دخل آخر", "Other income"], ["استثمار", "Investment"], ["ملاحظات", "Notes"], ["التعليق", "Comment"], ["لا يوجد", "None"], ["بإجمالي", "totaling"], ["التنبيه", "Alert"], ["النتيجة", "Result"], ["التعديل", "Adjustment"], ["السيستم", "System"], ["الضريبة", "VAT"], ["مشتريات", "Purchases"], ["الحركات", "Transactions"], ["مشغولات", "Jewelry"], ["أكتوبر", "Oct"], ["إضافات", "Additives"], ["البيان", "Description"], ["الجيزة", "Giza"], ["الحالة", "Status"], ["الديزل", "Diesel"], ["الرصيد", "Balance"], ["السويس", "Suez"], ["الطاقة", "Energy"], ["الفترة", "Period"], ["القيمة", "Value"], ["المحطة", "Station"], ["المعرض", "Showroom"], ["المكون", "Component"], ["المنتج", "Product"], ["المورد", "Supplier"], ["الهاتف", "Phone"], ["الوحدة", "Unit"], ["حلويات", "Sweets"], ["ديسمبر", "Dec"], ["سبتمبر", "Sep"], ["فبراير", "Feb"], ["كرتونة", "carton"], ["معياري", "Standard"], ["منظفات", "Detergents"], ["نوفمبر", "Nov"], ["واتساب", "WhatsApp"], ["الفعلي", "Actual"], ["المخطط", "Planned"], ["شهرياً", "per month"], ["مدفوعة", "Paid"], ["ارتفاع", "Rising"], ["انخفاض", "Falling"], ["موازنة", "Budget"], ["الشركة", "Company"], ["تقديري", "Estimated"], ["مصاريف", "Expenses"], ["التزام", "Commitment"], ["سيارات", "Vehicles"], ["الورقة", "Sheet"], ["العيار", "Karat"], ["اجمالي", "Total"], ["النسبة", "%"], ["المالك", "Owner"], ["العملة", "Currency"], ["الأداء", "Performance"], ["محدَّث", "Updated"], ["المصدر", "Source"], ["السابق", "Previous"], ["التالي", "Next"], ["محاكاة", "Simulation"], ["المعرف", "ID"], ["تلقائي", "Automatic"], ["صفًا و", "rows and"], ["عمودًا", "columns"], ["المهام", "Tasks"], ["مزامنة", "Sync"], ["العميل", "Client"], ["القاضي", "Judge"], ["التخصص", "Specialty"], ["المهمة", "Task"], ["الرابط", "Link"], ["السرية", "Confidentiality"], ["البريد", "Email"], ["مؤرشفة", "Archived"], ["مجدولة", "Scheduled"], ["مكتملة", "Completed"], ["متأخرة", "Overdue"], ["منخفضة", "Low"], ["متوسطة", "Medium"], ["مرتفعة", "High"], ["القضية", "Case"], ["تجريبي", "Demo"], ["الخميس", "Thursday"], ["الجمعة", "Friday"], ["النشطة", "Active"], ["مقروءة", "Read"], ["الجلسة", "Hearing"], ["تفاصيل", "Details"], ["جلسة و", "hearings and"], ["بتاريخ", "on"], ["الداخل", "In"], ["الخارج", "Out"], ["بحث حي", "Live search"], ["الحساب", "Account"], ["المبلغ", "Amount"], ["أسبوعي", "Weekly"], ["عقارات", "Real estate"], ["متابعة", "Follow-up"], ["الأسرة", "Family"], ["ملاحظه", "Note"], ["الحركة", "Movement"], ["خارج و", "out and"], ["خروج و", "out and"], ["مختفي،", "removed,"], ["الصفوف", "Rows"], ["مختفية", "removed"], ["متغيرة", "changed"], ["مبيعات", "Sales"], ["صادرات", "Exports"], ["النظام", "System"], ["مطابقة", "Matched"], ["إجمالي", "Total"], ["الصافي", "Net"], ["اكتوبر", "Oct"], ["اعتماد", "Approval"], ["أبريل", "Apr"], ["أسيوط", "Assiut"], ["أعطال", "Breakdowns"], ["أغسطس", "Aug"], ["إعداد", "Setup"], ["إغلاق", "Close"], ["البند", "Item"], ["الربح", "Profit"], ["الشهر", "Month"], ["الصنف", "Item"], ["الفرع", "Branch"], ["الفرق", "Difference"], ["بقيمة", "worth"], ["بنزين", "Petrol"], ["رمادي", "Grey"], ["شركات", "Companies"], ["صيانة", "Maintenance"], ["عمالة", "Labor"], ["فعلية", "Actual"], ["مطروح", "Less"], ["مليون", "M"], ["مندوب", "Sales rep"], ["نقداً", "Cash"], ["يناير", "Jan"], ["يوليو", "Jul"], ["يونيو", "Jun"], ["مستمر", "Ongoing"], ["ممتاز", "Excellent"], ["بمعدل", "at a rate of"], ["متبقي", "Remaining"], ["تنامي", "Growing"], ["تراجع", "Declining"], ["بصافي", "with net"], ["منخفض", "Low"], ["متوسط", "Medium"], ["مرتفع", "High"], ["برصيد", "with a balance of"], ["إيراد", "Revenue"], ["مصروف", "Expense"], ["تجاوز", "Over"], ["توفير", "Saving"], ["مشروع", "Project"], ["الحصة", "Share"], ["رواتب", "Salaries"], ["السعر", "Price"], ["عملية", "transactions"], ["النوع", "Type"], ["تاريخ", "Date"], ["بنسبة", "at"], ["تصدير", "Export"], ["الوزن", "Weight"], ["تحذير", "Warning"], ["طباعة", "Print"], ["الوقت", "Time"], ["الحدث", "Event"], ["الوصف", "Description"], ["مفعّل", "On"], ["دقيقة", "min"], ["الخصم", "Opponent"], ["الهدف", "Purpose"], ["معلقة", "Pending"], ["مغلقة", "Closed"], ["مؤكدة", "Confirmed"], ["مؤجلة", "Postponed"], ["ملغاة", "Cancelled"], ["مقروء", "Read"], ["تجاري", "Commercial"], ["عمالي", "Labor"], ["منشأة", "Establishment"], ["مذكرة", "Memo"], ["داخلي", "Internal"], ["انتهت", "Ended"], ["تجهيز", "Prepare"], ["اليوم", "Today"], ["قادمة", "upcoming"], ["عملاء", "clients"], ["الأحد", "Sunday"], ["السبت", "Saturday"], ["مستند", "document"], ["تعديل", "Edit"], ["يومًا", "days"], ["شهرًا", "months"], ["الجهة", "Party"], ["تنبيه", "Note"], ["الوضع", "Mode"], ["طبيعي", "Normal"], ["تحويل", "Transfer"], ["مجدول", "Scheduled"], ["عوائد", "Returns"], ["عائلة", "Family"], ["الفئة", "Category"], ["الفئه", "Category"], ["تصنيف", "Category"], ["الطرف", "Party"], ["متأخر", "Overdue"], ["تقرير", "Report"], ["جديد،", "new,"], ["جديدة", "new"], ["دقائق", "minutes"], ["السنة", "Year"], ["تجاهل", "Ignore"], ["مقابل", "vs."], ["ضريبة", "VAT"], ["العدد", "Count"], ["مطابق", "Matched"], ["ابريل", "Apr"], ["اغسطس", "Aug"], ["تضمين", "Include"], ["سبيكة", "Bar"], ["ج.م.‏", "EGP"], ["أبيض", "White"], ["أخرى", "Other"], ["أسود", "Black"], ["الكل", "All"], ["دهان", "Paint"], ["ديزل", "Diesel"], ["ركنة", "Corner sofa"], ["ريال", "SAR"], ["سرير", "Bed"], ["صافي", "Net"], ["طاقة", "Energy"], ["علبة", "box"], ["فعلي", "Actual"], ["كرسي", "Chair"], ["كنبة", "Sofa"], ["لاصق", "Adhesive"], ["مارس", "Mar"], ["مايو", "May"], ["ملغي", "Cancelled"], ["مورد", "Supplier"], ["خروج", "Exit"], ["بدقة", "with accuracy"], ["عميل", "Client"], ["توقع", "Forecast"], ["محلي", "Local"], ["وسيط", "Proxy"], ["عيار", "Karat"], ["جرام", "gram"], ["قيمة", "Value"], ["مالك", "Owner"], ["متصل", "Online"], ["الصف", "Row"], ["مغلق", "Off"], ["افتح", "Open"], ["جديد", "New"], ["ساعة", "hours"], ["رابط", "Link"], ["نشطة", "Active"], ["حرجة", "Critical"], ["عقود", "Contracts"], ["مدني", "Civil"], ["شركة", "Company"], ["دليل", "Evidence"], ["جلسة", "hearing"], ["صفوف", "rows"], ["محدث", "updated"], ["قضية", "case"], ["مهمة", "task"], ["أيام", "days"], ["أشهر", "months"], ["داخل", "In"], ["خارج", "Out"], ["يومي", "Daily"], ["شهري", "Monthly"], ["مخصص", "Custom"], ["حركة", "Movement"], ["حساب", "Account"], ["بيان", "Description"], ["غدًا", "Tomorrow"], ["عاجل", "Urgent"], ["قريب", "Soon"], ["قادم", "Upcoming"], ["توجد", "There are"], ["دخول", "in"], ["بعدد", "with"], ["معدل", "changed"], ["عمود", "columns"], ["بفرق", "by"], ["ورقة", "Sheet"], ["ج.م.", "EGP"], ["ألف", "K"], ["إلى", "To"], ["باب", "Door"], ["بيج", "Beige"], ["ر.س", "SAR"], ["صنف", "items"], ["طلب", "Order"], ["كجم", "kg"], ["لتر", "L"], ["نعم", "Yes"], ["حرج", "Critical"], ["شهر", "Month"], ["بند", "Item"], ["بنك", "Bank"], ["جيد", "Good"], ["رقم", "Number"], ["نوع", "Type"], ["وزن", "Weight"], ["سعر", "Price"], ["اسم", "Name"], ["خطأ", "Error"], ["بحث", "Search"], ["يوم", "days"], ["عند", "at"], ["خصم", "discount"], ["فشل", "Failed"], ["حكم", "Judgment"], ["عقد", "Contract"], ["عام", "Public"], ["سري", "Confidential"], ["عرض", "View"], ["فتح", "Open"], ["حفظ", "Save"], ["حذف", "Delete"], ["سفر", "Travel"], ["دخل", "Income"], ["بعد", "in"], ["مهم", "Important"], ["صف،", "rows,"], ["فرق", "Difference"], ["ملف", "file"], ["طن", "ton"], ["لا", "No"], ["من", "of"], ["ضد", "vs."], ["كل", "Every"], ["م", "No."], ["ج", "g"], ["س", "h"], ["د", "m"], ["؟", "?"], ["ث", "s"], ["أ", "a"]],D=[],S={};ALL.forEach(function(p){if(p[0].length<=2)S[p[0]]=p[1];else D.push(p)});
+function tr(s){if(typeof s!=='string'||!/[؀-ۿ]/.test(s))return s;var k=s.trim();if(S[k]!==undefined)return s.replace(k,S[k]);
+ for(var i=0;i<D.length;i++){if(s.indexOf(D[i][0])>-1)s=s.split(D[i][0]).join(D[i][1]);}
+ return s.replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-0x660)}).replace(/\u066B/g,'.').replace(/\u066C/g,',').replace(/\u060C/g,',').replace(/\u061B/g,';').replace(/\u061F/g,'?')}
+window.__tr=tr;
+var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,NOSCRIPT:1};
+function walk(n){if(!n)return;if(n.nodeType===3){if(n.parentNode&&SKIP[n.parentNode.nodeName])return;var v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
+ if(n.nodeType!==1||SKIP[n.tagName])return;
+ ['placeholder','title','aria-label','data-label'].forEach(function(a){var v=n.getAttribute(a);if(v){var w=tr(v);if(w!==v)n.setAttribute(a,w)}});
+ if(n.tagName==='INPUT'&&(n.type==='button'||n.type==='submit')&&n.value){n.value=tr(n.value)}
+ for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')walk(m.target);else if(m.type==='attributes')walk(m.target);else m.addedNodes.forEach(walk)})}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','title']});
+document.addEventListener('DOMContentLoaded',function(){walk(document.body);document.title=tr(document.title)});
+['alert','confirm','prompt'].forEach(function(f){var o=window[f];if(o)window[f]=function(m){var a=[].slice.call(arguments);a[0]=tr(String(m));return o.apply(window,a)}});
+function patch(C){if(!C||C.__iztr)return;C.__iztr=1;
+ var g=C.Scale&&C.Scale.prototype.generateTickLabels;
+ if(g)C.Scale.prototype.generateTickLabels=function(t){g.call(this,t);t.forEach(function(k){k.label=Array.isArray(k.label)?k.label.map(tr):tr(k.label)})};
+ C.register({id:'iztr',
+  beforeDraw:function(c){if(c.legend&&c.legend.legendItems)c.legend.legendItems.forEach(function(i){i.text=tr(i.text)});
+   var t=c.options.plugins&&c.options.plugins.title;if(t&&t.text)t.text=Array.isArray(t.text)?t.text.map(tr):tr(t.text);
+   Object.values(c.options.scales||{}).forEach(function(a){if(a.title&&a.title.text)a.title.text=tr(a.title.text)})},
+  beforeTooltipDraw:function(c,a){var t=a.tooltip;t.title=(t.title||[]).map(tr);(t.body||[]).forEach(function(b){b.lines=b.lines.map(tr)});t.footer=(t.footer||[]).map(tr)}});}
+if(window.Chart)patch(window.Chart);else{var _C;try{Object.defineProperty(window,'Chart',{configurable:true,get:function(){return _C},set:function(v){_C=v;try{patch(v)}catch(e){}}})}catch(e){}}
+})();
+</script>
+<script>
+/* نسخة تجريبية: بيانات افتراضية بدل جوجل شيت وأسعار ثابتة بدل مزودي الأسعار */
+(function(){var CSV="م,التاريخ,النوع,العيار,الوزن (جرام),سعر الجرام,القيمة,اسم المالك\n1,2024-04-08,سبيكة,21,8,2842.67,22741.36,المالك 2\n2,2024-07-15,سبيكة,21,5,2918.08,14590.4,المالك 2\n3,2024-10-22,مشغولات,24,10,3524.3,35243.0,المالك 2\n4,2024-01-02,جنيه ذهب,21,15,2761.18,41417.7,المالك 1\n5,2024-04-09,جنيه ذهب,21,15,2872.12,43081.8,المالك 2\n6,2024-07-16,مشغولات,21,31.1,3062.03,95229.13,المالك 1\n7,2024-10-23,جنيه ذهب,21,31.1,3059.29,95143.92,المالك 1\n8,2024-01-03,مشغولات,21,2.5,2790.67,6976.68,المالك 1\n9,2024-04-10,مشغولات,21,20,2947.8,58956.0,المالك 1\n10,2024-07-17,سبيكة,18,2.5,2583.24,6458.1,المالك 2\n11,2024-10-24,سبيكة,21,10,3043.98,30439.8,المالك 1\n12,2024-01-04,مشغولات,24,2.5,3256.5,8141.25,المالك 2\n13,2025-04-11,جنيه ذهب,21,10,3114.23,31142.3,المالك 1\n14,2025-07-18,سبيكة,18,10,2685.58,26855.8,المالك 2\n15,2025-10-25,مشغولات,21,8,3179.73,25437.84,المالك 1\n16,2025-01-05,جنيه ذهب,21,5,2999.87,14999.35,المالك 2\n17,2025-04-12,جنيه ذهب,21,5,2993.35,14966.75,المالك 2\n18,2025-07-19,سبيكة,18,5,2590.92,12954.6,المالك 2\n19,2025-10-26,مشغولات,21,5,3158.06,15790.3,المالك 1\n20,2025-01-06,سبيكة,18,15,2587.03,38805.45,المالك 2\n21,2025-04-13,مشغولات,21,2.5,2986.26,7465.65,المالك 2\n22,2025-07-20,مشغولات,21,8,3121.63,24973.04,المالك 1\n23,2025-10-27,مشغولات,18,10,2713.87,27138.7,المالك 2\n24,2025-01-07,سبيكة,24,2.5,3457.12,8642.8,المالك 1";var _f=window.fetch;window.fetch=function(u,o){u=String(u&&u.url||u);
+ if(u.indexOf('docs.google.com')>-1)return Promise.resolve(new Response(CSV,{status:200,headers:{'Content-Type':'text/csv'}}));
+ if(u.indexOf('latest%2FUSD')>-1||u.indexOf('latest/USD')>-1)return Promise.resolve(new Response(JSON.stringify({result:'success',rates:{EGP:50.1,SAR:3.75,USD:1}}),{status:200}));
+ if(u.indexOf('er-api.com')>-1)return Promise.resolve(new Response(JSON.stringify({result:'success',rates:{EGP:1/198000,USD:1/3950,SAR:1/14800,XAU:1}}),{status:200}));
+ if(u.indexOf('gold-api.com')>-1)return Promise.resolve(new Response(JSON.stringify({price:3950}),{status:200}));
+ return _f?_f.apply(this,arguments):Promise.reject(new Error('offline'))};})();
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>محفظة الذهب الذكية — Gold Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="lib/chart.umd.min.js"></script>
+<script src="lib/papaparse.min.js"></script>
+<style>
+:root{
+  --bg:#0f1216; --surface:#161b22; --surface-2:#1d232c; --line:#262e39;
+  --txt:#e8ecf1; --txt-dim:#9aa6b4; --gold:#d4a24a; --gold-soft:rgba(212,162,74,.14);
+  --pos:#3fbf8f; --pos-soft:rgba(63,191,143,.14);
+  --neg:#e0604f; --neg-soft:rgba(224,96,79,.14);
+  --neutral:#7c8b9c; --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:"IBM Plex Sans Arabic",system-ui,"Segoe UI",sans-serif;font-size:14px;line-height:1.6}
+a{color:var(--gold)}
+.wrap{max-width:1400px;margin:0 auto;padding:0 16px 64px}
+header.top{position:sticky;top:0;z-index:30;background:rgba(15,18,22,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1400px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.brand .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,#e9c67d,#b07f2c);display:grid;place-items:center;color:#20160a;font-size:15px}
+.spacer{flex:1}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:12.5px;color:var(--txt-dim);white-space:nowrap}
+.pill b{color:var(--txt)}
+.led{width:8px;height:8px;border-radius:50%;background:var(--neutral)}
+.led.ok{background:var(--pos)} .led.warn{background:var(--gold)} .led.bad{background:var(--neg)}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 0;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;background:transparent;border:1px solid transparent;color:var(--txt-dim);padding:8px 14px;border-radius:10px;font:inherit;font-size:13.5px;cursor:pointer}
+nav.tabs button:hover{color:var(--txt);background:var(--surface)}
+nav.tabs button[aria-selected="true"]{background:var(--gold-soft);color:var(--gold);border-color:rgba(212,162,74,.35);font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}
+.cols2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.cols3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.kpi .lbl{color:var(--txt-dim);font-size:12.5px;display:flex;align-items:center;gap:6px}
+.kpi .val{font-size:23px;font-weight:700;margin-top:6px;letter-spacing:-.4px}
+.kpi .sub{font-size:12px;color:var(--txt-dim);margin-top:4px}
+.pos{color:var(--pos)} .neg{color:var(--neg)} .neu{color:var(--txt-dim)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.badge.pos{background:var(--pos-soft)} .badge.neg{background:var(--neg-soft)} .badge.neu{background:var(--surface-2);color:var(--txt-dim)}
+h2.sec{font-size:16px;margin:26px 0 12px;display:flex;align-items:center;gap:9px}
+h2.sec:before{content:"";width:4px;height:16px;border-radius:3px;background:var(--gold)}
+h3{font-size:14px;margin:0 0 10px;color:var(--txt)}
+label.f{display:block;font-size:12.5px;color:var(--txt-dim);margin-bottom:5px}
+input,select,textarea{width:100%;background:var(--surface-2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 11px;font:inherit;font-size:13.5px}
+input:focus,select:focus{outline:2px solid rgba(212,162,74,.4);border-color:var(--gold)}
+button.btn{background:var(--gold);color:#20160a;border:0;border-radius:10px;padding:9px 15px;font:inherit;font-weight:600;cursor:pointer}
+button.btn.ghost{background:var(--surface-2);color:var(--txt);border:1px solid var(--line)}
+button.btn:hover{filter:brightness(1.07)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.row>div{flex:1 1 165px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--txt-dim);font-weight:600;font-size:12.5px;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--surface)}
+tbody tr:hover{background:var(--surface-2)}
+.tbl-scroll{overflow:auto;max-height:560px;border-radius:12px;border:1px solid var(--line)}
+.mut{color:var(--txt-dim)}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);font-size:13px;margin-bottom:8px}
+.alert.pos{border-color:rgba(63,191,143,.35);background:var(--pos-soft)}
+.alert.neg{border-color:rgba(224,96,79,.35);background:var(--neg-soft)}
+.alert.warn{border-color:rgba(212,162,74,.35);background:var(--gold-soft)}
+.chart-box{position:relative;height:300px}
+.hidden{display:none!important}
+.tag{display:inline-block;padding:1px 8px;border-radius:7px;background:var(--surface-2);border:1px solid var(--line);font-size:11.5px;color:var(--txt-dim)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:60;padding:16px}
+.modal{background:var(--surface);border:1px solid var(--line);border-radius:16px;max-width:620px;width:100%;max-height:82vh;overflow:auto;padding:18px}
+.toast-wrap{position:fixed;bottom:16px;left:16px;z-index:80;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:12px;padding:10px 14px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:340px}
+.toast.ok{border-inline-start-color:var(--pos)} .toast.bad{border-inline-start-color:var(--neg)}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+@media print{
+  header.top,nav.tabs,.no-print{display:none!important}
+  body{background:#fff;color:#111}
+  .card{border-color:#ccc;background:#fff}
+  .mut,.kpi .lbl{color:#555}
+}
+.actionbar{position:sticky;top:0;z-index:40;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.actionbar-in{max-width:1400px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.actionbar .ttl{font-size:12.5px;color:var(--txt-dim);display:flex;align-items:center;gap:7px}
+.actionbar .spacer{flex:1}
+.actionbar button.btn{padding:7px 13px;font-size:13px}
+header.top{top:42px}
+@media print{.actionbar{display:none!important}}
+</style>
+</head>
+<body>
+<div class="actionbar no-print">
+  <div class="actionbar-in">
+    <span class="ttl"><span class="led ok"></span> محفظة الذهب الذكية · نسخة ملف واحد</span>
+    <span class="spacer"></span>
+    <button class="btn ghost" id="btnPrice">تحديث السعر</button>
+    <button class="btn ghost" id="btnSync">مزامنة الآن</button>
+    <button class="btn ghost" id="btnOpenSheet">📄 فتح جوجل شيت</button>
+    <button class="btn" id="btnDownload">⬇ تحميل الملف HTML</button>
+  </div>
+</div>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><span class="dot">◆</span> محفظة الذهب الذكية</div>
+    <div class="spacer"></div>
+    <span class="pill" id="pillPrice"><span class="led" id="ledPrice"></span> السعر: <b id="pPrice">—</b></span>
+    <span class="pill" id="pillSync"><span class="led" id="ledSync"></span> البيانات: <b id="pRows">0</b> عملية</span>
+    <span class="pill"><span class="led" id="ledNet"></span> <b id="pNet">—</b></span>
+  </div>
+  <div class="top-in" style="padding-top:0">
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="banner"></div>
+  <main id="views"></main>
+</div>
+<div class="toast-wrap" id="toasts"></div>
+<div id="modalRoot"></div>
+
+<script>
+/* ============================================================================
+   محفظة الذهب الذكية — Gold Portfolio (single-file app)
+   Layers: Config → Storage → DataSource → Parser → Validation → PriceEngine
+           → PortfolioEngine → Analytics → Scenarios → UI → Charts → Export
+   ========================================================================== */
+"use strict";
+
+/* ----------------------------- 1. CONFIG ---------------------------------- */
+const APP = { version: "1.0.0", storageKey: "goldPortfolio.settings.v1", dataKey: "goldPortfolio.data.v1", auditKey: "goldPortfolio.audit.v1" };
+
+/** الرابط الافتراضي لجوجل شيت — يمكن تغييره من صفحة الإعدادات في أي وقت. */
+const DEFAULT_SHEET_URL = "https://docs.google.com/spreadsheets/d/DEMO-SHEET/edit?usp=sharing";
+
+const PRICE_PROVIDER_KEYS = ["auto", "goldapi_free", "exchangerate_xau", "manual"];
+
+const KARAT_PURITY = { 24: 0.999, 22: 0.9167, 21: 0.875, 18: 0.75, 14: 0.585, 12: 0.5, 10: 0.4167 };
+
+const CURRENCIES = ["SAR","EGP","USD","AED","KWD","QAR","BHD","OMR"];
+
+const DEFAULT_SETTINGS = {
+  sheetUrl: DEFAULT_SHEET_URL,
+  sheetName: "الورقة1",
+  syncMethod: "gviz",            // gviz | csv
+  autoRefresh: false,
+  refreshMinutes: 15,
+  currency: "EGP",
+  priceProvider: "auto",         // auto | goldapi_free | exchangerate_xau | manual
+  manualPrice24: 0,
+  karatOverrides: {},            // { "21": 5000 }
+  sellingSpreadPct: 0,
+  mapping: { id:"م", date:"التاريخ", type:"النوع", karat:"العيار", weight:"الوزن (جرام)", price:"سعر الجرام", value:"القيمة", owner:"اسم المالك" }
+};
+
+/* --------------------------- 2. UTIL / MONEY ------------------------------ */
+// Financial precision: keep full precision internally, round only for display.
+const R = (n, d = 2) => { if (!isFinite(n)) return 0; const f = Math.pow(10, d); return Math.round((n + Number.EPSILON) * f) / f; };
+const nfMoney = (n, cur) => (isFinite(n) ? n : 0).toLocaleString("ar-EG", { style: "currency", currency: cur || State.settings.currency, maximumFractionDigits: 2 });
+const nfNum = (n, d = 2) => (isFinite(n) ? n : 0).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const nfPct = (n) => (isFinite(n) ? n : 0).toFixed(2) + "%";
+const sign = (n) => (n > 0 ? "+" : n < 0 ? "−" : "");
+const cls = (n) => (n > 0 ? "pos" : n < 0 ? "neg" : "neu");
+const ico = (n) => (n > 0 ? "▲" : n < 0 ? "▼" : "■");
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const dstr = (d) => (d instanceof Date && !isNaN(d) ? d.toISOString().slice(0, 10) : "—");
+const tstr = (t) => (t ? new Date(t).toLocaleString("ar-EG") : "—");
+const debounce = (fn, ms = 250) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
+const memo1 = (fn) => { let k, v; return (arg) => { const kk = JSON.stringify(arg); if (kk !== k) { k = kk; v = fn(arg); } return v; }; };
+
+function toast(msg, kind = "") {
+  const el = document.createElement("div");
+  el.className = "toast " + kind; el.textContent = msg;
+  document.getElementById("toasts").appendChild(el);
+  setTimeout(() => el.remove(), 4800);
+}
+
+/* ---------------------------- 3. STORAGE --------------------------------- */
+const Storage = {
+  loadSettings() {
+    let s, raw = null;
+    try { raw = JSON.parse(localStorage.getItem(APP.storageKey) || "null"); } catch { raw = null; }
+    s = Object.assign({}, DEFAULT_SETTINGS, raw || {});
+    // الرابط الافتراضي يظهر تلقائيًا في الإعدادات، ويمكن تغييره أو حذفه في أي وقت.
+    if (!raw || typeof raw.sheetUrl !== "string") s.sheetUrl = DEFAULT_SHEET_URL;
+    else s.sheetUrl = raw.sheetUrl;
+    if (!PRICE_PROVIDER_KEYS.includes(s.priceProvider)) s.priceProvider = "auto";
+    if (!s.spreadDefaultZeroV2) { s.sellingSpreadPct = 0; s.spreadDefaultZeroV2 = true; } // الافتراضي الجديد: 0%
+    return s;
+  },
+  saveSettings(s) { localStorage.setItem(APP.storageKey, JSON.stringify(s)); Audit.log("تم تحديث الإعدادات"); },
+  loadCache() { try { return JSON.parse(localStorage.getItem(APP.dataKey) || "null"); } catch { return null; } },
+  saveCache(o) { try { localStorage.setItem(APP.dataKey, JSON.stringify(o)); } catch (e) { console.warn("cache", e); } },
+  clearAll() { localStorage.removeItem(APP.dataKey); localStorage.removeItem(APP.auditKey); }
+};
+const Audit = {
+  list() { try { return JSON.parse(localStorage.getItem(APP.auditKey) || "[]"); } catch { return []; } },
+  log(msg) { const l = Audit.list(); l.unshift({ t: Date.now(), msg }); localStorage.setItem(APP.auditKey, JSON.stringify(l.slice(0, 120))); }
+};
+
+/* ---------------------------- 4. STATE ----------------------------------- */
+const State = {
+  settings: Storage.loadSettings(),
+  rawRows: [],           // parsed raw objects from source
+  lots: [],              // normalized purchase lots
+  issues: [],            // validation issues
+  price: { perGram24: 0, currency: "EGP", source: "—", fetchedAt: null, ok: false, stale: false },
+  lastSync: null,
+  dataOrigin: "—",       // "Google Sheets" | "ذاكرة محلية" | "CSV محلي"
+  filters: { owner: "", karat: "", type: "", from: "", to: "" },
+  table: { sort: "date", dir: -1, q: "", page: 1, per: 25 },
+  whatIf: 0,
+  online: navigator.onLine,
+  view: "home",
+  charts: {}
+};
+
+/* ------------- 4b. NETWORK LAYER (CORS-safe, works on file://) ------------ */
+/* عند فتح الملف محليًا (file://) يكون الأصل "null" فترفض بعض الخدمات الطلب
+   المباشر. نجرّب الطلب المباشر أولًا ثم وسطاء CORS عامّين كخطة بديلة. */
+const PROXIES = [
+  (u) => u,                                                                   // مباشر (يعمل عند الاستضافة)
+  (u) => "https://proxy.cors.sh/" + u,                                        // وسيط CORS
+  (u) => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u),
+  (u) => "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u),
+  (u) => "https://corsproxy.io/?url=" + encodeURIComponent(u)
+];
+async function fetchText(url, { timeout = 15000 } = {}) {
+  let lastErr = null;
+  for (const wrap of PROXIES) {
+    const target = wrap(url);
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), timeout);
+    try {
+      const res = await fetch(target, { redirect: "follow", signal: ac.signal, cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const text = await res.text();
+      if (!text || !text.trim()) throw new Error("استجابة فارغة");
+      return text;
+    } catch (e) { lastErr = e; }
+    finally { clearTimeout(timer); }
+  }
+  throw new Error("تعذّر الوصول للشبكة" + (lastErr ? " (" + lastErr.message + ")" : "") + ".");
+}
+async function fetchJson(url, opts) { return JSON.parse(await fetchText(url, opts)); }
+
+/* ------------------- 5. DATA SOURCE LAYER (adapters) --------------------- */
+const DataSource = {
+  sheetId(url) { const m = String(url).match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/); return m ? m[1] : null; },
+  gvizUrl(url, sheetName) {
+    const id = DataSource.sheetId(url); if (!id) return null;
+    const q = sheetName ? "&sheet=" + encodeURIComponent(sheetName) : "";
+    return `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv${q}`;
+  },
+  csvUrl(url, sheetName) {
+    const id = DataSource.sheetId(url);
+    if (!id) return /^https?:/.test(url) ? url : null; // already a published/public CSV url
+    const q = sheetName ? "&sheet=" + encodeURIComponent(sheetName) : "";
+    return `https://docs.google.com/spreadsheets/d/${id}/export?format=csv${q}`;
+  },
+  resolve() {
+    const s = State.settings;
+    return s.syncMethod === "csv" ? DataSource.csvUrl(s.sheetUrl, s.sheetName) : DataSource.gvizUrl(s.sheetUrl, s.sheetName);
+  },
+  async fetchCsv() {
+    const url = DataSource.resolve();
+    if (!url) throw new Error("رابط Google Sheet غير صالح. الصق رابط الجدول أو رابط CSV منشور.");
+    const text = await fetchText(url);
+    if (/<html/i.test(text.slice(0, 400))) throw new Error("المصدر أعاد صفحة تسجيل دخول. اجعل الجدول \"أي شخص لديه الرابط - قارئ\" أو انشره كـ CSV.");
+    return text;
+  }
+};
+
+/* ---------------------------- 6. PARSER ---------------------------------- */
+const Parser = {
+  csvToRows(text) {
+    const out = Papa.parse(text.trim(), { header: true, skipEmptyLines: "greedy", dynamicTyping: false });
+    return out.data.map((r) => { const o = {}; Object.keys(r).forEach((k) => (o[String(k).trim()] = r[k])); return o; });
+  },
+  headers(rows) { return rows.length ? Object.keys(rows[0]) : []; },
+  num(v) {
+    if (v === null || v === undefined) return NaN;
+    let s = String(v).replace(/[\u066B]/g, ".").replace(/[\u0660-\u0669]/g, (d) => d.charCodeAt(0) - 1632)
+      .replace(/[^\d.\-]/g, "");
+    if (s === "" || s === "-") return NaN;
+    return parseFloat(s);
+  },
+  date(v) {
+    if (!v) return null;
+    if (v instanceof Date) return v;
+    const s = String(v).trim();
+    let m = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+    if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+    m = s.match(/Date\((\d+),(\d+),(\d+)/);
+    if (m) return new Date(+m[1], +m[2], +m[3]);
+    const d = new Date(s); return isNaN(d) ? null : d;
+  },
+  /** Map raw rows → normalized lots using the mapping layer. Skips total/blank rows. */
+  normalize(rows) {
+    const map = State.settings.mapping;
+    const pick = (r, key) => {
+      const col = map[key];
+      if (col && Object.prototype.hasOwnProperty.call(r, col)) return r[col];
+      // fallback: fuzzy header match
+      const keys = Object.keys(r);
+      const hints = {
+        id: ["م", "#", "id", "رقم"], date: ["تاريخ", "date"], type: ["نوع", "type"], karat: ["عيار", "karat"],
+        weight: ["وزن", "weight", "جرام"], price: ["سعر", "price"], value: ["قيمة", "value", "اجمالي"], owner: ["مالك", "owner", "اسم"]
+      }[key] || [];
+      const f = keys.find((k) => hints.some((h) => k.toLowerCase().includes(String(h).toLowerCase())));
+      return f ? r[f] : undefined;
+    };
+    const lots = [];
+    rows.forEach((r, i) => {
+      const rawId = String(pick(r, "id") ?? "").trim();
+      const weight = Parser.num(pick(r, "weight"));
+      const price = Parser.num(pick(r, "price"));
+      const value = Parser.num(pick(r, "value"));
+      const date = Parser.date(pick(r, "date"));
+      const isTotalRow = /اجمالي|إجمالي|total|المجموع/i.test(rawId) || /اجمالي|إجمالي|total/i.test(String(pick(r, "type") ?? ""));
+      const empty = !isFinite(weight) && !isFinite(price) && !date && !String(pick(r, "type") ?? "").trim();
+      if (isTotalRow || empty) return; // ignore totals & blank rows silently
+      lots.push({
+        id: rawId || String(lots.length + 1),
+        sourceRow: i + 2,
+        date, type: String(pick(r, "type") ?? "").trim() || "غير محدد",
+        karat: Parser.num(pick(r, "karat")),
+        weightGrams: weight,
+        purchasePricePerGram: price,
+        purchaseValue: isFinite(value) ? value : (isFinite(weight) && isFinite(price) ? weight * price : NaN),
+        declaredValue: value,
+        owner: String(pick(r, "owner") ?? "").trim() || "غير محدد",
+        raw: r
+      });
+    });
+    return lots;
+  }
+};
+
+/* ------------------------ 7. VALIDATION ENGINE --------------------------- */
+const Validation = {
+  run(lots) {
+    const issues = [];
+    const seen = new Map();
+    lots.forEach((l) => {
+      const add = (level, code, msg) => issues.push({ level, code, msg, row: l.sourceRow, id: l.id });
+      if (!l.date) add("error", "date", "تاريخ غير صحيح أو مفقود");
+      if (!isFinite(l.weightGrams)) add("error", "weight", "الوزن مفقود أو غير رقمي");
+      else if (l.weightGrams <= 0) add("error", "weight", "وزن غير منطقي (≤ 0)");
+      if (!isFinite(l.purchasePricePerGram)) add("error", "price", "سعر الجرام مفقود أو غير رقمي");
+      else if (l.purchasePricePerGram < 0) add("error", "price", "سعر شراء سالب");
+      if (!isFinite(l.karat)) add("warn", "karat", "العيار مفقود — سيُفترض 24");
+      else if (!KARAT_PURITY[Math.round(l.karat)]) add("warn", "karat", `عيار غير معروف (${l.karat})`);
+      if (isFinite(l.declaredValue) && isFinite(l.weightGrams) && isFinite(l.purchasePricePerGram)) {
+        const expect = l.weightGrams * l.purchasePricePerGram;
+        if (Math.abs(expect - l.declaredValue) > Math.max(0.5, expect * 0.001))
+          add("warn", "calc", `القيمة (${nfNum(l.declaredValue)}) ≠ الوزن × سعر الجرام (${nfNum(expect)})`);
+      }
+      if (!isFinite(l.declaredValue)) add("warn", "value", "القيمة غير موجودة — تم حسابها");
+      if (l.owner === "غير محدد") add("warn", "owner", "اسم المالك مفقود");
+      const k = [dstr(l.date), l.type, l.karat, l.weightGrams, l.purchasePricePerGram, l.owner].join("|");
+      if (seen.has(k)) add("warn", "dup", `صف مكرر (مطابق للصف ${seen.get(k)})`); else seen.set(k, l.sourceRow);
+      l.valid = !issues.some((x) => x.row === l.sourceRow && x.level === "error");
+    });
+    return issues;
+  },
+  summary(lots, issues) {
+    const errRows = new Set(issues.filter((i) => i.level === "error").map((i) => i.row));
+    return {
+      total: lots.length,
+      valid: lots.length - errRows.size,
+      invalid: errRows.size,
+      missing: issues.filter((i) => ["weight", "price", "date", "owner", "value"].includes(i.code)).length,
+      duplicates: issues.filter((i) => i.code === "dup").length,
+      calcErrors: issues.filter((i) => i.code === "calc").length,
+      warnings: issues.filter((i) => i.level === "warn").length
+    };
+  }
+};
+
+/* --------------------- 8. GOLD PRICE ENGINE ------------------------------ */
+const PriceEngine = {
+  purity(k) { const kk = Math.round(k); return KARAT_PURITY[kk] || (isFinite(kk) && kk > 0 && kk <= 24 ? kk / 24 : KARAT_PURITY[24]); },
+  /** price per gram for a karat, derived from 24k unless overridden by the user */
+  perGram(karat) {
+    const s = State.settings, k = String(Math.round(isFinite(karat) ? karat : 24));
+    const ov = Parser.num(s.karatOverrides?.[k]);
+    if (isFinite(ov) && ov > 0) return ov;
+    const base = State.price.perGram24;
+    if (!isFinite(base) || base <= 0) return 0;
+    return base * (PriceEngine.purity(karat) / KARAT_PURITY[24]);
+  },
+  providers: {
+    auto: {
+      label: "تلقائي (أسعار أونلاين مع بدائل)",
+      async get() {
+        const chain = ["goldapi_free", "exchangerate_xau", "manual"];
+        let lastErr = null;
+        for (const k of chain) {
+          try { return await PriceEngine.providers[k].get(); } catch (e) { lastErr = e; }
+        }
+        throw lastErr || new Error("تعذّر جلب سعر الذهب من أي مزود.");
+      }
+    },
+    manual: {
+      label: "سعر يدوي (الإعدادات)",
+      async get() {
+        const p = Parser.num(State.settings.manualPrice24);
+        if (!isFinite(p) || p <= 0) throw new Error("لم يتم إدخال سعر يدوي لعيار 24 في الإعدادات.");
+        return { perGram24: p, currency: State.settings.currency, source: "سعر يدوي" };
+      }
+    },
+    exchangerate_xau: {
+      label: "open.er-api.com (XAU → عملتك، للأوقية)",
+      async get() {
+        // Free, key-less FX endpoint. XAU rate = ounces per 1 unit of currency.
+        const cur = State.settings.currency;
+        const j = await fetchJson("https://open.er-api.com/v6/latest/XAU");
+        const rate = j?.rates?.[cur];
+        if (!rate) throw new Error("المزود لا يوفر سعرًا للعملة " + cur + ".");
+        const perGram24 = rate / 31.1034768; // ounce → gram (سعر عالمي بدون مصنعية)
+        return { perGram24, currency: cur, source: "open.er-api.com (XAU)" };
+      }
+    },
+    goldapi_free: {
+      label: "gold-api.com (USD للأوقية)",
+      async get() {
+        const j = await fetchJson("https://api.gold-api.com/price/XAU");
+        const usdOz = Number(j?.price);
+        if (!isFinite(usdOz) || usdOz <= 0) throw new Error("استجابة غير متوقعة من المزود.");
+        let perGram = usdOz / 31.1034768, cur = "USD";
+        if (State.settings.currency !== "USD") {
+          const fx = await fetchJson("https://open.er-api.com/v6/latest/USD").catch(() => null);
+          const rate = fx?.rates?.[State.settings.currency];
+          if (rate) { perGram *= rate; cur = State.settings.currency; }
+          else throw new Error("تم جلب السعر بالدولار لكن تعذّر تحويله إلى " + State.settings.currency + ".");
+        }
+        return { perGram24: perGram, currency: cur, source: "gold-api.com" };
+      }
+    }
+  },
+  async refresh() {
+    const key = State.settings.priceProvider;
+    const prov = PriceEngine.providers[key] || PriceEngine.providers.manual;
+    try {
+      const r = await prov.get();
+      State.price = { perGram24: r.perGram24, currency: r.currency, source: r.source, fetchedAt: Date.now(), ok: true, stale: false };
+      Storage.saveCache(Object.assign(Storage.loadCache() || {}, { price: State.price }));
+      Audit.log(`تحديث سعر الذهب من ${r.source}: ${R(r.perGram24, 2)} ${r.currency}/جرام (24)`);
+      return true;
+    } catch (e) {
+      const cached = (Storage.loadCache() || {}).price;
+      const manual = Parser.num(State.settings.manualPrice24);
+      if (cached && cached.perGram24 > 0) {
+        State.price = Object.assign({}, cached, { ok: false, stale: true });
+      } else if (isFinite(manual) && manual > 0) {
+        State.price = { perGram24: manual, currency: State.settings.currency, source: "سعر يدوي (احتياطي)", fetchedAt: Date.now(), ok: false, stale: true };
+      } else {
+        State.price = { perGram24: 0, currency: State.settings.currency, source: "—", fetchedAt: State.price.fetchedAt, ok: false, stale: true };
+      }
+      Audit.log("فشل جلب السعر: " + e.message);
+      State.price.error = e.message;
+      return false;
+    }
+  }
+};
+
+/* --------------------- 9. PORTFOLIO / CALC ENGINE ------------------------ */
+const Portfolio = {
+  filtered() {
+    const f = State.filters;
+    const from = f.from ? new Date(f.from) : null, to = f.to ? new Date(f.to) : null;
+    return State.lots.filter((l) => {
+      if (l.valid === false) return false;
+      if (f.owner && l.owner !== f.owner) return false;
+      if (f.karat && String(Math.round(l.karat)) !== f.karat) return false;
+      if (f.type && l.type !== f.type) return false;
+      if (from && (!l.date || l.date < from)) return false;
+      if (to && (!l.date || l.date > new Date(to.getTime() + 86399999))) return false;
+      return true;
+    });
+  },
+  enrich(lots) {
+    return lots.map((l) => {
+      const cp = PriceEngine.perGram(l.karat);
+      const currentValue = (isFinite(l.weightGrams) ? l.weightGrams : 0) * cp;
+      const cost = isFinite(l.purchaseValue) ? l.purchaseValue : 0;
+      const pl = currentValue - cost;
+      return Object.assign({}, l, {
+        currentPricePerGram: cp, currentValue, cost,
+        profitLoss: pl, profitLossPercent: cost > 0 ? (pl / cost) * 100 : 0
+      });
+    });
+  },
+  totals(lots) {
+    const e = Portfolio.enrich(lots);
+    const totalWeight = e.reduce((s, l) => s + (isFinite(l.weightGrams) ? l.weightGrams : 0), 0);
+    const totalCost = e.reduce((s, l) => s + l.cost, 0);
+    const currentValue = e.reduce((s, l) => s + l.currentValue, 0);
+    const pl = currentValue - totalCost;
+    const spread = Math.max(0, Parser.num(State.settings.sellingSpreadPct) || 0);
+    const sellValue = currentValue * (1 - spread / 100);
+    return {
+      count: e.length, totalWeight, totalCost, currentValue,
+      avgCostPerGram: totalWeight > 0 ? totalCost / totalWeight : 0,
+      profitLoss: pl, roi: totalCost > 0 ? (pl / totalCost) * 100 : 0,
+      sellValue, sellProfitLoss: sellValue - totalCost,
+      sellRoi: totalCost > 0 ? ((sellValue - totalCost) / totalCost) * 100 : 0,
+      spread, lots: e
+    };
+  },
+  groupBy(lots, keyFn) {
+    const m = new Map();
+    Portfolio.enrich(lots).forEach((l) => {
+      const k = keyFn(l); if (!m.has(k)) m.set(k, []);
+      m.get(k).push(l);
+    });
+    return [...m.entries()].map(([k, arr]) => {
+      const t = Portfolio.totals(arr);
+      return { key: k, ...t };
+    }).sort((a, b) => b.currentValue - a.currentValue);
+  }
+};
+
+/* ------------------------- 10. ANALYTICS -------------------------------- */
+const Analytics = {
+  insights(lots) {
+    const e = Portfolio.enrich(lots).filter((l) => isFinite(l.weightGrams) && l.weightGrams > 0);
+    if (!e.length) return null;
+    const byPL = [...e].sort((a, b) => b.profitLoss - a.profitLoss);
+    const byPrice = [...e].sort((a, b) => a.purchasePricePerGram - b.purchasePricePerGram);
+    const byCost = [...e].sort((a, b) => b.cost - a.cost);
+    const dates = e.filter((l) => l.date).map((l) => l.date.getTime()).sort((a, b) => a - b);
+    let avgGap = null;
+    if (dates.length > 1) { let s = 0; for (let i = 1; i < dates.length; i++) s += dates[i] - dates[i - 1]; avgGap = s / (dates.length - 1) / 86400000; }
+    const karats = Portfolio.groupBy(e, (l) => (isFinite(l.karat) ? "عيار " + Math.round(l.karat) : "غير محدد"));
+    const owners = Portfolio.groupBy(e, (l) => l.owner);
+    const types = Portfolio.groupBy(e, (l) => l.type);
+    const tw = e.reduce((s, l) => s + l.weightGrams, 0);
+    const hhi = (g) => g.reduce((s, x) => s + Math.pow(x.totalWeight / (tw || 1), 2), 0);
+    return {
+      best: byPL[0], worst: byPL[byPL.length - 1], cheapest: byPrice[0], biggest: byCost[0],
+      avgGapDays: avgGap, topKarat: karats[0], topOwner: owners[0], topType: types[0],
+      concentration: { karat: hhi(karats), owner: hhi(owners), type: hhi(types) },
+      karats, owners, types
+    };
+  },
+  alerts(t, ins) {
+    const a = [];
+    if (!t.count) return [{ kind: "warn", text: "لا توجد عمليات صالحة للتحليل بعد. اربط Google Sheet أو ارفع ملف CSV." }];
+    if (State.price.perGram24 <= 0) a.push({ kind: "warn", text: "لا يوجد سعر ذهب حالي. أدخل سعرًا يدويًا أو اختر مزودًا في الإعدادات — القيم الحالية غير محسوبة." });
+    if (t.profitLoss > 0) a.push({ kind: "pos", text: `محفظتك حققت ربحًا غير محقق بنسبة ${nfPct(t.roi)} (${nfMoney(t.profitLoss)}).` });
+    if (t.profitLoss < 0) a.push({ kind: "neg", text: `محفظتك في خسارة غير محققة بنسبة ${nfPct(t.roi)} (${nfMoney(t.profitLoss)}).` });
+    const cur24 = PriceEngine.perGram(24);
+    if (cur24 > 0 && t.avgCostPerGram > 0) {
+      const d = ((cur24 - t.avgCostPerGram) / t.avgCostPerGram) * 100;
+      a.push({ kind: d >= 0 ? "pos" : "neg", text: d >= 0
+        ? `متوسط تكلفة الشراء لديك أقل من سعر عيار 24 الحالي بنسبة ${nfPct(Math.abs(d))}.`
+        : `سعر الذهب الحالي (عيار 24) أقل من متوسط تكلفة الشراء بنسبة ${nfPct(Math.abs(d))}.` });
+    }
+    if (t.spread > 0) a.push({ kind: "warn", text: `القيمة التقديرية عند البيع تحتسب خصم بيع ${nfPct(t.spread)} = ${nfMoney(t.sellValue)} (ربح تقديري ${nfMoney(t.sellProfitLoss)}).` });
+    if (ins?.topKarat && ins.concentration.karat > 0.6) a.push({ kind: "warn", text: `تركّز مرتفع في ${ins.topKarat.key} (${nfPct((ins.topKarat.totalWeight / t.totalWeight) * 100)} من الوزن).` });
+    if (ins?.topOwner && ins.concentration.owner > 0.6) a.push({ kind: "warn", text: `أكبر جزء من المحفظة مملوك لـ «${ins.topOwner.key}» بنسبة ${nfPct((ins.topOwner.totalWeight / t.totalWeight) * 100)} من الوزن.` });
+    const errs = State.issues.filter((i) => i.level === "error").length;
+    if (errs) a.push({ kind: "neg", text: `${errs} مشكلة في البيانات تمنع احتساب صفوف — راجع تبويب «جودة البيانات».` });
+    return a;
+  }
+};
+
+/* ------------------------- 11. SCENARIOS -------------------------------- */
+const Scenario = {
+  at(price24, lots) {
+    const saved = State.price.perGram24;
+    State.price.perGram24 = price24;
+    const t = Portfolio.totals(lots);
+    State.price.perGram24 = saved;
+    return t;
+  },
+  deltas: [-20, -10, -5, 0, 5, 10, 20]
+};
+
+/* ---------------------------- 12. SYNC ---------------------------------- */
+async function syncData(silent = false) {
+  setLed("ledSync", "warn");
+  try {
+    const text = await DataSource.fetchCsv();
+    const rows = Parser.csvToRows(text);
+    applyRows(rows, "Google Sheets");
+    State.lastSync = Date.now();
+    Storage.saveCache(Object.assign(Storage.loadCache() || {}, { rows, lastSync: State.lastSync, origin: "Google Sheets" }));
+    Audit.log(`مزامنة ناجحة: ${State.lots.length} عملية من Google Sheets`);
+    if (!silent) toast(`تمت المزامنة: ${State.lots.length} عملية.`, "ok");
+    setLed("ledSync", "ok");
+  } catch (e) {
+    Audit.log("فشل المزامنة: " + e.message);
+    setLed("ledSync", "bad");
+    if (!silent) toast("فشل المزامنة: " + e.message, "bad");
+    State.syncError = e.message;
+  }
+  await PriceEngine.refresh();
+  render();
+}
+
+function applyRows(rows, origin) {
+  State.rawRows = rows;
+  State.lots = Parser.normalize(rows);
+  State.issues = Validation.run(State.lots);
+  State.dataOrigin = origin;
+  State.syncError = null;
+}
+
+/* ---------------------------- 13. EXPORT -------------------------------- */
+const Export = {
+  csv(filename, rows) {
+    const csv = "\uFEFF" + Papa.unparse(rows);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = filename; a.click(); URL.revokeObjectURL(a.href);
+    Audit.log("تصدير: " + filename);
+  },
+  transactions() {
+    const t = Portfolio.totals(Portfolio.filtered());
+    Export.csv("gold-transactions.csv", t.lots.map((l) => ({
+      التاريخ: dstr(l.date), النوع: l.type, العيار: l.karat, "الوزن (جرام)": R(l.weightGrams, 3),
+      "سعر الشراء/جرام": R(l.purchasePricePerGram, 2), التكلفة: R(l.cost, 2),
+      "السعر الحالي/جرام": R(l.currentPricePerGram, 2), "القيمة الحالية": R(l.currentValue, 2),
+      "الربح/الخسارة": R(l.profitLoss, 2), "النسبة %": R(l.profitLossPercent, 2), المالك: l.owner
+    })));
+  },
+  portfolio() {
+    const t = Portfolio.totals(Portfolio.filtered());
+    Export.csv("gold-portfolio-summary.csv", [{
+      العملة: State.settings.currency, "عدد العمليات": t.count, "إجمالي الوزن": R(t.totalWeight, 3),
+      "إجمالي التكلفة": R(t.totalCost, 2), "متوسط التكلفة/جرام": R(t.avgCostPerGram, 2),
+      "سعر 24 الحالي": R(PriceEngine.perGram(24), 2), "القيمة الحالية": R(t.currentValue, 2),
+      "الربح/الخسارة": R(t.profitLoss, 2), "ROI %": R(t.roi, 2),
+      "خصم البيع %": t.spread, "القيمة عند البيع": R(t.sellValue, 2), "الربح التقديري": R(t.sellProfitLoss, 2),
+      "مصدر السعر": State.price.source, "آخر تحديث سعر": tstr(State.price.fetchedAt), "آخر مزامنة": tstr(State.lastSync)
+    }]);
+  },
+  group(kind) {
+    const lots = Portfolio.filtered();
+    const g = kind === "owner" ? Portfolio.groupBy(lots, (l) => l.owner)
+      : kind === "karat" ? Portfolio.groupBy(lots, (l) => "عيار " + Math.round(l.karat))
+      : Portfolio.groupBy(lots, (l) => l.type);
+    Export.csv(`gold-by-${kind}.csv`, g.map((x) => ({
+      المجموعة: x.key, "عدد العمليات": x.count, "الوزن": R(x.totalWeight, 3), "التكلفة": R(x.totalCost, 2),
+      "متوسط التكلفة/جرام": R(x.avgCostPerGram, 2), "القيمة الحالية": R(x.currentValue, 2),
+      "الربح/الخسارة": R(x.profitLoss, 2), "النسبة %": R(x.roi, 2)
+    })));
+  },
+  quality() {
+    Export.csv("gold-data-quality.csv", State.issues.map((i) => ({ الصف: i.row, المعرف: i.id, المستوى: i.level === "error" ? "خطأ" : "تحذير", الكود: i.code, الوصف: i.msg })));
+  },
+  pl() {
+    const t = Portfolio.totals(Portfolio.filtered());
+    Export.csv("gold-profit-loss.csv", t.lots.map((l) => ({
+      التاريخ: dstr(l.date), المالك: l.owner, العيار: l.karat, التكلفة: R(l.cost, 2),
+      "القيمة الحالية": R(l.currentValue, 2), "الربح/الخسارة": R(l.profitLoss, 2), "النسبة %": R(l.profitLossPercent, 2)
+    })));
+  }
+};
+
+/* ------------------------- 14. UI FRAMEWORK ----------------------------- */
+const VIEWS = [
+  ["home", "الرئيسية"], ["portfolio", "المحفظة"], ["tx", "العمليات"], ["analytics", "التحليلات"],
+  ["perf", "الأداء"], ["scenarios", "السيناريوهات"], ["reports", "التقارير"], ["quality", "جودة البيانات"], ["settings", "الإعدادات"]
+];
+function setLed(id, k) { const el = document.getElementById(id); if (el) el.className = "led " + (k || ""); }
+
+function kpi(lbl, val, sub, klass) {
+  return `<div class="card kpi"><div class="lbl">${lbl}</div><div class="val num ${klass || ""}">${val}</div><div class="sub">${sub || ""}</div></div>`;
+}
+function plBadge(v, pct) {
+  return `<span class="badge ${cls(v)}">${ico(v)} ${sign(v)}${nfMoney(Math.abs(v))}${pct !== undefined ? " · " + sign(v) + nfPct(Math.abs(pct)) : ""}</span>`;
+}
+
+function filtersBar() {
+  const owners = [...new Set(State.lots.map((l) => l.owner))];
+  const karats = [...new Set(State.lots.map((l) => Math.round(l.karat)).filter((k) => isFinite(k)))].sort((a, b) => b - a);
+  const types = [...new Set(State.lots.map((l) => l.type))];
+  const f = State.filters;
+  const opt = (arr, cur) => arr.map((v) => `<option value="${esc(v)}" ${String(cur) === String(v) ? "selected" : ""}>${esc(v)}</option>`).join("");
+  return `<div class="card no-print"><div class="row">
+    <div><label class="f">المالك</label><select data-filter="owner"><option value="">كل المالكين</option>${opt(owners, f.owner)}</select></div>
+    <div><label class="f">العيار</label><select data-filter="karat"><option value="">كل الأعيرة</option>${opt(karats, f.karat)}</select></div>
+    <div><label class="f">النوع</label><select data-filter="type"><option value="">كل الأنواع</option>${opt(types, f.type)}</select></div>
+    <div><label class="f">من تاريخ</label><input type="date" data-filter="from" value="${esc(f.from)}"></div>
+    <div><label class="f">إلى تاريخ</label><input type="date" data-filter="to" value="${esc(f.to)}"></div>
+    <div style="flex:0 0 auto"><button class="btn ghost" id="clearFilters">مسح الفلاتر</button></div>
+  </div></div>`;
+}
+
+function priceStrip() {
+  const p = State.price, cur24 = PriceEngine.perGram(24);
+  const state = p.perGram24 <= 0 ? ["bad", "غير متاح"] : p.stale ? ["warn", "آخر سعر معروف"] : ["ok", "محدَّث"];
+  const karatRows = [24, 22, 21, 18].map((k) => `<span class="tag">عيار ${k}: <b class="num">${nfNum(PriceEngine.perGram(k), 2)}</b></span>`).join(" ");
+  return `<div class="card"><h3>سعر الذهب الحالي</h3>
+    <div class="row" style="align-items:center">
+      <div style="flex:0 0 auto"><div class="val num" style="font-size:26px;font-weight:700">${cur24 > 0 ? nfMoney(cur24) : "—"}</div><div class="mut" style="font-size:12px">للجرام · عيار 24 · ${esc(State.settings.currency)}</div></div>
+      <div><div class="mut" style="font-size:12.5px">المصدر: <b>${esc(p.source)}</b><br>آخر تحديث: ${tstr(p.fetchedAt)}<br>الحالة: <span class="badge ${state[0] === "ok" ? "pos" : state[0] === "warn" ? "neu" : "neg"}">${state[1]}</span> ${State.online ? "" : '<span class="badge neu">Offline</span>'}</div></div>
+      <div style="flex:1 1 100%">${karatRows}</div>
+      <div style="flex:0 0 auto"><button class="btn ghost" id="btnPrice">تحديث السعر</button></div>
+    </div>
+    ${p.stale ? `<div class="alert warn" style="margin-top:10px">⚠ <div>السعر الحالي غير متاح، يتم استخدام آخر سعر معروف — هذا ليس سعرًا لحظيًا.${p.error ? "<br><span class='mut'>" + esc(p.error) + "</span>" : ""}</div></div>` : ""}
+  </div>`;
+}
+
+/* ------------------------- 15. VIEW RENDERERS --------------------------- */
+const Render = {
+  home() {
+    const lots = Portfolio.filtered(), t = Portfolio.totals(lots), ins = Analytics.insights(lots);
+    const alerts = Analytics.alerts(t, ins);
+    return `
+      ${filtersBar()}
+      <div class="grid kpis" style="margin-top:12px">
+        ${kpi("إجمالي تكلفة الشراء", nfMoney(t.totalCost), `${t.count} عملية`)}
+        ${kpi("إجمالي الذهب", nfNum(t.totalWeight, 3) + " جرام", "وزن فعلي")}
+        ${kpi("القيمة الحالية (سوقية نظرية)", nfMoney(t.currentValue), "حسب سعر كل عيار")}
+        ${kpi("الربح / الخسارة", sign(t.profitLoss) + nfMoney(Math.abs(t.profitLoss)), ico(t.profitLoss) + " غير محقق", cls(t.profitLoss))}
+        ${kpi("نسبة الربح / الخسارة (ROI)", sign(t.roi) + nfPct(Math.abs(t.roi)), ico(t.roi) + " على التكلفة", cls(t.roi))}
+        ${kpi("متوسط سعر الشراء", nfMoney(t.avgCostPerGram), "لكل جرام (خليط الأعيرة)")}
+        ${kpi("سعر الذهب الحالي (24)", PriceEngine.perGram(24) > 0 ? nfMoney(PriceEngine.perGram(24)) : "—", tstr(State.price.fetchedAt))}
+        ${kpi("القيمة التقديرية عند البيع", nfMoney(t.sellValue), `خصم بيع ${nfPct(t.spread)} · ربح تقديري ${sign(t.sellProfitLoss)}${nfMoney(Math.abs(t.sellProfitLoss))}`, cls(t.sellProfitLoss))}
+      </div>
+      <h2 class="sec">التنبيهات الذكية</h2>
+      <div>${alerts.map((a) => `<div class="alert ${a.kind}">${a.kind === "pos" ? "▲" : a.kind === "neg" ? "▼" : "⚠"}<div>${esc(a.text)}</div></div>`).join("") || '<div class="mut">لا تنبيهات.</div>'}</div>
+      <h2 class="sec">مصدر السعر</h2>${priceStrip()}
+      <h2 class="sec">نظرة سريعة</h2>
+      <div class="grid cols2">
+        <div class="card"><h3>التوزيع حسب العيار (بالوزن)</h3><div class="chart-box"><canvas id="cKarat"></canvas></div></div>
+        <div class="card"><h3>التوزيع حسب النوع (بالقيمة الحالية)</h3><div class="chart-box"><canvas id="cType"></canvas></div></div>
+      </div>
+      <h2 class="sec">حالة البيانات</h2>
+      <div class="card"><div class="row">
+        <div><div class="mut">المصدر</div><b>${esc(State.dataOrigin)}</b></div>
+        <div><div class="mut">آخر مزامنة</div><b>${tstr(State.lastSync)}</b></div>
+        <div><div class="mut">صفوف صالحة</div><b>${Validation.summary(State.lots, State.issues).valid} / ${State.lots.length}</b></div>
+        <div><div class="mut">الاتصال</div><b>${State.online ? "متصل" : "غير متصل (Offline)"}</b></div>
+      </div>${State.syncError ? `<div class="alert neg" style="margin-top:10px">▼<div>${esc(State.syncError)} — يتم العرض من آخر بيانات محلية.</div></div>` : ""}</div>`;
+  },
+
+  portfolio() {
+    const lots = Portfolio.filtered(), t = Portfolio.totals(lots);
+    const rowsTable = (g, label) => `<div class="tbl-scroll"><table><thead><tr>
+      <th>${label}</th><th>العمليات</th><th>الوزن (ج)</th><th>التكلفة</th><th>متوسط/ج</th><th>القيمة الحالية</th><th>الربح/الخسارة</th><th>النسبة</th></tr></thead><tbody>
+      ${g.map((x) => `<tr><td><b>${esc(x.key)}</b></td><td class="num">${x.count}</td><td class="num">${nfNum(x.totalWeight, 3)}</td><td class="num">${nfMoney(x.totalCost)}</td><td class="num">${nfMoney(x.avgCostPerGram)}</td><td class="num">${nfMoney(x.currentValue)}</td><td class="num ${cls(x.profitLoss)}">${ico(x.profitLoss)} ${sign(x.profitLoss)}${nfMoney(Math.abs(x.profitLoss))}</td><td class="num ${cls(x.roi)}">${sign(x.roi)}${nfPct(Math.abs(x.roi))}</td></tr>`).join("")}
+      </tbody></table></div>`;
+    return `${filtersBar()}
+      <div class="grid kpis" style="margin-top:12px">
+        ${kpi("Total Cost", nfMoney(t.totalCost))}${kpi("Current Value", nfMoney(t.currentValue))}
+        ${kpi("Unrealized P/L", sign(t.profitLoss) + nfMoney(Math.abs(t.profitLoss)), ico(t.profitLoss), cls(t.profitLoss))}
+        ${kpi("ROI", sign(t.roi) + nfPct(Math.abs(t.roi)), "", cls(t.roi))}
+        ${kpi("Total Weight", nfNum(t.totalWeight, 3) + " g")}${kpi("Average Cost/g", nfMoney(t.avgCostPerGram))}
+        ${kpi("Current Gold Price (24)", PriceEngine.perGram(24) > 0 ? nfMoney(PriceEngine.perGram(24)) : "—")}
+        ${kpi("Estimated Sell Value", nfMoney(t.sellValue), `spread ${nfPct(t.spread)}`)}
+      </div>
+      <h2 class="sec">التحليل حسب المالك</h2>${rowsTable(Portfolio.groupBy(lots, (l) => l.owner), "المالك")}
+      <h2 class="sec">التحليل حسب العيار</h2>${rowsTable(Portfolio.groupBy(lots, (l) => (isFinite(l.karat) ? "عيار " + Math.round(l.karat) : "غير محدد")), "العيار")}
+      <h2 class="sec">التحليل حسب النوع</h2>${rowsTable(Portfolio.groupBy(lots, (l) => l.type), "النوع")}
+      <h2 class="sec">رسوم التوزيع</h2>
+      <div class="grid cols3">
+        <div class="card"><h3>الوزن حسب العيار</h3><div class="chart-box"><canvas id="cKarat"></canvas></div></div>
+        <div class="card"><h3>القيمة حسب النوع</h3><div class="chart-box"><canvas id="cType"></canvas></div></div>
+        <div class="card"><h3>القيمة حسب المالك</h3><div class="chart-box"><canvas id="cOwner"></canvas></div></div>
+      </div>`;
+  },
+
+  tx() {
+    const t = Portfolio.totals(Portfolio.filtered());
+    const q = State.table.q.trim().toLowerCase();
+    let rows = t.lots.filter((l) => !q || [dstr(l.date), l.type, l.owner, String(l.karat)].join(" ").toLowerCase().includes(q));
+    const key = State.table.sort, dir = State.table.dir;
+    rows.sort((a, b) => {
+      // sort by numeric field, date, or locale string
+      let av, bv;
+      if (key === "date") { av = a.date ? a.date.getTime() : 0; bv = b.date ? b.date.getTime() : 0; }
+      else if (key === "type" || key === "owner") { return dir * String(a[key]).localeCompare(String(b[key]), "ar"); }
+      else { av = a[key] ?? 0; bv = b[key] ?? 0; }
+      return dir * (av - bv);
+    });
+    const per = State.table.per, pages = Math.max(1, Math.ceil(rows.length / per));
+    State.table.page = Math.min(State.table.page, pages);
+    const page = rows.slice((State.table.page - 1) * per, State.table.page * per);
+    const th = (k, l) => `<th data-sort="${k}">${l}${State.table.sort === k ? (State.table.dir === 1 ? " ▲" : " ▼") : ""}</th>`;
+    return `${filtersBar()}
+      <div class="card no-print" style="margin-top:12px"><div class="row">
+        <div style="flex:2 1 240px"><label class="f">بحث</label><input id="q" value="${esc(State.table.q)}" placeholder="ابحث بالتاريخ، النوع، المالك، العيار..."></div>
+        <div><label class="f">عدد الصفوف</label><select id="per">${[10,25,50,100,250].map((n)=>`<option ${n===per?"selected":""}>${n}</option>`).join("")}</select></div>
+        <div style="flex:0 0 auto"><button class="btn ghost" data-exp="tx">تصدير CSV</button></div>
+        <div style="flex:0 0 auto"><button class="btn ghost" onclick="window.print()">طباعة / PDF</button></div>
+      </div></div>
+      <div class="tbl-scroll" style="margin-top:12px"><table><thead><tr>
+        ${th("date","التاريخ")}${th("type","النوع")}${th("karat","العيار")}${th("weightGrams","الوزن")}${th("purchasePricePerGram","سعر الشراء")}${th("cost","التكلفة")}${th("currentPricePerGram","السعر الحالي")}${th("currentValue","القيمة الحالية")}${th("profitLoss","الربح/الخسارة")}${th("profitLossPercent","النسبة")}${th("owner","المالك")}<th>الصف</th>
+      </tr></thead><tbody>
+      ${page.map((l) => `<tr>
+        <td>${dstr(l.date)}</td><td>${esc(l.type)}</td><td class="num">${isFinite(l.karat) ? Math.round(l.karat) : "—"}</td>
+        <td class="num">${nfNum(l.weightGrams, 3)}</td><td class="num">${nfMoney(l.purchasePricePerGram)}</td><td class="num">${nfMoney(l.cost)}</td>
+        <td class="num">${nfMoney(l.currentPricePerGram)}</td><td class="num">${nfMoney(l.currentValue)}</td>
+        <td class="num ${cls(l.profitLoss)}">${ico(l.profitLoss)} ${sign(l.profitLoss)}${nfMoney(Math.abs(l.profitLoss))}</td>
+        <td class="num ${cls(l.profitLossPercent)}">${sign(l.profitLossPercent)}${nfPct(Math.abs(l.profitLossPercent))}</td>
+        <td>${esc(l.owner)}</td><td class="mut num">${l.sourceRow}</td></tr>`).join("") || `<tr><td colspan="12" class="mut" style="text-align:center;padding:24px">لا توجد عمليات مطابقة.</td></tr>`}
+      </tbody></table></div>
+      <div class="pager no-print">
+        <span class="mut">${rows.length} عملية · صفحة ${State.table.page} من ${pages}</span>
+        <button class="btn ghost" data-page="prev" ${State.table.page<=1?"disabled":""}>السابق</button>
+        <button class="btn ghost" data-page="next" ${State.table.page>=pages?"disabled":""}>التالي</button>
+      </div>`;
+  },
+
+  analytics() {
+    const lots = Portfolio.filtered(), ins = Analytics.insights(lots), t = Portfolio.totals(lots);
+    if (!ins) return `${filtersBar()}<div class="card" style="margin-top:12px">لا توجد بيانات كافية للتحليل.</div>`;
+    const lot = (l) => l ? `${dstr(l.date)} · ${esc(l.type)} · عيار ${Math.round(l.karat)} · ${nfNum(l.weightGrams,3)}ج · ${esc(l.owner)}` : "—";
+    const conc = (v) => v > 0.6 ? "تركّز مرتفع" : v > 0.35 ? "تركّز متوسط" : "توزيع جيد";
+    return `${filtersBar()}
+      <h2 class="sec">مؤشرات ذكية</h2>
+      <div class="grid cols3">
+        <div class="card"><h3>أفضل عملية شراء</h3><div class="num pos" style="font-size:19px;font-weight:700">${sign(ins.best.profitLoss)}${nfMoney(Math.abs(ins.best.profitLoss))}</div><div class="mut">${lot(ins.best)}</div></div>
+        <div class="card"><h3>أسوأ عملية شراء</h3><div class="num ${cls(ins.worst.profitLoss)}" style="font-size:19px;font-weight:700">${sign(ins.worst.profitLoss)}${nfMoney(Math.abs(ins.worst.profitLoss))}</div><div class="mut">${lot(ins.worst)}</div></div>
+        <div class="card"><h3>أفضل سعر شراء</h3><div class="num" style="font-size:19px;font-weight:700">${nfMoney(ins.cheapest.purchasePricePerGram)}</div><div class="mut">${lot(ins.cheapest)}</div></div>
+        <div class="card"><h3>أعلى استثمار</h3><div class="num" style="font-size:19px;font-weight:700">${nfMoney(ins.biggest.cost)}</div><div class="mut">${lot(ins.biggest)}</div></div>
+        <div class="card"><h3>متوسط الفترة بين المشتريات</h3><div class="num" style="font-size:19px;font-weight:700">${ins.avgGapDays === null ? "—" : nfNum(ins.avgGapDays, 1) + " يوم"}</div><div class="mut">${t.count} عملية</div></div>
+        <div class="card"><h3>أكثر عيار امتلاكًا</h3><div class="num" style="font-size:19px;font-weight:700">${esc(ins.topKarat.key)}</div><div class="mut">${nfNum(ins.topKarat.totalWeight,3)} جرام (${nfPct((ins.topKarat.totalWeight/(t.totalWeight||1))*100)})</div></div>
+        <div class="card"><h3>أكثر مالك امتلاكًا</h3><div class="num" style="font-size:19px;font-weight:700">${esc(ins.topOwner.key)}</div><div class="mut">${nfNum(ins.topOwner.totalWeight,3)} جرام (${nfPct((ins.topOwner.totalWeight/(t.totalWeight||1))*100)})</div></div>
+        <div class="card"><h3>أكثر نوع امتلاكًا</h3><div class="num" style="font-size:19px;font-weight:700">${esc(ins.topType.key)}</div><div class="mut">${nfMoney(ins.topType.currentValue)} قيمة حالية</div></div>
+        <div class="card"><h3>تركّز المحفظة (HHI)</h3>
+          <div style="font-size:13px">حسب العيار: <b>${nfNum(ins.concentration.karat,2)}</b> <span class="tag">${conc(ins.concentration.karat)}</span><br>
+          حسب المالك: <b>${nfNum(ins.concentration.owner,2)}</b> <span class="tag">${conc(ins.concentration.owner)}</span><br>
+          حسب النوع: <b>${nfNum(ins.concentration.type,2)}</b> <span class="tag">${conc(ins.concentration.type)}</span></div></div>
+      </div>
+      <h2 class="sec">ربح/خسارة كل عملية</h2>
+      <div class="card"><div class="chart-box"><canvas id="cLotPL"></canvas></div></div>`;
+  },
+
+  perf() {
+    return `${filtersBar()}
+      <h2 class="sec">التحليل التاريخي</h2>
+      <div class="grid cols2">
+        <div class="card"><h3>تطور أسعار الشراء مقابل السعر الحالي</h3><div class="chart-box"><canvas id="cPriceHist"></canvas></div></div>
+        <div class="card"><h3>تراكم الوزن (جرام)</h3><div class="chart-box"><canvas id="cWeight"></canvas></div></div>
+        <div class="card"><h3>الاستثمار التراكمي مقابل القيمة الحالية</h3><div class="chart-box"><canvas id="cInvest"></canvas></div></div>
+        <div class="card"><h3>الربح/الخسارة التراكمي</h3><div class="chart-box"><canvas id="cPL"></canvas></div></div>
+      </div>`;
+  },
+
+  scenarios() {
+    const lots = Portfolio.filtered(), t = Portfolio.totals(lots);
+    const base = PriceEngine.perGram(24);
+    const wi = State.whatIf || R(base, 2);
+    const s = Scenario.at(wi, lots);
+    const rows = Scenario.deltas.map((d) => {
+      const p = base * (1 + d / 100), r = Scenario.at(p, lots);
+      return `<tr><td><b>${d === 0 ? "السعر الحالي" : (d > 0 ? "ارتفاع " : "انخفاض ") + Math.abs(d) + "%"}</b></td>
+        <td class="num">${nfMoney(p)}</td><td class="num">${nfMoney(r.currentValue)}</td>
+        <td class="num ${cls(r.profitLoss)}">${ico(r.profitLoss)} ${sign(r.profitLoss)}${nfMoney(Math.abs(r.profitLoss))}</td>
+        <td class="num ${cls(r.roi)}">${sign(r.roi)}${nfPct(Math.abs(r.roi))}</td>
+        <td class="num">${nfMoney(r.sellValue)}</td></tr>`;
+    }).join("");
+    return `${filtersBar()}
+      <h2 class="sec">محاكاة What-If</h2>
+      <div class="card"><div class="row">
+        <div style="flex:1 1 220px"><label class="f">سعر افتراضي لعيار 24 (لكل جرام)</label><input type="number" id="whatIf" step="0.01" value="${R(wi,2)}"></div>
+        <div style="flex:0 0 auto">${[7000,7500,8000,8500,9000,10000].map((v)=>`<button class="btn ghost" data-wi="${v}" style="margin-inline-end:6px">${v}</button>`).join("")}</div>
+        <div style="flex:0 0 auto"><button class="btn ghost" data-wi="${R(base,2)}">السعر الحالي</button></div>
+      </div>
+      <div class="grid kpis" style="margin-top:12px">
+        ${kpi("القيمة المتوقعة", nfMoney(s.currentValue), `عند ${nfMoney(wi)}/جرام (24)`)}
+        ${kpi("الربح/الخسارة المتوقع", sign(s.profitLoss)+nfMoney(Math.abs(s.profitLoss)), ico(s.profitLoss), cls(s.profitLoss))}
+        ${kpi("ROI المتوقع", sign(s.roi)+nfPct(Math.abs(s.roi)), "", cls(s.roi))}
+        ${kpi("القيمة عند البيع", nfMoney(s.sellValue), `خصم ${nfPct(s.spread)}`)}
+      </div>
+      <div class="chart-box" style="margin-top:14px"><canvas id="cWhatIf"></canvas></div></div>
+      <h2 class="sec">محاكي سيناريوهات الذهب</h2>
+      <div class="tbl-scroll"><table><thead><tr><th>السيناريو</th><th>سعر 24/جرام</th><th>قيمة المحفظة</th><th>الربح/الخسارة</th><th>ROI</th><th>القيمة عند البيع</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+      <div class="card" style="margin-top:12px"><span class="mut">الأساس: تكلفة ${nfMoney(t.totalCost)} · وزن ${nfNum(t.totalWeight,3)} جرام · ${t.count} عملية. السيناريوهات تحرك سعر عيار 24 وتُشتق باقي الأعيرة نسبيًا حسب النقاء.</span></div>`;
+  },
+
+  reports() {
+    const t = Portfolio.totals(Portfolio.filtered());
+    const b = (id, l) => `<button class="btn ghost" data-exp="${id}" style="margin:4px">${l}</button>`;
+    return `${filtersBar()}
+      <h2 class="sec">التقارير</h2>
+      <div class="card no-print">
+        ${b("portfolio","تقرير المحفظة (CSV)")}${b("tx","تقرير العمليات (CSV)")}${b("pl","تقرير الربح والخسارة (CSV)")}
+        ${b("owner","تقرير حسب المالك (CSV)")}${b("karat","تقرير حسب العيار (CSV)")}${b("type","تقرير حسب النوع (CSV)")}
+        ${b("quality","تقرير جودة البيانات (CSV)")}
+        <button class="btn" onclick="window.print()" style="margin:4px">طباعة / حفظ PDF</button>
+      </div>
+      <h2 class="sec">ملخص قابل للطباعة</h2>
+      <div class="card">
+        <table><tbody>
+          <tr><td>العملة</td><td><b>${esc(State.settings.currency)}</b></td></tr>
+          <tr><td>عدد العمليات</td><td class="num">${t.count}</td></tr>
+          <tr><td>إجمالي الوزن</td><td class="num">${nfNum(t.totalWeight,3)} جرام</td></tr>
+          <tr><td>إجمالي التكلفة</td><td class="num">${nfMoney(t.totalCost)}</td></tr>
+          <tr><td>متوسط التكلفة/جرام</td><td class="num">${nfMoney(t.avgCostPerGram)}</td></tr>
+          <tr><td>سعر عيار 24 الحالي</td><td class="num">${PriceEngine.perGram(24)>0?nfMoney(PriceEngine.perGram(24)):"—"} <span class="mut">(${esc(State.price.source)} · ${tstr(State.price.fetchedAt)})</span></td></tr>
+          <tr><td>القيمة السوقية النظرية</td><td class="num">${nfMoney(t.currentValue)}</td></tr>
+          <tr><td>الربح/الخسارة غير المحقق</td><td class="num ${cls(t.profitLoss)}">${sign(t.profitLoss)}${nfMoney(Math.abs(t.profitLoss))} (${sign(t.roi)}${nfPct(Math.abs(t.roi))})</td></tr>
+          <tr><td>القيمة التقديرية عند البيع (خصم ${nfPct(t.spread)})</td><td class="num">${nfMoney(t.sellValue)}</td></tr>
+          <tr><td>الربح التقديري عند البيع</td><td class="num ${cls(t.sellProfitLoss)}">${sign(t.sellProfitLoss)}${nfMoney(Math.abs(t.sellProfitLoss))} (${sign(t.sellRoi)}${nfPct(Math.abs(t.sellRoi))})</td></tr>
+        </tbody></table>
+      </div>
+      <h2 class="sec">سجل التغييرات (Audit)</h2>
+      <div class="tbl-scroll"><table><thead><tr><th>الوقت</th><th>الحدث</th></tr></thead><tbody>
+      ${Audit.list().map((a)=>`<tr><td class="mut">${tstr(a.t)}</td><td>${esc(a.msg)}</td></tr>`).join("") || '<tr><td colspan="2" class="mut">لا سجلات.</td></tr>'}
+      </tbody></table></div>`;
+  },
+
+  quality() {
+    const s = Validation.summary(State.lots, State.issues);
+    const groups = {};
+    State.issues.forEach((i) => { (groups[i.code] = groups[i.code] || []).push(i); });
+    return `<div class="grid kpis">
+        ${kpi("صفوف مقروءة", s.total)}${kpi("صفوف صالحة", s.valid, "", "pos")}
+        ${kpi("صفوف غير صالحة", s.invalid, "", s.invalid ? "neg" : "")}
+        ${kpi("بيانات ناقصة", s.missing)}${kpi("صفوف مكررة", s.duplicates)}
+        ${kpi("أخطاء حسابية", s.calcErrors, "القيمة ≠ الوزن × السعر")}${kpi("تحذيرات", s.warnings)}
+      </div>
+      <h2 class="sec">المشاكل المكتشفة</h2>
+      <div class="card no-print"><button class="btn ghost" data-exp="quality">تصدير تقرير الجودة</button></div>
+      <div class="tbl-scroll" style="margin-top:12px"><table><thead><tr><th>الصف</th><th>المعرف</th><th>المستوى</th><th>النوع</th><th>الوصف</th><th></th></tr></thead><tbody>
+      ${State.issues.map((i)=>`<tr><td class="num">${i.row}</td><td>${esc(i.id)}</td>
+        <td><span class="badge ${i.level==="error"?"neg":"neu"}">${i.level==="error"?"خطأ":"تحذير"}</span></td>
+        <td><span class="tag">${esc(i.code)}</span></td><td>${esc(i.msg)}</td>
+        <td class="no-print"><button class="btn ghost" data-row="${i.row}">عرض الصف</button></td></tr>`).join("") || '<tr><td colspan="6" class="mut" style="text-align:center;padding:24px">لا مشاكل — البيانات سليمة ✅</td></tr>'}
+      </tbody></table></div>
+      <h2 class="sec">الصفوف المستبعدة</h2>
+      <div class="card mut">يتم تجاهل الصفوف الفارغة وصف «الاجمالي» تلقائيًا لأنها ليست عمليات شراء. الصفوف التي بها أخطاء حرجة (وزن/سعر/تاريخ) تُستبعد من الحسابات وتظهر هنا.</div>`;
+  },
+
+  settings() {
+    const s = State.settings;
+    const provOpts = Object.entries(PriceEngine.providers).map(([k, v]) => `<option value="${k}" ${s.priceProvider===k?"selected":""}>${esc(v.label)}</option>`).join("");
+    const headers = Parser.headers(State.rawRows);
+    const mapSel = (k, lbl) => `<div><label class="f">${lbl}</label>${headers.length
+      ? `<select data-map="${k}"><option value="">— تلقائي —</option>${headers.map((h)=>`<option ${s.mapping[k]===h?"selected":""}>${esc(h)}</option>`).join("")}</select>`
+      : `<input data-map="${k}" value="${esc(s.mapping[k]||"")}">`}</div>`;
+    return `
+      <h2 class="sec">مصدر البيانات — Google Sheets</h2>
+      <div class="card">
+        <div class="row">
+          <div style="flex:2 1 320px"><label class="f">Google Sheet URL (أو رابط CSV عام)</label><input id="sheetUrl" value="${esc(s.sheetUrl)}" placeholder="https://docs.google.com/spreadsheets/d/..."></div>
+          <div><label class="f">Sheet Name</label><input id="sheetName" value="${esc(s.sheetName)}" placeholder="الورقة1"></div>
+          <div><label class="f">Sync Method</label><select id="syncMethod">
+            <option value="gviz" ${s.syncMethod==="gviz"?"selected":""}>Google Visualization API (CSV)</option>
+            <option value="csv" ${s.syncMethod==="csv"?"selected":""}>Export / Published CSV</option>
+          </select></div>
+          <div><label class="f">Auto Refresh</label><select id="autoRefresh"><option value="0" ${!s.autoRefresh?"selected":""}>مغلق</option><option value="1" ${s.autoRefresh?"selected":""}>مفعّل</option></select></div>
+          <div><label class="f">Refresh Interval (دقيقة)</label><input type="number" id="refreshMinutes" min="1" value="${s.refreshMinutes}"></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div style="flex:0 0 auto"><button class="btn" id="saveSettings">حفظ الإعدادات</button></div>
+          <div style="flex:0 0 auto"><button class="btn ghost" id="btnSync2">مزامنة الآن</button></div>
+          <div style="flex:0 0 auto"><button class="btn ghost" id="btnTest">اختبار الاتصال</button></div>
+          <div style="flex:0 0 auto"><label class="f">أو ارفع CSV/Excel محليًا</label><input type="file" id="fileIn" accept=".csv,.txt"></div>
+        </div>
+        <div class="mut" style="margin-top:10px;font-size:12.5px">
+          الحالة: <b id="connState">${State.lastSync ? "Connected" : "غير مربوط"}</b> · آخر مزامنة: ${tstr(State.lastSync)} · المصدر: ${esc(State.dataOrigin)}<br>
+          يجب أن يكون الجدول مشاركًا للقراءة العامة («أي شخص لديه الرابط») أو منشورًا كـ CSV. لا يتم تخزين أي مفاتيح سرية في هذا الملف.
+        </div>
+      </div>
+
+      <h2 class="sec">ربط الأعمدة (Data Mapping)</h2>
+      <div class="card"><div class="row">
+        ${mapSel("id","رقم العملية")}${mapSel("date","التاريخ")}${mapSel("type","النوع")}${mapSel("karat","العيار")}
+        ${mapSel("weight","الوزن")}${mapSel("price","سعر الجرام")}${mapSel("value","القيمة")}${mapSel("owner","اسم المالك")}
+      </div><div class="mut" style="margin-top:8px">اتركها «تلقائي» ليتعرّف النظام على الأعمدة تلقائيًا.</div></div>
+
+      <h2 class="sec">سعر الذهب والعملة</h2>
+      <div class="card">
+        <div class="row">
+          <div style="flex:2 1 260px"><label class="f">مزود السعر</label><select id="priceProvider">${provOpts}</select></div>
+          <div><label class="f">العملة</label><select id="currency">${CURRENCIES.map((c)=>`<option ${s.currency===c?"selected":""}>${c}</option>`).join("")}</select></div>
+          <div><label class="f">سعر يدوي — عيار 24 / جرام</label><input type="number" step="0.01" id="manualPrice24" value="${s.manualPrice24||""}"></div>
+          <div><label class="f">خصم البيع Selling Spread %</label><input type="number" step="0.1" id="sellingSpreadPct" value="${s.sellingSpreadPct}"></div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          ${[24,22,21,18].map((k)=>`<div><label class="f">تخصيص سعر عيار ${k}</label><input type="number" step="0.01" data-kov="${k}" value="${s.karatOverrides?.[k]??""}" placeholder="تلقائي"></div>`).join("")}
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div style="flex:0 0 auto"><button class="btn" id="savePrice">حفظ وتحديث السعر</button></div>
+          <div style="flex:0 0 auto"><button class="btn ghost" id="btnPrice">تحديث السعر الآن</button></div>
+        </div>
+        <div class="mut" style="margin-top:10px;font-size:12.5px">أسعار المزودين هي أسعار الذهب العالمية (بدون مصنعية أو ضرائب محلية). للحصول على أسعار السوق المحلي أدخل السعر يدويًا أو خصّص سعر كل عيار.</div>
+      </div>
+
+      <h2 class="sec">الخصوصية والتخزين</h2>
+      <div class="card">
+        <div class="mut" style="font-size:13px">بياناتك تبقى في متصفحك (LocalStorage) فقط. لا تتبع، لا تحليلات خارجية، ولا إرسال لعملياتك إلى أي خادم. الاتصالات الخارجية الوحيدة: جدول Google الخاص بك ومزود سعر الذهب المختار.</div>
+        <div class="row" style="margin-top:12px">
+          <div style="flex:0 0 auto"><button class="btn ghost" id="btnClear">حذف البيانات المحلية</button></div>
+          <div style="flex:0 0 auto"><button class="btn ghost" id="btnDownload">تحميل هذا الملف HTML</button></div>
+        </div>
+        <div class="mut" style="margin-top:8px">الإصدار ${APP.version}</div>
+      </div>`;
+  }
+};
+
+/* ------------------------- 16. CHART LAYER ------------------------------ */
+Chart.defaults.font.family = "IBM Plex Sans Arabic, system-ui, sans-serif";
+Chart.defaults.color = "#9aa6b4";
+Chart.defaults.plugins.legend.labels.boxWidth = 12;
+const PAL = ["#d4a24a","#3fbf8f","#5b8def","#e0604f","#b07f2c","#7c8b9c","#9b6dd6","#4fb3c6"];
+
+function mkChart(id, cfg) {
+  const el = document.getElementById(id); if (!el) return;
+  if (State.charts[id]) State.charts[id].destroy();
+  State.charts[id] = new Chart(el, cfg);
+}
+const gridOpt = { grid: { color: "rgba(255,255,255,.06)" }, ticks: { color: "#9aa6b4" } };
+
+function drawCharts() {
+  const lots = Portfolio.filtered(), t = Portfolio.totals(lots);
+  const money = (v) => nfMoney(v);
+
+  if (document.getElementById("cKarat")) {
+    const g = Portfolio.groupBy(lots, (l) => (isFinite(l.karat) ? "عيار " + Math.round(l.karat) : "غير محدد"));
+    mkChart("cKarat", { type: "doughnut", data: { labels: g.map((x)=>x.key), datasets: [{ data: g.map((x)=>R(x.totalWeight,3)), backgroundColor: PAL, borderColor: "#161b22", borderWidth: 2 }] },
+      options: { maintainAspectRatio: false, plugins: { tooltip: { callbacks: { label: (c) => `${c.label}: ${nfNum(c.parsed,3)} جرام` } } } } });
+  }
+  if (document.getElementById("cType")) {
+    const g = Portfolio.groupBy(lots, (l) => l.type);
+    mkChart("cType", { type: "doughnut", data: { labels: g.map((x)=>x.key), datasets: [{ data: g.map((x)=>R(x.currentValue,2)), backgroundColor: PAL.slice(1).concat(PAL), borderColor: "#161b22", borderWidth: 2 }] },
+      options: { maintainAspectRatio: false, plugins: { tooltip: { callbacks: { label: (c) => `${c.label}: ${money(c.parsed)}` } } } } });
+  }
+  if (document.getElementById("cOwner")) {
+    const g = Portfolio.groupBy(lots, (l) => l.owner);
+    mkChart("cOwner", { type: "bar", data: { labels: g.map((x)=>x.key), datasets: [
+      { label: "التكلفة", data: g.map((x)=>R(x.totalCost,2)), backgroundColor: "#7c8b9c" },
+      { label: "القيمة الحالية", data: g.map((x)=>R(x.currentValue,2)), backgroundColor: "#d4a24a" }] },
+      options: { maintainAspectRatio: false, scales: { x: gridOpt, y: gridOpt } } });
+  }
+  if (document.getElementById("cLotPL")) {
+    const e = t.lots.slice().sort((a,b)=>(a.date?a.date:0)-(b.date?b.date:0));
+    mkChart("cLotPL", { type: "bar", data: { labels: e.map((l)=>dstr(l.date)+" · "+l.owner), datasets: [{ label: "الربح/الخسارة", data: e.map((l)=>R(l.profitLoss,2)),
+      backgroundColor: e.map((l)=>l.profitLoss>=0?"#3fbf8f":"#e0604f") }] },
+      options: { maintainAspectRatio: false, scales: { x: gridOpt, y: gridOpt }, plugins: { tooltip: { callbacks: { label: (c)=>money(c.parsed.y) } } } } });
+  }
+
+  // history (cumulative by purchase date)
+  const hist = t.lots.filter((l)=>l.date).sort((a,b)=>a.date-b.date);
+  const labels = hist.map((l)=>dstr(l.date));
+  let cw = 0, cc = 0, cv = 0;
+  const wSeries = [], cSeries = [], vSeries = [], plSeries = [];
+  hist.forEach((l)=>{ cw += l.weightGrams||0; cc += l.cost||0; cv += l.currentValue||0;
+    wSeries.push(R(cw,3)); cSeries.push(R(cc,2)); vSeries.push(R(cv,2)); plSeries.push(R(cv-cc,2)); });
+
+  if (document.getElementById("cPriceHist")) {
+    mkChart("cPriceHist", { type: "line", data: { labels, datasets: [
+      { label: "سعر الشراء/جرام", data: hist.map((l)=>R(l.purchasePricePerGram,2)), borderColor: "#d4a24a", backgroundColor: "rgba(212,162,74,.15)", tension: .3, fill: true, pointRadius: 4 },
+      { label: "السعر الحالي/جرام (نفس العيار)", data: hist.map((l)=>R(l.currentPricePerGram,2)), borderColor: "#3fbf8f", borderDash: [6,4], tension: .3, pointRadius: 0 }] },
+      options: { maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, scales: { x: gridOpt, y: gridOpt } } });
+  }
+  if (document.getElementById("cWeight")) {
+    mkChart("cWeight", { type: "line", data: { labels, datasets: [{ label: "الوزن التراكمي (جرام)", data: wSeries, borderColor: "#5b8def", backgroundColor: "rgba(91,141,239,.15)", fill: true, stepped: true }] },
+      options: { maintainAspectRatio: false, scales: { x: gridOpt, y: gridOpt } } });
+  }
+  if (document.getElementById("cInvest")) {
+    mkChart("cInvest", { type: "line", data: { labels, datasets: [
+      { label: "الاستثمار التراكمي", data: cSeries, borderColor: "#7c8b9c", tension: .25 },
+      { label: "القيمة الحالية التراكمية", data: vSeries, borderColor: "#d4a24a", backgroundColor: "rgba(212,162,74,.15)", fill: true, tension: .25 }] },
+      options: { maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, scales: { x: gridOpt, y: gridOpt }, plugins: { tooltip: { callbacks: { label: (c)=>`${c.dataset.label}: ${money(c.parsed.y)}` } } } } });
+  }
+  if (document.getElementById("cPL")) {
+    mkChart("cPL", { type: "bar", data: { labels, datasets: [{ label: "الربح/الخسارة التراكمي", data: plSeries, backgroundColor: plSeries.map((v)=>v>=0?"#3fbf8f":"#e0604f") }] },
+      options: { maintainAspectRatio: false, scales: { x: gridOpt, y: gridOpt } } });
+  }
+  if (document.getElementById("cWhatIf")) {
+    const base = PriceEngine.perGram(24) || State.whatIf || 1;
+    const pts = []; for (let i = 0.6; i <= 1.45; i += 0.05) pts.push(base * i);
+    const vals = pts.map((p)=>Scenario.at(p, lots));
+    mkChart("cWhatIf", { type: "line", data: { labels: pts.map((p)=>R(p,0)), datasets: [
+      { label: "قيمة المحفظة", data: vals.map((v)=>R(v.currentValue,2)), borderColor: "#d4a24a", backgroundColor: "rgba(212,162,74,.12)", fill: true, tension: .2, pointRadius: 0 },
+      { label: "الربح/الخسارة", data: vals.map((v)=>R(v.profitLoss,2)), borderColor: "#3fbf8f", tension: .2, pointRadius: 0 }] },
+      options: { maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+        scales: { x: Object.assign({ title: { display: true, text: "سعر عيار 24 / جرام" } }, gridOpt), y: gridOpt },
+        plugins: { tooltip: { callbacks: { label: (c)=>`${c.dataset.label}: ${money(c.parsed.y)}` } } } } });
+  }
+}
+
+/* --------------------------- 17. RENDER -------------------------------- */
+function renderTabs() {
+  document.getElementById("tabs").innerHTML = VIEWS.map(([k, l]) =>
+    `<button role="tab" data-view="${k}" aria-selected="${State.view === k}">${l}</button>`).join("");
+}
+function renderHeader() {
+  const p24 = PriceEngine.perGram(24);
+  document.getElementById("pPrice").textContent = p24 > 0 ? nfNum(p24, 2) + " " + State.settings.currency : "—";
+  setLed("ledPrice", p24 <= 0 ? "bad" : State.price.stale ? "warn" : "ok");
+  document.getElementById("pRows").textContent = State.lots.length;
+  setLed("ledSync", State.lots.length ? (State.syncError ? "warn" : "ok") : "bad");
+  document.getElementById("pNet").textContent = State.online ? "متصل" : "Offline";
+  setLed("ledNet", State.online ? "ok" : "bad");
+}
+function render() {
+  renderTabs(); renderHeader();
+  const banner = [];
+  if (!State.lots.length) banner.push(`<div class="alert warn">⚠<div><b>لا توجد بيانات.</b> افتح <b>الإعدادات</b> والصق رابط Google Sheet (مشارك للقراءة العامة) ثم اضغط «مزامنة الآن»، أو ارفع ملف CSV محليًا.</div></div>`);
+  if (!State.online) banner.push(`<div class="alert warn">⚠<div>أنت غير متصل بالإنترنت. يتم العرض من آخر بيانات وآخر سعر معروف محليًا — الأسعار ليست لحظية.</div></div>`);
+  document.getElementById("banner").innerHTML = banner.join("");
+  document.getElementById("views").innerHTML = (Render[State.view] || Render.home)();
+  syncOpenSheetBtn();
+  requestAnimationFrame(drawCharts);
+}
+
+/** تمكين/تعطيل زر «فتح جوجل شيت» حسب وجود رابط في الإعدادات */
+function syncOpenSheetBtn() {
+  const b = document.getElementById("btnOpenSheet");
+  if (!b) return;
+  const url = (State.settings.sheetUrl || "").trim();
+  const ok = /^https?:\/\//i.test(url);
+  b.disabled = !ok;
+  b.style.opacity = ok ? "" : ".45";
+  b.style.cursor = ok ? "" : "not-allowed";
+  b.title = ok ? url : "لا يوجد رابط جوجل شيت في الإعدادات";
+}
+
+/* --------------------------- 18. EVENTS -------------------------------- */
+function collectSettingsFromForm() {
+  const g = (id) => document.getElementById(id);
+  const s = State.settings;
+  if (g("sheetUrl")) { s.sheetUrl = g("sheetUrl").value.trim(); syncOpenSheetBtn(); }
+  if (g("sheetName")) s.sheetName = g("sheetName").value.trim();
+  if (g("syncMethod")) s.syncMethod = g("syncMethod").value;
+  if (g("autoRefresh")) s.autoRefresh = g("autoRefresh").value === "1";
+  if (g("refreshMinutes")) s.refreshMinutes = Math.max(1, Parser.num(g("refreshMinutes").value) || 15);
+  if (g("priceProvider")) s.priceProvider = g("priceProvider").value;
+  if (g("currency")) s.currency = g("currency").value;
+  if (g("manualPrice24")) s.manualPrice24 = Parser.num(g("manualPrice24").value) || 0;
+  if (g("sellingSpreadPct")) s.sellingSpreadPct = Parser.num(g("sellingSpreadPct").value) || 0;
+  document.querySelectorAll("[data-kov]").forEach((el) => {
+    const k = el.getAttribute("data-kov"), v = Parser.num(el.value);
+    if (isFinite(v) && v > 0) s.karatOverrides[k] = v; else delete s.karatOverrides[k];
+  });
+  document.querySelectorAll("[data-map]").forEach((el) => { s.mapping[el.getAttribute("data-map")] = el.value.trim(); });
+  Storage.saveSettings(s);
+  setupAutoRefresh();
+}
+
+let autoTimer = null;
+function setupAutoRefresh() {
+  if (autoTimer) clearInterval(autoTimer);
+  if (State.settings.autoRefresh && State.settings.sheetUrl) {
+    autoTimer = setInterval(() => syncData(true), Math.max(1, State.settings.refreshMinutes) * 60000);
+  }
+}
+
+document.addEventListener("click", async (e) => {
+  const t = e.target.closest("[data-view],[data-filter],[data-sort],[data-page],[data-exp],[data-wi],[data-row],button");
+  if (!t) return;
+  const id = t.id;
+  if (t.dataset.view) { State.view = t.dataset.view; State.table.page = 1; render(); return; }
+  if (t.dataset.sort) { const k = t.dataset.sort; if (State.table.sort === k) State.table.dir *= -1; else { State.table.sort = k; State.table.dir = -1; } render(); return; }
+  if (t.dataset.page) { State.table.page += t.dataset.page === "next" ? 1 : -1; State.table.page = Math.max(1, State.table.page); render(); return; }
+  if (t.dataset.wi) { State.whatIf = Parser.num(t.dataset.wi); render(); return; }
+  if (t.dataset.exp) {
+    const k = t.dataset.exp;
+    ({ tx: Export.transactions, portfolio: Export.portfolio, pl: Export.pl, quality: Export.quality,
+       owner: () => Export.group("owner"), karat: () => Export.group("karat"), type: () => Export.group("type") }[k] || (()=>{}))();
+    return;
+  }
+  if (t.dataset.row) { showRowModal(+t.dataset.row); return; }
+  if (id === "clearFilters") { State.filters = { owner: "", karat: "", type: "", from: "", to: "" }; render(); return; }
+  if (id === "btnSync" || id === "btnSync2") { collectSettingsFromForm(); toast("جارٍ المزامنة..."); await syncData(); return; }
+  if (id === "btnOpenSheet") {
+    // الزر يفتح دائمًا الرابط الموجود حاليًا في تابة «الإعدادات» (بدون أي رابط افتراضي بديل)
+    if (document.getElementById("sheetUrl")) collectSettingsFromForm();
+    const url = (State.settings.sheetUrl || "").trim();
+    if (!url) { toast("لا يوجد رابط جوجل شيت في الإعدادات.", "bad"); return; }
+    if (!/^https?:\/\//i.test(url)) { toast("رابط جوجل شيت غير صالح في الإعدادات.", "bad"); return; }
+    window.open(url, "_blank", "noopener");
+    return;
+  }
+  if (id === "btnPrice") { toast("جارٍ تحديث السعر..."); const ok = await PriceEngine.refresh(); toast(ok ? "تم تحديث سعر الذهب." : "تعذّر جلب السعر — يتم استخدام آخر سعر معروف.", ok ? "ok" : "bad"); render(); return; }
+  if (id === "saveSettings") { collectSettingsFromForm(); toast("تم حفظ الإعدادات.", "ok"); render(); return; }
+  if (id === "savePrice") { collectSettingsFromForm(); await PriceEngine.refresh(); toast("تم الحفظ وتحديث السعر.", "ok"); render(); return; }
+  if (id === "btnTest") {
+    collectSettingsFromForm();
+    const url = DataSource.resolve();
+    if (!url) { toast("رابط غير صالح.", "bad"); return; }
+    document.getElementById("connState").textContent = "Syncing...";
+    try { const txt = await DataSource.fetchCsv(); const rows = Parser.csvToRows(txt);
+      document.getElementById("connState").textContent = "Success";
+      toast(`الاتصال ناجح: ${rows.length} صفًا و${Parser.headers(rows).length} عمودًا.`, "ok");
+    } catch (err) { document.getElementById("connState").textContent = "Failed"; toast("فشل: " + err.message, "bad"); }
+    return;
+  }
+  if (id === "btnClear") { if (confirm("حذف كل البيانات والإعدادات المخزّنة محليًا؟")) { Storage.clearAll(); localStorage.removeItem(APP.storageKey); location.reload(); } return; }
+  if (id === "btnDownload") { await downloadSelf(); return; }
+});
+
+document.addEventListener("change", (e) => {
+  const el = e.target;
+  if (el.dataset.filter) { State.filters[el.dataset.filter] = el.value; State.table.page = 1; render(); return; }
+  if (el.id === "per") { State.table.per = +el.value; State.table.page = 1; render(); return; }
+  if (el.id === "fileIn" && el.files?.[0]) {
+    const f = el.files[0]; const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        applyRows(Parser.csvToRows(String(rd.result)), "ملف محلي: " + f.name);
+        State.lastSync = Date.now();
+        Storage.saveCache(Object.assign(Storage.loadCache() || {}, { rows: State.rawRows, lastSync: State.lastSync, origin: State.dataOrigin }));
+        Audit.log("استيراد ملف محلي: " + f.name);
+        toast(`تم استيراد ${State.lots.length} عملية.`, "ok"); render();
+      } catch (err) { toast("فشل قراءة الملف: " + err.message, "bad"); }
+    };
+    rd.readAsText(f, "utf-8");
+  }
+});
+
+document.addEventListener("input", debounce((e) => {
+  if (e.target.id === "q") { State.table.q = e.target.value; State.table.page = 1; render(); document.getElementById("q")?.focus(); }
+  if (e.target.id === "whatIf") { State.whatIf = Parser.num(e.target.value) || 0; render(); document.getElementById("whatIf")?.focus(); }
+}, 350));
+
+function showRowModal(rowNo) {
+  const lot = State.lots.find((l) => l.sourceRow === rowNo);
+  const issues = State.issues.filter((i) => i.row === rowNo);
+  const raw = lot ? lot.raw : {};
+  document.getElementById("modalRoot").innerHTML = `<div class="modal-bg" id="mbg"><div class="modal">
+    <h3>الصف ${rowNo} في المصدر</h3>
+    <table><tbody>${Object.entries(raw).map(([k,v])=>`<tr><td class="mut">${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</tbody></table>
+    <h3 style="margin-top:14px">المشاكل</h3>
+    ${issues.map((i)=>`<div class="alert ${i.level==="error"?"neg":"warn"}">${i.level==="error"?"▼":"⚠"}<div>${esc(i.msg)}</div></div>`).join("") || '<div class="mut">لا مشاكل.</div>'}
+    <div style="margin-top:14px;text-align:left"><button class="btn" id="closeModal">إغلاق</button></div>
+  </div></div>`;
+  const close = () => (document.getElementById("modalRoot").innerHTML = "");
+  document.getElementById("closeModal").onclick = close;
+  document.getElementById("mbg").onclick = (ev) => { if (ev.target.id === "mbg") close(); };
+}
+
+/** تنزيل نسخة من هذا الملف: نحاول قراءة المصدر الأصلي، وإلا نصدّر لقطة من الصفحة. */
+let SELF_SOURCE = null;
+async function downloadSelf() {
+  let html = SELF_SOURCE;
+  if (!html) {
+    try {
+      const res = await fetch(location.href, { cache: "no-store" });
+      if (res.ok) html = await res.text();
+    } catch (e) { /* file:// يمنع fetch — نستخدم اللقطة */ }
+  }
+  if (!html) html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
+  a.download = "gold-portfolio.html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast("تم تحميل الملف.", "ok");
+}
+
+window.addEventListener("online", () => { State.online = true; renderHeader(); toast("تم استعادة الاتصال."); });
+window.addEventListener("offline", () => { State.online = false; renderHeader(); toast("انقطع الاتصال — وضع Offline.", "bad"); });
+
+/* ---------------------------- 19. BOOT --------------------------------- */
+(async function boot() {
+  if (location.protocol !== "file:") {
+    fetch(location.href, { cache: "no-store" }).then((r) => r.ok && r.text()).then((t) => { if (t) SELF_SOURCE = t; }).catch(() => {});
+  }
+  const cache = Storage.loadCache();
+  if (cache?.rows?.length) { applyRows(cache.rows, (cache.origin || "ذاكرة محلية") + " (مخزّن محليًا)"); State.lastSync = cache.lastSync || null; }
+  if (cache?.price) State.price = Object.assign({}, cache.price, { ok: false, stale: true });
+  render();
+  await PriceEngine.refresh();
+  if (State.settings.sheetUrl) await syncData(true);
+  setupAutoRefresh();
+  render();
+  Audit.log("تشغيل التطبيق v" + APP.version);
+})();
+</script>
+<a onclick="if(document.referrer.indexOf(location.origin+'/')===0&amp;&amp;history.length&gt;1){event.preventDefault();history.back()}" href="../en/#tools" style="position:fixed;bottom:16px;left:16px;z-index:99999;background:#071824;color:#e8c47a;border:1px solid #c9a84c;border-radius:999px;padding:9px 16px;font-family:Cairo,sans-serif;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4)">→ العودة إلى أعمالي</a>
+</body>
+</html>
