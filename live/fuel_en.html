@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fuel station — demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="lib/chart.umd.min.js"></script>
+<script src="lib/chartjs-plugin-datalabels.min.js"></script>
+<style>
+/* Faithful copy of the original Tableau design: orange-to-crimson frame, peach panel, curved sidebar with pump icons, thick orange-framed cards */
+:root{--acc:#e8590c;--acc2:#c2185b}
+body.f91{--acc:#2f9e44;--acc2:#1b6e33}body.f95{--acc:#d6336c;--acc2:#a51d3a}body.fd{--acc:#f08c00;--acc2:#c75c00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:Cairo,Tahoma,sans-serif;color:#4a2412;min-height:100vh;padding:16px;background:#fff}
+.frame{max-width:1720px;margin:0 auto;border-radius:44px;padding:14px;background:linear-gradient(135deg,#f9b233 0%,#ec6b1d 35%,#d6304f 70%,#8c1538 100%);box-shadow:0 30px 70px rgba(140,21,56,.35)}
+.in{display:flex;gap:16px;border-radius:34px;background:linear-gradient(135deg,#fbe2bf 0%,#f6c3a5 45%,#f0c4cb 75%,#e4b5c3 100%);padding:16px 18px 18px 0;min-height:calc(100vh - 60px)}
+.side{flex:0 0 112px;border-radius:0 110px 110px 0;background:linear-gradient(180deg,#f08a24,#d6304f 60%,#a51d3a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:30px 0;margin:40px 0}
+.side button{border:0;background:none;cursor:pointer;padding:6px;border-radius:18px;position:relative;transition:transform .25s,background .25s;width:84px;height:84px;display:grid;place-items:center}
+.side button:hover{transform:scale(1.08)}.side button.on{background:rgba(255,255,255,.28);box-shadow:0 0 0 3px #fff inset}
+.side svg{width:64px;height:64px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.3))}
+.side .tip{position:absolute;right:92px;top:28px;background:#4a2412;color:#fff;font-weight:800;font-size:13px;padding:4px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
+.side button:hover .tip{opacity:1}
+main{flex:1}
+.title{margin:0 auto 14px;max-width:820px;text-align:center;font-size:28px;font-weight:900;color:#fff;border:2px solid #2b1408;border-radius:12px;padding:6px 10px;background:linear-gradient(90deg,#f9a825,var(--acc) 50%,var(--acc2));text-shadow:0 2px 4px rgba(0,0,0,.25);transition:background .4s}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-bottom:12px;font-weight:800}
+.bar select{font-family:inherit;font-weight:800;border:2px solid var(--acc);border-radius:10px;padding:3px 8px;background:#fff6ee;color:#4a2412;min-height:34px}
+.bar .demo{background:#4a2412;color:#ffd8a8;border-radius:999px;padding:3px 12px;font-size:12px}
+.reset{font-family:inherit;font-weight:800;border:0;background:var(--acc2);color:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;min-height:34px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-bottom:16px}
+.kpi{border-radius:16px;padding:9px;background:linear-gradient(180deg,#f9a825,var(--acc));box-shadow:0 8px 16px rgba(160,60,10,.25);transition:background .4s}
+.kpi div{background:linear-gradient(135deg,#fde3c4,#f6bfa6);border-radius:10px;padding:8px 10px;text-align:center}
+.kpi span{display:block;font-weight:900;font-size:16px}.kpi b{display:block;font-size:22px;font-weight:900;direction:ltr}.kpi small{font-weight:800;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.card{background:rgba(255,246,240,.72);border-radius:22px;padding:10px 14px;box-shadow:0 4px 14px rgba(150,60,40,.12)}
+.card h3{margin:0 0 4px;text-align:center;font-size:16px;font-weight:900}
+.fig{position:relative;height:250px}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}
+.page{display:none}.page.on{display:block;animation:up .45s ease}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hint{text-align:center;font-size:12.5px;font-weight:700;color:#8a3a20;margin:-6px 0 8px}
+@media(max-width:900px){.in{flex-direction:column;padding:12px}.side{flex-direction:row;border-radius:24px;margin:0;padding:8px;flex:auto}.c3,.c4,.c5,.c6,.c7,.c8{grid-column:span 12}.side .tip{display:none}}
+</style>
+</head>
+<body>
+<div class="frame"><div class="in">
+  <nav class="side" id="side"></nav>
+  <main>
+    <h1 class="title" id="ttl">Financial analysis</h1>
+    <div class="bar">From <select id="from"></select> To <select id="to"></select><button class="reset" id="rs">Clear filters</button><span class="demo">Demo · sample data</span></div>
+    <section class="page on" id="pAll">
+      <div class="kpis" id="kAll"></div>
+      <p class="hint">Click any item in the charts or any month on the curve to filter the dashboard</p>
+      <div class="grid">
+        <div class="card c3"><h3>Purchases by item</h3><div class="fig"><canvas id="a1"></canvas></div></div>
+        <div class="card c3"><h3>Sales by item</h3><div class="fig"><canvas id="a2"></canvas></div></div>
+        <div class="card c6"><h3>Sales by month</h3><div class="fig"><canvas id="a3"></canvas></div></div>
+        <div class="card c6"><h3>Gross profit by item</h3><div class="fig"><canvas id="a4"></canvas></div></div>
+        <div class="card c6"><h3>Expenses hitting profit</h3><div class="fig"><canvas id="a5"></canvas></div></div>
+      </div>
+    </section>
+    <section class="page" id="pFuel">
+      <div class="kpis" id="kF"></div>
+      <p class="hint">Click any month to filter the cards and charts</p>
+      <div class="grid">
+        <div class="card c8"><h3>Sales by month</h3><div class="fig"><canvas id="f1"></canvas></div></div>
+        <div class="card c4"><h3>Profit by month</h3><div class="fig"><canvas id="f2"></canvas></div></div>
+        <div class="card c8"><h3>Purchases by month</h3><div class="fig"><canvas id="f3"></canvas></div></div>
+        <div class="card c4"><h3>Other fuel consumption (liters)</h3><div class="fig"><canvas id="f4"></canvas></div></div>
+      </div>
+    </section>
+  </main>
+</div></div>
+<script>
+{
+Chart.register(ChartDataLabels);
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep'];
+const F={'91':{n:'Petrol 91',c:2.05,s:2.18,base:118000,col:'#3fae49',cls:'f91'},'95':{n:'Petrol 95',c:2.15,s:2.33,base:36000,col:'#e03150',cls:'f95'},'d':{n:'Diesel',c:1.52,s:1.66,base:150000,col:'#f08c1a',cls:'fd'}};
+const FK=Object.keys(F);
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const L={};FK.forEach(k=>{L[k]=M.map((_,i)=>Math.round(F[k].base*(0.82+0.05*i+rnd()*0.2)/100)*100)});
+const EXP={'Bank charges':350,'Misc. expenses':700,'Power & water':2900,'License fees':600,'Taxes':1100,'Misc. maintenance':1700,'Fuel shortage':3900,'Salaries & commissions':9800,'Vehicle depreciation':1100,'Station rent':6200,'Internal consumption':2100};
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const kf=v=>Math.abs(v)>=1e6?(v/1e6).toFixed(1)+'M':Math.abs(v)>=1e3?Math.round(v/1e3)+'K':Math.round(v);
+let page='all',fuel='all',from=0,to=8;
+// sidebar icons (drawn, no logos)
+const pump=(c,t)=>'<svg viewBox="0 0 64 64"><rect x="12" y="8" width="30" height="46" rx="6" fill="'+c+'" stroke="#3a1a0a" stroke-width="2"/><rect x="17" y="14" width="20" height="13" rx="2" fill="#d9d9d9" stroke="#555"/><text x="27" y="24" font-size="8" text-anchor="middle" font-family="Arial" font-weight="700" fill="#333">'+t+'</text><rect x="20" y="31" width="14" height="9" rx="1" fill="#e8e8e8"/><path d="M42 20h5a3 3 0 0 1 3 3v22a3 3 0 0 0 6 0V26" stroke="#3a1a0a" stroke-width="2.4" fill="none"/><rect x="8" y="54" width="38" height="4" rx="2" fill="#3a1a0a"/></svg>';
+const calc='<svg viewBox="0 0 64 64"><path d="M8 36c0-10 6-16 14-18l-3-6h14l-3 6c8 2 14 8 14 18 0 10-8 16-18 16S8 46 8 36z" fill="#ffd43b" stroke="#c98a00" stroke-width="2"/><text x="26" y="44" font-size="16" font-family="Arial" font-weight="900" fill="#e03131" text-anchor="middle">$</text><rect x="30" y="16" width="26" height="36" rx="4" fill="#6c757d" stroke="#343a40" stroke-width="2"/><rect x="33" y="19" width="20" height="7" fill="#fff"/><g fill="#dee2e6"><rect x="33" y="29" width="5" height="4"/><rect x="40" y="29" width="5" height="4"/><rect x="47" y="29" width="5" height="4"/><rect x="33" y="35" width="5" height="4"/><rect x="40" y="35" width="5" height="4"/><rect x="47" y="35" width="5" height="10" fill="#ff8787"/><rect x="33" y="41" width="5" height="4"/><rect x="40" y="41" width="5" height="4"/></g></svg>';
+const NAV=[['all','Financial analysis',calc],['d','Diesel',pump('#f08c1a','diesel')],['91','Petrol 91',pump('#3fae49','91')],['95','Petrol 95',pump('#e03150','95')]];
+const side=document.getElementById('side');
+NAV.forEach(([k,t,ic])=>{const b=document.createElement('button');b.dataset.k=k;b.setAttribute('aria-label',t);b.innerHTML=ic+'<span class="tip">'+t+'</span>';b.onclick=()=>goPage(k);side.appendChild(b)});
+// selects
+const fromS=document.getElementById('from'),toS=document.getElementById('to');
+M.forEach((m,i)=>{fromS.add(new Option(m,i));toS.add(new Option(m,i))});
+// charts
+Chart.defaults.font.family='Cairo';Chart.defaults.font.weight='700';Chart.defaults.color='#4a2412';
+const tip={backgroundColor:'#fff',titleColor:'#4a2412',bodyColor:'#4a2412',borderColor:'#bbb',borderWidth:1,padding:10,titleFont:{family:'Cairo',weight:'900'},bodyFont:{family:'Cairo',weight:'700'},callbacks:{label:c=>' '+(c.dataset.label?c.dataset.label+': ':'')+fmt(c.raw)+' SAR'}};
+const DL={color:'#3a1a0a',font:{family:'Cairo',weight:'800',size:11},formatter:v=>v?fmt(v):''};
+const o=x=>{const b={maintainAspectRatio:false,animation:{duration:950,easing:'easeOutQuart'},layout:{padding:{top:18,left:8,right:8}},plugins:{legend:{display:false},tooltip:tip,datalabels:DL}};return Object.assign(b,x,{plugins:Object.assign({},b.plugins,x&&x.plugins||{})})};
+const C={};const mk=(id,cfg)=>C[id]=new Chart(document.getElementById(id),cfg);
+const segGrad=ctx=>{const c=ctx.chart.ctx,a=ctx.chart.chartArea;if(!a)return'#e8590c';const g=c.createLinearGradient(0,a.bottom,0,a.top);g.addColorStop(0,'#e03150');g.addColorStop(.5,'#f2c14e');g.addColorStop(1,'#3fae49');return g};
+const pickFuel=ch=>(e,els)=>{if(!els.length)return;const k=FK.find(k=>F[k].n===ch().data.labels[els[0].index]);fuel=fuel===k?'all':k;draw()};
+const pickMonth=ch=>(e,els)=>{if(!els.length)return;const m=M.indexOf(ch().data.labels[els[0].index]);if(from===to&&from===m){from=0;to=8}else{from=to=m}sync();draw()};
+mk('a1',{type:'pie',data:{labels:[],datasets:[{data:[],backgroundColor:[],borderColor:'#fff',borderWidth:2}]},options:o({onClick:pickFuel(()=>C.a1),plugins:{datalabels:Object.assign({},DL,{formatter:(v,c)=>c.chart.data.labels[c.dataIndex]+'\n'+fmt(v),textAlign:'center',font:{size:10.5,weight:'800',family:'Cairo'}})}})});
+mk('a2',{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:[],borderColor:'#3a1a0a',borderWidth:1}]},options:o({onClick:pickFuel(()=>C.a2),scales:{y:{display:false,grace:'14%'},x:{grid:{display:false}}},plugins:{datalabels:Object.assign({},DL,{anchor:'end',align:'top'})}})});
+mk('a3',{type:'line',data:{labels:[],datasets:[{label:'Sales',data:[],borderColor:segGrad,borderWidth:4,tension:.35,pointRadius:4,pointBackgroundColor:'#fff',pointBorderColor:'#c2185b'}]},options:o({onClick:pickMonth(()=>C.a3),scales:{y:{display:false,grace:'15%'},x:{grid:{display:false}}},plugins:{datalabels:Object.assign({},DL,{align:'top'})}})});
+mk('a4',{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:[],borderColor:'#3a1a0a',borderWidth:1}]},options:o({indexAxis:'y',onClick:pickFuel(()=>C.a4),scales:{x:{display:false},y:{grid:{display:false}}},plugins:{datalabels:Object.assign({},DL,{formatter:(v,c)=>fmt(v)+'\n'+C.a4.$pct[c.dataIndex]+'%',textAlign:'center',color:'#fff'})}})});
+C.a4.$pct=[];
+mk('a5',{type:'line',data:{labels:[],datasets:[{label:'Expense',data:[],borderColor:ctx=>{const c=ctx.chart.ctx,a=ctx.chart.chartArea;if(!a)return'#c2185b';const g=c.createLinearGradient(a.left,0,a.right,0);g.addColorStop(0,'#a51d3a');g.addColorStop(1,'#f4a6b8');return g},borderWidth:5,tension:.3,pointRadius:3,pointBackgroundColor:'#a51d3a'}]},options:o({scales:{y:{display:false,grace:'18%'},x:{grid:{display:false},ticks:{font:{size:10.5}}}},plugins:{datalabels:Object.assign({},DL,{align:'top'})}})});
+mk('f1',{type:'bar',data:{labels:[],datasets:[{label:'Sales',data:[],backgroundColor:[],borderRadius:8}]},options:o({onClick:pickMonth(()=>C.f1),scales:{y:{display:false,grace:'12%'},x:{grid:{display:false}}},plugins:{datalabels:Object.assign({},DL,{anchor:'end',align:'top'})}})});
+mk('f2',{type:'line',data:{labels:[],datasets:[{label:'Profit',data:[],borderColor:'#fff',backgroundColor:'rgba(255,255,255,.35)',fill:true,borderWidth:4,tension:.35,pointRadius:4}]},options:o({onClick:pickMonth(()=>C.f2),scales:{y:{display:false,grace:'15%'},x:{grid:{display:false}}},plugins:{datalabels:Object.assign({},DL,{align:'top',font:{size:10,weight:'800',family:'Cairo'}})}})});
+mk('f3',{type:'line',data:{labels:[],datasets:[{label:'Purchases',data:[],borderColor:'#8c1538',backgroundColor:'rgba(140,21,56,.12)',fill:true,borderWidth:4,tension:.35,pointRadius:4}]},options:o({onClick:pickMonth(()=>C.f3),scales:{y:{display:false,grace:'15%'},x:{grid:{display:false}}},plugins:{datalabels:Object.assign({},DL,{align:'top'})}})});
+mk('f4',{type:'bar',data:{labels:['Fuel shortage','Internal consumption'],datasets:[{label:'L',data:[],backgroundColor:['#a51d3a','#f08c1a'],borderRadius:10}]},options:o({scales:{y:{display:false,grace:'15%'},x:{grid:{display:false}}},plugins:{tooltip:Object.assign({},tip,{callbacks:{label:c=>' '+fmt(c.raw)+' L'}}),datalabels:Object.assign({},DL,{anchor:'end',align:'top'})}})});
+// KPI count-up
+const prev={};
+function kpis(box,list){const el=document.getElementById(box);if(el.children.length!==list.length)el.innerHTML=list.map((x,i)=>'<div class="kpi"><div><span>'+x.t+'</span><b id="'+box+i+'">0</b><small id="'+box+i+'s"></small></div></div>').join('');
+  list.forEach((x,i)=>{const id=box+i,b=document.getElementById(id),a=prev[id]||0,z=x.v,t0=performance.now();prev[id]=z;document.getElementById(id+'s').textContent=x.s||'';
+    (function f(t){const p=Math.min((t-t0)/900,1),e=1-Math.pow(1-p,3);b.textContent=fmt(a+(z-a)*e)+' SAR';if(p<1)requestAnimationFrame(f)})(t0)})}
+function sync(){fromS.value=from;toS.value=to}
+function goPage(k){page=k;document.body.className=k==='all'?'':F[k].cls;fuel='all';
+  side.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  document.getElementById('pAll').classList.toggle('on',k==='all');document.getElementById('pFuel').classList.toggle('on',k!=='all');
+  ttl.textContent=k==='all'?'Financial analysis':F[k].n;
+  setTimeout(()=>{Object.values(C).forEach(c=>{c.resize();c.reset()});draw()},30)}
+function draw(){
+  const idx=[];for(let i=from;i<=to;i++)idx.push(i);
+  const per={};FK.forEach(k=>{const lit=idx.reduce((a,i)=>a+L[k][i],0);per[k]={lit,p:lit*1.012*F[k].c,s:lit*F[k].s,g:lit*(F[k].s-F[k].c)}});
+  if(page==='all'){
+    const ks=fuel==='all'?FK:[fuel];const S=ks.reduce((a,k)=>a+per[k].s,0),P=ks.reduce((a,k)=>a+per[k].p,0),G=ks.reduce((a,k)=>a+per[k].g,0);
+    const allS=FK.reduce((a,k)=>a+per[k].s,0),share=S/allS;
+    const ex=Object.entries(EXP).map(([n,v])=>[n,v*idx.length*share]);const E=ex.reduce((a,r)=>a+r[1],0);
+    kpis('kAll',[{t:'Total purchases',v:P},{t:'Total sales',v:S},{t:'Gross profit',v:G,s:(G/S*100).toFixed(1)+'%'},{t:'Total expenses',v:-E},{t:'Net profit',v:G-E,s:((G-E)/S*100).toFixed(1)+'%'}]);
+    const lab=FK.map(k=>F[k].n),col=FK.map(k=>fuel==='all'||fuel===k?F[k].col:'rgba(120,90,80,.25)');
+    C.a1.data.labels=lab;C.a1.data.datasets[0].data=FK.map(k=>Math.round(per[k].p));C.a1.data.datasets[0].backgroundColor=col;C.a1.update();
+    C.a2.data.labels=lab;C.a2.data.datasets[0].data=FK.map(k=>Math.round(per[k].s));C.a2.data.datasets[0].backgroundColor=col;C.a2.update();
+    C.a3.data.labels=idx.map(i=>M[i]);C.a3.data.datasets[0].data=idx.map(i=>Math.round(ks.reduce((a,k)=>a+L[k][i]*F[k].s,0)));C.a3.update();
+    C.a4.data.labels=lab;C.a4.data.datasets[0].data=FK.map(k=>Math.round(per[k].g));C.a4.$pct=FK.map(k=>Math.round(per[k].g/per[k].s*100));C.a4.data.datasets[0].backgroundColor=col;C.a4.update();
+    const exs=ex.slice().sort((a,b)=>a[1]-b[1]);C.a5.data.labels=exs.map(r=>r[0]);C.a5.data.datasets[0].data=exs.map(r=>Math.round(r[1]));C.a5.update();
+  }else{
+    const k=page,f=F[k],x=per[k];
+    kpis('kF',[{t:'Total purchases',v:x.p},{t:'Total sales',v:x.s,s:fmt(x.lit)+' L'},{t:'Gross profit',v:x.g,s:(x.g/x.s*100).toFixed(1)+'%'}]);
+    const lab=idx.map(i=>M[i]);
+    C.f1.data.labels=lab;C.f1.data.datasets[0].data=idx.map(i=>Math.round(L[k][i]*f.s));C.f1.data.datasets[0].backgroundColor=idx.map((_,j)=>j%2?f.col:f.col+'cc');C.f1.update();
+    C.f2.data.labels=lab;C.f2.data.datasets[0].data=idx.map(i=>Math.round(L[k][i]*(f.s-f.c)));C.f2.data.datasets[0].borderColor=f.col;C.f2.data.datasets[0].backgroundColor=f.col+'33';C.f2.update();
+    C.f3.data.labels=lab;C.f3.data.datasets[0].data=idx.map(i=>Math.round(L[k][i]*1.012*f.c));C.f3.update();
+    C.f4.data.datasets[0].data=[Math.round(x.lit*(k==='d'?0.0035:0.0018)),Math.round(x.lit*(k==='d'?0.006:0.0012))];C.f4.update();
+  }
+}
+fromS.onchange=()=>{from=+fromS.value;if(from>to)to=from;sync();draw()};
+toS.onchange=()=>{to=+toS.value;if(to<from)from=to;sync();draw()};
+document.getElementById('rs').onclick=()=>{from=0;to=8;fuel='all';sync();draw()};
+sync();goPage('all');
+}
+</script>
+<a onclick="if(document.referrer.indexOf(location.origin+'/')===0&amp;&amp;history.length&gt;1){event.preventDefault();history.back()}" href="../en/#works" style="position:fixed;bottom:16px;left:16px;z-index:9999;background:#4a2412;color:#ffd8a8;border:1px solid #f08c1a;border-radius:999px;padding:9px 16px;font-family:Cairo,sans-serif;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)">→ Back to my work</a>
+</body>
+</html>

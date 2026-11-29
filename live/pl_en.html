@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial performance analysis — trading branch model 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/fa/css/all.min.css">
+<script src="lib/chart.umd.min.js"></script>
+<script src="lib/chartjs-plugin-datalabels.min.js"></script>
+
+<style>
+:root{
+  --navy:#1a237e; --navy-2:#283593; --emerald:#2e7d32; --emerald-2:#43a047;
+  --gold:#FFD700; --gold-2:#ffb300;
+  --bg-1:#0a1128; --bg-2:#1a237e; --bg-3:#0f3460;
+  --glass:rgba(255,255,255,0.08); --glass-strong:rgba(255,255,255,0.14);
+  --border:rgba(255,255,255,0.18);
+  --text:#f5f7fa; --muted:#b0bec5;
+  --good:#4caf50; --bad:#ef5350; --warn:#ffa726;
+  --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Cairo',sans-serif;color:var(--text);background:var(--bg-1);min-height:100vh;overflow-x:hidden}
+body{background:radial-gradient(ellipse at top right,rgba(46,125,50,0.25),transparent 50%),radial-gradient(ellipse at bottom left,rgba(26,35,126,0.45),transparent 50%),linear-gradient(135deg,var(--bg-1),var(--bg-3) 60%,#0a1128);background-attachment:fixed}
+.container{max-width:1400px;margin:0 auto;padding:24px}
+header{background:linear-gradient(135deg,rgba(26,35,126,0.7),rgba(46,125,50,0.5));backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:var(--radius);padding:32px 28px;margin-bottom:24px;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+header::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top right,rgba(255,215,0,0.15),transparent 50%);pointer-events:none}
+.header-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;position:relative}
+.header-title h1{font-size:clamp(20px,3vw,32px);font-weight:900;background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.header-title p{color:var(--muted);margin-top:6px;font-weight:400}
+.header-badge{display:flex;align-items:center;gap:10px;background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.4);padding:10px 18px;border-radius:50px;font-weight:600;color:var(--gold)}
+.header-badge i{animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.month-filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:50px;padding:10px 18px;margin-bottom:20px}
+.month-filter .lbl{font-weight:700;color:var(--gold);display:flex;align-items:center;gap:8px}
+.month-chip{padding:8px 18px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:inherit;font-weight:600;cursor:pointer;border-radius:50px;transition:all .25s;font-size:14px}
+.month-chip:hover{color:#fff;border-color:var(--emerald)}
+.month-chip.active{background:linear-gradient(135deg,var(--emerald),var(--emerald-2));color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(46,125,50,0.5)}
+.month-chip.all{background:rgba(255,215,0,0.12);color:var(--gold);border-color:rgba(255,215,0,0.4)}
+.month-chip.all:hover{background:rgba(255,215,0,0.22)}
+.tabs{display:flex;gap:8px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:50px;padding:6px;margin-bottom:20px;width:fit-content;max-width:100%;overflow-x:auto}
+.tab{padding:12px 24px;border:none;background:transparent;color:var(--muted);font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;border-radius:50px;transition:all .3s;white-space:nowrap}
+.tab:hover{color:#fff;background:rgba(255,255,255,0.06)}
+.tab.active{background:linear-gradient(135deg,var(--emerald),var(--emerald-2));color:#fff;box-shadow:0 6px 20px rgba(46,125,50,0.5);animation:tabPulse 2s ease-in-out infinite}
+@keyframes tabPulse{0%,100%{box-shadow:0 6px 20px rgba(46,125,50,0.5)}50%{box-shadow:0 6px 30px rgba(46,125,50,0.85)}}
+.panel{display:none;animation:fadeIn .5s ease}
+.panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-bottom:24px}
+.kpi-card{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:22px;position:relative;overflow:hidden;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.kpi-card::before{content:"";position:absolute;top:0;right:0;width:120px;height:120px;background:radial-gradient(circle,var(--accent,var(--emerald)) 0%,transparent 70%);opacity:0.18;border-radius:50%;transform:translate(30%,-30%);transition:all .4s}
+.kpi-card:hover{transform:translateY(-10px);box-shadow:0 25px 60px rgba(0,0,0,0.45),0 0 40px var(--accent,var(--emerald));border-color:var(--accent,var(--emerald))}
+.kpi-card:hover::before{opacity:0.35;transform:translate(20%,-20%) scale(1.2)}
+.kpi-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent,var(--emerald)),var(--accent-2,var(--emerald-2)));color:#fff;font-size:22px;margin-bottom:14px;box-shadow:0 8px 20px rgba(0,0,0,0.3)}
+.kpi-label{color:var(--muted);font-size:14px;font-weight:600;margin-bottom:6px}
+.kpi-value{font-size:28px;font-weight:900;color:#fff;letter-spacing:-0.5px}
+.kpi-suffix{font-size:14px;color:var(--muted);margin-right:4px;font-weight:600}
+.kpi-delta{margin-top:10px;font-size:13px;color:var(--muted)}
+.kpi-card.acc-emerald{--accent:var(--emerald);--accent-2:var(--emerald-2)}
+.kpi-card.acc-navy{--accent:#3949ab;--accent-2:#5c6bc0}
+.kpi-card.acc-gold{--accent:var(--gold-2);--accent-2:var(--gold)}
+.kpi-card.acc-red{--accent:#e53935;--accent-2:#ef5350}
+.kpi-card.acc-purple{--accent:#7e57c2;--accent-2:#9575cd}
+.card{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin-bottom:24px}
+.card-title{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;margin-bottom:18px;color:#fff}
+.card-title i{color:var(--gold)}
+.card-description{font-size:14px;color:var(--muted);margin-bottom:16px;line-height:1.5}
+.charts-2col{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+@media(max-width:900px){.charts-2col{grid-template-columns:1fr}}
+.chart-wrap{position:relative;height:340px}
+#expenses .chart-wrap{height:450px}
+.insights{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.insight{background:linear-gradient(135deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));border:1px solid var(--border);border-right:4px solid var(--ic,var(--emerald));border-radius:14px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;transition:all .3s}
+.insight:hover{transform:translateX(-6px);background:rgba(255,255,255,0.08)}
+.insight i{font-size:22px;color:var(--ic,var(--emerald));margin-top:2px}
+.insight-title{font-weight:700;margin-bottom:4px}
+.insight-text{color:var(--muted);font-size:14px;line-height:1.7}
+.insight.warn{--ic:var(--warn)}
+.insight.bad{--ic:var(--bad)}
+.insight.good{--ic:var(--good)}
+.insight.info{--ic:#42a5f5}
+.table-toolbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.search-box{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.08);border:1px solid var(--border);border-radius:50px;padding:8px 16px;min-width:260px;transition:all .3s}
+.search-box:focus-within{border-color:var(--emerald);box-shadow:0 0 0 3px rgba(46,125,50,0.25)}
+.search-box input{background:transparent;border:none;outline:none;color:#fff;font-family:inherit;font-size:14px;width:100%}
+.search-box i{color:var(--muted)}
+.table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:720px}
+thead th{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;padding:14px 12px;text-align:center;font-weight:700;position:sticky;top:0;z-index:2}
+tbody td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,0.07);color:#e0e0e0;text-align:center}
+tbody td:first-child{text-align:right}
+thead th:first-child{text-align:right}
+tbody tr{transition:background .2s}
+tbody tr:hover{background:rgba(255,215,0,0.06)}
+.num{font-variant-numeric:tabular-nums;font-weight:600;direction:ltr;text-align:center}
+.pos{color:var(--good)} .neg{color:var(--bad)} .zero{color:var(--muted);opacity:0.55}
+tr.section-head td{background:linear-gradient(135deg,rgba(57,73,171,0.45),rgba(92,107,192,0.25));color:#fff;font-weight:900;font-size:15px;border-top:2px solid rgba(255,255,255,0.15)}
+tr.section-head td i{color:var(--gold);margin-left:8px}
+tr.account-row td:first-child{padding-right:32px;color:#cfd8dc}
+tr.subtotal td{background:rgba(255,255,255,0.06);font-weight:800;color:#fff;border-top:1px dashed rgba(255,255,255,0.25)}
+tr.subtotal.good td{background:rgba(67,160,71,0.18);color:#c8e6c9}
+tr.subtotal.bad td{background:rgba(229,57,53,0.16);color:#ffcdd2}
+tr.subtotal.gold td{background:rgba(255,215,0,0.14);color:#fff8c4}
+tr.final td{background:linear-gradient(135deg,rgba(255,215,0,0.22),rgba(46,125,50,0.22));color:#fff;font-weight:900;font-size:16px;border-top:3px double var(--gold);border-bottom:3px double var(--gold)}
+footer{margin-top:30px;background:linear-gradient(135deg,rgba(10,17,40,0.85),rgba(26,35,126,0.7) 60%,rgba(46,125,50,0.7));border-radius:16px;padding:18px 22px;position:relative;overflow:hidden;border:1px solid var(--border);box-shadow:0 -6px 20px rgba(0,0,0,0.3)}
+.footer-inner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-author{display:flex;align-items:center;gap:12px}
+.footer-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:var(--navy);display:grid;place-items:center;font-size:18px;font-weight:900;box-shadow:0 4px 14px rgba(255,215,0,0.4)}
+.footer-name{font-size:15px;font-weight:800;color:#fff;line-height:1.3}
+.footer-role{color:var(--gold);font-size:12px;font-weight:600}
+.footer-contact{display:flex;gap:10px;flex-wrap:wrap}
+.contact-item{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);padding:7px 14px;border-radius:50px;color:#fff;text-decoration:none;font-weight:600;font-size:13px;transition:all .3s;position:relative;overflow:hidden}
+.contact-item::after{content:"";position:absolute;top:0;right:-100%;width:100%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,0.45),transparent);transition:right .7s}
+.contact-item:hover{transform:translateY(-2px);background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.contact-item:hover::after{right:100%}
+@media(max-width:600px){.container{padding:14px}header{padding:22px 18px}.kpi-value{font-size:24px}.footer-inner{flex-direction:column;text-align:center}.footer-author{flex-direction:column}}
+</style>
+<style>#fsPromptOverlay,#landscapeBtn,button[onclick="downloadPDF()"]{display:none !important}.demo-ribbon{position:fixed;top:14px;left:14px;z-index:9999;background:linear-gradient(135deg,#FFD700,#ffb300);color:#1a237e;font-family:Cairo,sans-serif;font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4)}</style>
+</head>
+<body>
+<div class="demo-ribbon">Demo · sample data</div>
+<div class="container">
+<header>
+  <div class="header-row">
+    <div class="header-title">
+      <h1><i class="fa-solid fa-chart-line"></i> Financial performance analysis — trading branch model 2026</h1>
+      <p>Interactive P&L &middot; demo with sample data</p>
+    </div>
+    <div class="header-badge"><i class="fa-solid fa-calendar-days"></i><span id="rangeLabel">Jan – Apr 2026</span></div>
+  </div>
+</header>
+
+<div class="month-filter">
+  <span class="lbl"><i class="fa-solid fa-filter"></i> Month filter:</span>
+  <button class="month-chip all active" data-month="all">All months</button>
+  <button class="month-chip" data-month="0">Jan</button>
+  <button class="month-chip" data-month="1">Feb</button>
+  <button class="month-chip" data-month="2">Mar</button>
+  <button class="month-chip" data-month="3">Apr</button>
+</div>
+
+<div class="tabs" role="tablist">
+  <button class="tab active" data-tab="overview"><i class="fa-solid fa-gauge-high"></i> Overview</button>
+  <button class="tab" data-tab="expenses"><i class="fa-solid fa-money-bill-trend-up"></i> Expense analysis</button>
+  <button class="tab" data-tab="details"><i class="fa-solid fa-table-list"></i> Detailed account statement</button>
+</div>
+
+<section class="panel active" id="overview">
+  <div class="kpi-grid">
+    <div class="kpi-card acc-navy">
+      <div class="kpi-icon"><i class="fa-solid fa-coins"></i></div>
+      <div class="kpi-label">Total sales</div>
+      <div><span class="kpi-value" id="kpiSales">0</span><span class="kpi-suffix">SAR</span></div>
+      <div class="kpi-delta">Net sales: <b id="kpiNetSales">0</b> SAR</div>
+    </div>
+    <div class="kpi-card acc-emerald">
+      <div class="kpi-icon"><i class="fa-solid fa-chart-pie"></i></div>
+      <div class="kpi-label">Gross profit</div>
+      <div><span class="kpi-value" id="kpiGross">0</span><span class="kpi-suffix">SAR</span></div>
+      <div class="kpi-delta">Gross margin: <b id="kpiGrossMargin">0%</b></div>
+    </div>
+    <div class="kpi-card acc-gold">
+      <div class="kpi-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+      <div class="kpi-label">Net profit</div>
+      <div><span class="kpi-value" id="kpiNet">0</span><span class="kpi-suffix">SAR</span></div>
+      <div class="kpi-delta">Monthly avg: <b id="kpiAvg">0</b> SAR</div>
+    </div>
+    <div class="kpi-card acc-purple">
+      <div class="kpi-icon"><i class="fa-solid fa-percent"></i></div>
+      <div class="kpi-label">Net profit margin</div>
+      <div><span class="kpi-value" id="kpiNetMargin">0</span><span class="kpi-suffix">%</span></div>
+      <div class="kpi-delta">of net sales</div>
+    </div>
+    <div class="kpi-card acc-red">
+      <div class="kpi-icon"><i class="fa-solid fa-receipt"></i></div>
+      <div class="kpi-label">Total cost of sales</div>
+      <div><span class="kpi-value" id="kpiCogs">0</span><span class="kpi-suffix">SAR</span></div>
+      <div class="kpi-delta">as % of net sales: <b id="kpiCogsPct">0%</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-chart-line"></i> Revenue vs. net profit</div>
+    <div class="card-description">Shows how sales and profit moved month by month for direct comparison.</div>
+    <div class="charts-2col">
+      <div class="chart-wrap"><canvas id="lineChart"></canvas></div>
+      <div class="chart-wrap"><canvas id="marginChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-lightbulb"></i> Smart insights</div>
+    <div class="insights" id="insightsBox"></div>
+  </div>
+</section>
+
+<section class="panel" id="expenses">
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-chart-pie"></i> Operating expense breakdown</div>
+    <div class="card-description">Operating expenses by main category, shown as horizontal bars for easy comparison.</div>
+    <div class="chart-wrap"><canvas id="doughnut"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-scale-balanced"></i> Monthly expense summary</div>
+    <div class="table-wrap">
+      <table id="expSummary">
+        <thead><tr><th>Item</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>Total</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="details">
+  <div class="card">
+    <div class="card-title"><i class="fa-solid fa-magnifying-glass-chart"></i> Detailed statement of all accounts (in accounting order)</div>
+<div class="table-toolbar">
+	      <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="search" placeholder="Search accounts..."></div>
+	      <button onclick="downloadPDF()" class="contact-item" style="background:var(--emerald);border:none;cursor:pointer;padding:10px 20px;height:fit-content">
+	        <i class="fa-solid fa-file-pdf"></i> Download statement PDF
+	      </button>
+	      <div style="color:var(--muted);font-size:13px;align-self:center"><i class="fa-solid fa-circle-info"></i> Values in SAR</div>
+	    </div>
+    <div class="table-wrap">
+      <table id="detailsTable">
+        <thead><tr><th>Description</th><th id="thM0">Jan</th><th id="thM1">Feb</th><th id="thM2">Mar</th><th id="thM3">Apr</th><th>Total</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-author">
+      <div class="footer-avatar">IZ</div>
+      <div>
+        <div class="footer-name">Design & build: Islam Zidan</div>
+        <div class="footer-role">Financial & cost analyst &middot; demo</div>
+      </div>
+    </div>
+      </div>
+</footer>
+</div>
+
+<script>
+const D = {"months": ["Jan", "Feb", "Mar", "Apr"], "sales": [201546.46, 238283.68, 234450.0, 223537.03], "net_sales": [199826.0, 233364.24, 229499.52, 220237.27], "cogs": [150229.75, 172726.65, 174114.14, 169421.51], "gross_profit": [49596.25, 60637.59, 55385.38, 50815.76], "net_profit": [33226.6, 43422.95, 38649.08, 34655.29], "expenses": [16370.5, 17216.38, 16740.94, 16162.2], "returns": [1720.46, 4919.44, 4915.23, 3299.76], "table": [{"name": "Cost of sales account", "vals": [150229.75, 172726.65, 174114.14, 169421.51], "total": 666492.05, "cat": "cogs"}, {"name": "Discount allowed", "vals": [0, 0, 35.25, 0], "total": 35.25, "cat": "discount"}, {"name": "Warehouse rent", "vals": [3500.0, 3500.0, 3500.0, 3500.0], "total": 14000.0, "cat": "expense"}, {"name": "Worker wages", "vals": [6225.4, 6798.54, 6643.21, 6725.02], "total": 26392.17, "cat": "expense"}, {"name": "Staff meals", "vals": [853.97, 708.52, 782.23, 824.39], "total": 3169.11, "cat": "expense"}, {"name": "Freight-in", "vals": [325.28, 868.78, 489.49, 350.63], "total": 2034.18, "cat": "expense"}, {"name": "Loading & unloading", "vals": [436.13, 193.71, 474.78, 308.59], "total": 1413.21, "cat": "expense"}, {"name": "Fuel & oil expenses", "vals": [1376.0, 1271.46, 1342.35, 1193.45], "total": 5183.26, "cat": "expense"}, {"name": "Vehicle maintenance", "vals": [122.28, 619.53, 240.92, 568.16], "total": 1550.89, "cat": "expense"}, {"name": "Power & water", "vals": [245.88, 413.13, 396.67, 366.05], "total": 1421.73, "cat": "expense"}, {"name": "Phone & internet", "vals": [250.0, 250.0, 250.0, 250.0], "total": 1000.0, "cat": "expense"}, {"name": "Bank charges", "vals": [21.67, 33.95, 12.04, 37.31], "total": 104.97, "cat": "expense"}, {"name": "Operating supplies", "vals": [2252.63, 1201.12, 1103.49, 1292.91], "total": 5850.15, "cat": "expense"}, {"name": "Printing & stationery", "vals": [124.87, 258.87, 125.05, 45.9], "total": 554.69, "cat": "expense"}, {"name": "Sales & marketing expenses", "vals": [219.95, 688.57, 894.62, 522.01], "total": 2325.15, "cat": "expense"}, {"name": "Misc. expenses", "vals": [172.88, 187.61, 237.04, 105.51], "total": 703.04, "cat": "expense"}, {"name": "Government fees", "vals": [243.56, 222.59, 249.05, 72.27], "total": 787.47, "cat": "expense"}, {"name": "Sales account", "vals": [201546.46, 238283.68, 234450.0, 223537.03], "total": 897817.17, "cat": "revenue"}, {"name": "Sales returns", "vals": [1720.46, 4919.44, 4915.23, 3299.76], "total": 14854.89, "cat": "return"}, {"name": "Discount received", "vals": [0.85, 1.74, 4.64, 1.73], "total": 8.96, "cat": "other_rev"}]};
+const SCHEMA_ACC = {"revenue": ["Sales account", "Discount received"], "returnsDisc": ["Sales returns", "Discount allowed"], "cogs": ["Cost of sales account"], "expenses": ["Warehouse rent", "Worker wages", "Staff meals", "Freight-in", "Loading & unloading", "Fuel & oil expenses", "Vehicle maintenance", "Power & water", "Phone & internet", "Bank charges", "Operating supplies", "Printing & stationery", "Sales & marketing expenses", "Misc. expenses", "Government fees"]};
+const GROUP_MAP = {"Salaries & wages": ["Worker wages", "Staff meals"], "Transport & vehicles": ["Freight-in", "Loading & unloading", "Fuel & oil expenses", "Vehicle maintenance"], "Rents": ["Warehouse rent"], "Utilities (phone, power, bank)": ["Power & water", "Phone & internet", "Bank charges"], "Supplies & operations": ["Operating supplies", "Printing & stationery"], "Admin & marketing": ["Sales & marketing expenses", "Misc. expenses", "Government fees"]};
+
+const fmt = (n,d=0)=> Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtShort = n => {
+  const abs = Math.abs(n);
+  if (abs >= 1000000) { const v = n/1000000; return (v%1===0?v:v.toFixed(1))+' M'; }
+  if (abs >= 1000) { const v = n/1000; return (v%1===0?v:v.toFixed(1))+' K'; }
+  return fmt(n,0);
+};
+const fmtSar = n => fmt(n, Math.abs(n)<100 && n!==0 ? 2:0);
+const sum = arr => arr.reduce((a,b)=>a+b,0);
+
+document.querySelectorAll('.tab').forEach(t=>{
+  t.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.tab).classList.add('active');
+  };
+});
+
+let activeMonths=[0,1,2,3];
+document.querySelectorAll('.month-chip').forEach(b=>{
+  b.onclick=()=>{
+    const v=b.dataset.month;
+    if(v==='all'){
+      activeMonths=[0,1,2,3];
+      document.querySelectorAll('.month-chip').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+    } else {
+      document.querySelector('.month-chip.all').classList.remove('active');
+      b.classList.toggle('active');
+      activeMonths=[...document.querySelectorAll('.month-chip.active')].filter(x=>x.dataset.month!=='all').map(x=>parseInt(x.dataset.month)).sort();
+      if(activeMonths.length===0){
+        activeMonths=[0,1,2,3];
+        document.querySelector('.month-chip.all').classList.add('active');
+        document.querySelectorAll('.month-chip').forEach(x=>{if(x.dataset.month!=='all')x.classList.remove('active')});
+      }
+    }
+    refreshAll();
+  };
+});
+
+function renderKpis(){
+  const sales=sum(activeMonths.map(i=>D.sales[i]));
+  const netSales=sum(activeMonths.map(i=>D.net_sales[i]));
+  const cogs=sum(activeMonths.map(i=>D.cogs[i]));
+  const gross=sum(activeMonths.map(i=>D.gross_profit[i]));
+  const net=sum(activeMonths.map(i=>D.net_profit[i]));
+  const grossMargin=netSales?(gross/netSales*100):0;
+  const netMargin=netSales?(net/netSales*100):0;
+  const cogsPct=netSales?(cogs/netSales*100):0;
+  document.getElementById('kpiSales').textContent=fmt(sales);
+  document.getElementById('kpiNetSales').textContent=fmt(netSales);
+  document.getElementById('kpiGross').textContent=fmt(gross);
+  document.getElementById('kpiGrossMargin').textContent=grossMargin.toFixed(2)+'%';
+  document.getElementById('kpiNet').textContent=fmt(net);
+  document.getElementById('kpiAvg').textContent=fmt(activeMonths.length?net/activeMonths.length:0);
+  document.getElementById('kpiNetMargin').textContent=netMargin.toFixed(2);
+  document.getElementById('kpiCogs').textContent=fmt(cogs);
+  document.getElementById('kpiCogsPct').textContent=cogsPct.toFixed(2)+'%';
+  document.getElementById('rangeLabel').textContent = activeMonths.length===4?'Jan – Apr 2026':activeMonths.map(i=>D.months[i]).join(' / ')+' 2026';
+}
+
+Chart.defaults.font.family='Cairo';
+Chart.defaults.color='#cfd8dc';
+Chart.defaults.borderColor='rgba(255,255,255,0.08)';
+Chart.register(ChartDataLabels);
+let lineChart,marginChart,doughnutChart;
+const labels=()=>activeMonths.map(i=>D.months[i]);
+const pick=a=>activeMonths.map(i=>a[i]);
+
+function renderCharts(){
+  const lab=labels();
+  if(lineChart) lineChart.destroy();
+  lineChart=new Chart(document.getElementById('lineChart'),{
+    type:'bar',
+    data:{labels:lab,datasets:[
+      {label:'Net sales',data:pick(D.net_sales),backgroundColor:'rgba(92,107,192,0.85)',borderRadius:6},
+      {label:'Gross profit',data:pick(D.gross_profit),backgroundColor:'rgba(67,160,71,0.85)',borderRadius:6},
+      {label:'Net profit',data:pick(D.net_profit),backgroundColor:'rgba(255,215,0,0.85)',borderRadius:6},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom',labels:{boxWidth:14,padding:14}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+fmt(c.parsed.y)+' SAR'}},datalabels:{color:'#fff',anchor:'end',align:'right',offset:4,font:{weight:'bold',size:11},formatter:v=>fmtShort(v)}},
+      scales:{y:{grace:'15%',ticks:{callback:v=>fmtShort(v)}}}
+    }
+  });
+  const ns=pick(D.net_sales);
+  const margins=pick(D.gross_profit).map((g,i)=>ns[i]?g/ns[i]*100:0);
+  const netMargins=pick(D.net_profit).map((n,i)=>ns[i]?n/ns[i]*100:0);
+  if(marginChart) marginChart.destroy();
+  marginChart=new Chart(document.getElementById('marginChart'),{
+    type:'bar',
+    data:{labels:lab,datasets:[
+      {label:'Gross margin %',data:margins,backgroundColor:'rgba(67,160,71,0.85)',borderRadius:8},
+      {label:'Net profit margin %',data:netMargins,backgroundColor:'rgba(255,215,0,0.85)',borderRadius:8},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom'},title:{display:true,text:'Monthly margins (%)'},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toFixed(2)+'%'}},datalabels:{color:'#fff',anchor:'end',align:'right',offset:4,font:{weight:'bold',size:11},formatter:v=>v.toFixed(2)+'%'}},
+      scales:{y:{grace:'15%',ticks:{callback:v=>v+'%'}}}
+    }
+  });
+
+  const lookup=name=>D.table.find(r=>r.name===name);
+  const egLabels=Object.keys(GROUP_MAP);
+  const egVals=egLabels.map(g=>sum(GROUP_MAP[g].map(n=>{const r=lookup(n);if(!r)return 0;return sum(activeMonths.map(i=>r.vals[i]));})));
+  const palette=['#43a047','#5c6bc0','#FFD700','#26c6da','#ab47bc','#ff7043','#e53935'];
+  if(doughnutChart) doughnutChart.destroy();
+  doughnutChart=new Chart(document.getElementById('doughnut'),{
+    type:'bar',
+    data:{labels:egLabels,datasets:[{label:'Expenses',data:egVals,backgroundColor:palette,borderRadius:8}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{const t=sum(egVals)||1;return c.label+': '+fmt(c.parsed.x)+' SAR ('+(c.parsed.x/t*100).toFixed(1)+'%)';}}},datalabels:{color:'#fff',anchor:'end',align:'right',offset:4,font:{weight:'bold',size:11},formatter:v=>fmtShort(v)}},
+      scales:{x:{grace:'15%',ticks:{callback:v=>fmtShort(v)}},y:{ticks:{font:{size:13,weight:'bold'},padding:10}}},
+      layout:{padding:{right:20}}
+    }
+  });
+
+  const expBody=document.querySelector('#expSummary tbody');
+  expBody.innerHTML='';
+  let monthTotals=[0,0,0,0],grandTotal=0;
+  Object.entries(GROUP_MAP).forEach(([g,names])=>{
+    const monthly=[0,0,0,0];
+    names.forEach(n=>{const r=lookup(n);if(r)r.vals.forEach((v,i)=>monthly[i]+=v);});
+    const total=sum(activeMonths.map(i=>monthly[i]));
+    grandTotal+=total;monthly.forEach((v,i)=>monthTotals[i]+=v);
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td><b>${g}</b></td>`+monthly.map((v,i)=>{
+      const dim=activeMonths.includes(i)?'':' style="opacity:0.35"';
+      return `<td class="num ${v===0?'zero':'pos'}"${dim}>${v===0?'-':fmtSar(v)}</td>`;
+    }).join('')+`<td class="num pos"><b>${fmtSar(total)}</b></td>`;
+    expBody.appendChild(tr);
+  });
+  const trT=document.createElement('tr');trT.className='subtotal gold';
+  trT.innerHTML=`<td>Total</td>`+monthTotals.map((v,i)=>{
+    const dim=activeMonths.includes(i)?'':' style="opacity:0.35"';
+    return `<td class="num"${dim}>${fmtSar(v)}</td>`;
+  }).join('')+`<td class="num">${fmtSar(grandTotal)}</td>`;
+  expBody.appendChild(trT);
+}
+
+const findRow=name=>D.table.find(r=>r.name===name);
+function renderDetails(filter=''){
+  const tbody=document.querySelector('#detailsTable tbody');
+  tbody.innerHTML='';
+  const f=filter.trim();
+  [0,1,2,3].forEach(i=>{document.getElementById('thM'+i).style.opacity=activeMonths.includes(i)?'1':'0.4';});
+  function addSection(title,icon){
+    const tr=document.createElement('tr');tr.className='section-head';
+    tr.innerHTML=`<td colspan="6"><i class="fa-solid ${icon}"></i> ${title}</td>`;tbody.appendChild(tr);
+  }
+  function addRow(r){
+    const vals=r.vals.slice();
+    const total=sum(activeMonths.map(i=>vals[i]));
+    const tr=document.createElement('tr');tr.className='account-row';
+    const cells=vals.map((v,i)=>{
+      const dim=activeMonths.includes(i)?'':' style="opacity:0.3"';
+      if(v===0) return `<td class="num zero"${dim}>-</td>`;
+      return `<td class="num"${dim}>${fmtSar(v)}</td>`;
+    }).join('');
+    tr.innerHTML=`<td>${r.name}</td>${cells}<td class="num"><b>${fmtSar(total)}</b></td>`;
+    tbody.appendChild(tr);
+  }
+  function addSubtotal(label,monthly,cls=''){
+    const total=sum(activeMonths.map(i=>monthly[i]));
+    const tr=document.createElement('tr');tr.className='subtotal '+cls;
+    const cells=monthly.map((v,i)=>{
+      const dim=activeMonths.includes(i)?'':' style="opacity:0.35"';
+      return `<td class="num"${dim}>${fmtSar(v)}</td>`;
+    }).join('');
+    tr.innerHTML=`<td>${label}</td>${cells}<td class="num">${fmtSar(total)}</td>`;
+    tbody.appendChild(tr);
+  }
+  const match=name=>!f||name.includes(f);
+
+  let revMonthly=[0,0,0,0];
+  const revRows=SCHEMA_ACC.revenue.map(findRow).filter(Boolean);
+  revRows.forEach(r=>r.vals.forEach((v,i)=>revMonthly[i]+=v));
+  if(f?revRows.some(r=>match(r.name)):true){
+    addSection('1. Revenue','fa-coins');
+    revRows.forEach(r=>{if(match(r.name)) addRow(r);});
+    addSubtotal('Total revenue',revMonthly,'good');
+  }
+  let retMonthly=[0,0,0,0];
+  const retRows=SCHEMA_ACC.returnsDisc.map(findRow).filter(Boolean);
+  retRows.forEach(r=>r.vals.forEach((v,i)=>retMonthly[i]+=v));
+  if(f?retRows.some(r=>match(r.name)):true){
+    addSection('2. Sales returns & discounts','fa-rotate-left');
+    retRows.forEach(r=>{if(match(r.name)) addRow(r);});
+    addSubtotal('Total returns & discounts',retMonthly,'bad');
+  }
+  const netSalesMonthly=revMonthly.map((v,i)=>v-retMonthly[i]);
+  addSubtotal('= Net sales',netSalesMonthly,'gold');
+
+  let cogsMonthly=[0,0,0,0];
+  const cogsRows=SCHEMA_ACC.cogs.map(findRow).filter(Boolean);
+  cogsRows.forEach(r=>r.vals.forEach((v,i)=>cogsMonthly[i]+=v));
+  if(f?cogsRows.some(r=>match(r.name)):true){
+    addSection('3. Cost of sales','fa-boxes-stacked');
+    cogsRows.forEach(r=>{if(match(r.name)) addRow(r);});
+    addSubtotal('Total cost of sales',cogsMonthly,'bad');
+  }
+  const grossMonthly=netSalesMonthly.map((v,i)=>v-cogsMonthly[i]);
+  addSubtotal('= Gross profit',grossMonthly,'good');
+
+  let expMonthly=[0,0,0,0];
+  const expRows=SCHEMA_ACC.expenses.map(findRow).filter(Boolean);
+  expRows.forEach(r=>r.vals.forEach((v,i)=>expMonthly[i]+=v));
+  if(f?expRows.some(r=>match(r.name)):true){
+    addSection('4. Operating expenses','fa-money-bill-wave');
+    expRows.forEach(r=>{if(match(r.name)) addRow(r);});
+    addSubtotal('Total operating expenses',expMonthly,'bad');
+  }
+  const netMonthly=grossMonthly.map((v,i)=>v-expMonthly[i]);
+  const trF=document.createElement('tr');trF.className='final';
+  const cells=netMonthly.map((v,i)=>{
+    const dim=activeMonths.includes(i)?'':' style="opacity:0.35"';
+    const cls=v>=0?'pos':'neg';
+    return `<td class="num ${cls}"${dim}>${fmtSar(v)}</td>`;
+  }).join('');
+  const finalTotal=sum(activeMonths.map(i=>netMonthly[i]));
+  trF.innerHTML=`<td><i class="fa-solid fa-trophy" style="color:var(--gold)"></i> = Net profit</td>${cells}<td class="num ${finalTotal>=0?'pos':'neg'}">${fmtSar(finalTotal)}</td>`;
+  tbody.appendChild(trF);
+}
+
+function renderInsights(){
+  const box=document.getElementById('insightsBox');
+  const idx=activeMonths.slice();
+  const np=idx.map(i=>D.net_profit[i]);
+  const bestI=idx[np.indexOf(Math.max(...np))];
+  const worstI=idx[np.indexOf(Math.min(...np))];
+  const totalSales=sum(idx.map(i=>D.sales[i]));
+  const totalNet=sum(idx.map(i=>D.net_profit[i]));
+  const totalNetSales=sum(idx.map(i=>D.net_sales[i]));
+  const margin=totalNetSales?(totalNet/totalNetSales*100):0;
+  const lookup=n=>D.table.find(r=>r.name===n);
+  const groupTotals=Object.entries(GROUP_MAP).map(([g,ns])=>[g,sum(ns.map(n=>{const r=lookup(n);if(!r)return 0;return sum(idx.map(i=>r.vals[i]));}))]);
+  groupTotals.sort((a,b)=>b[1]-a[1]);
+  const topGroup=groupTotals[0];
+  box.innerHTML=`
+    <div class="insight good"><i class="fa-solid fa-trophy"></i><div>
+      <div class="insight-title">Most profitable month: ${D.months[bestI]}</div>
+      <div class="insight-text">made a net profit of <b>${fmt(D.net_profit[bestI])}</b> SAR, net margin <b>${(D.net_profit[bestI]/D.net_sales[bestI]*100).toFixed(2)}%</b>.</div>
+    </div></div>
+    <div class="insight bad"><i class="fa-solid fa-arrow-trend-down"></i><div>
+      <div class="insight-title">Weakest month: ${D.months[worstI]}</div>
+      <div class="insight-text">Net profit <b>${fmt(D.net_profit[worstI])}</b> SAR only — sales and expenses need review.</div>
+    </div></div>
+    <div class="insight warn"><i class="fa-solid fa-money-bill-wave"></i><div>
+      <div class="insight-title">Top expense item: ${topGroup[0]}</div>
+      <div class="insight-text">accounted for <b>${fmt(topGroup[1])}</b> SAR in the selected period, the largest expense category.</div>
+    </div></div>
+    <div class="insight info"><i class="fa-solid fa-percent"></i><div>
+      <div class="insight-title">Overall net profit margin</div>
+      <div class="insight-text">${margin.toFixed(2)}% of net sales (${fmt(totalNet)} SAR out of total sales of ${fmt(totalSales)} SAR).</div>
+    </div></div>`;
+}
+
+function animateKpis(){
+  document.querySelectorAll('.kpi-value').forEach(el=>{
+    const target=parseFloat(String(el.textContent).replace(/,/g,''))||0;
+    const dec=el.id==='kpiNetMargin'?2:0;
+    const dur=900;const start=performance.now();
+    function step(t){
+      const p=Math.min((t-start)/dur,1);
+      const eased=1-Math.pow(1-p,3);
+      el.textContent=(target*eased).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+function refreshAll(){
+  renderKpis();animateKpis();renderCharts();
+  renderDetails(document.getElementById('search').value||'');
+  renderInsights();
+}
+document.getElementById('search').oninput=e=>renderDetails(e.target.value);
+
+async function downloadPDF() {
+  const F = "'Cairo', Tahoma, Arial, sans-serif";
+  const today = new Date().toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'});
+
+  const findRow = name => D.table.find(r => r.name === name);
+  const fmtN = n => {
+    const abs = Math.abs(n);
+    return Number(n).toLocaleString('en-US', {
+      minimumFractionDigits: abs < 100 && n !== 0 ? 2 : 0,
+      maximumFractionDigits: abs < 100 && n !== 0 ? 2 : 0
+    });
+  };
+  const sumAll = arr => arr.reduce((a,b) => a+b, 0);
+
+  const months = D.months;
+  const cols = months.length + 2;
+
+  let rows = '';
+  const CS = (extra) => `border:1px solid #c5d0db; padding:6px 9px; vertical-align:middle; font-family:${F}; ${extra||''}`;
+
+  function secRow(label) {
+    return `<tr><td colspan="${cols}" style="${CS('background:#1a3356;color:#e8f2ff;font-weight:900;font-size:11px;text-align:right;border-right:4px solid #f0b429;')}">${label}</td></tr>`;
+  }
+  function dataRow(name, vals, zebra) {
+    const tot = sumAll(vals);
+    const bg = zebra ? '#f4f7fb' : '#ffffff';
+    return `<tr>
+      <td style="${CS(`background:${bg};text-align:right;color:#1a2332;padding-right:26px;font-size:10px;`)}">${name}</td>
+      ${vals.map(v => `<td style="${CS(`background:${bg};text-align:center;color:${v===0?'#b0bec5':'#1a2332'};font-size:10px;direction:ltr;`)}">${v===0?'—':fmtN(v)}</td>`).join('')}
+      <td style="${CS(`background:${bg};text-align:center;font-weight:700;color:#1a2332;font-size:10px;direction:ltr;`)}">${fmtN(tot)}</td>
+    </tr>`;
+  }
+  function subtotalRow(label, vals, bg, color, border) {
+    const tot = sumAll(vals);
+    return `<tr>
+      <td style="${CS(`background:${bg};color:${color};font-weight:800;text-align:right;font-size:10.5px;border-top:2px solid ${border};border-bottom:2px solid ${border};`)}">${label}</td>
+      ${vals.map(v => `<td style="${CS(`background:${bg};color:${color};font-weight:800;text-align:center;font-size:10.5px;border-top:2px solid ${border};border-bottom:2px solid ${border};direction:ltr;`)}">${fmtN(v)}</td>`).join('')}
+      <td style="${CS(`background:${bg};color:${color};font-weight:900;text-align:center;font-size:10.5px;border-top:2px solid ${border};border-bottom:2px solid ${border};direction:ltr;`)}">${fmtN(tot)}</td>
+    </tr>`;
+  }
+  function finalRow(label, vals) {
+    const tot = sumAll(vals);
+    const clrBg = v => v >= 0 ? '#e8f5e9' : '#ffebee';
+    const clrTx = v => v >= 0 ? '#1b5e20' : '#b71c1c';
+    return `<tr>
+      <td style="${CS('background:#1a3356;color:#f0b429;font-weight:900;font-size:12px;text-align:right;border-top:3px solid #f0b429;border-bottom:3px solid #f0b429;')}">${label}</td>
+      ${vals.map(v => `<td style="${CS(`background:${clrBg(v)};color:${clrTx(v)};font-weight:900;font-size:12px;text-align:center;border-top:3px solid #f0b429;border-bottom:3px solid #f0b429;direction:ltr;`)}">${fmtN(v)}</td>`).join('')}
+      <td style="${CS(`background:${clrBg(tot)};color:${clrTx(tot)};font-weight:900;font-size:12px;text-align:center;border-top:3px solid #f0b429;border-bottom:3px solid #f0b429;direction:ltr;`)}">${fmtN(tot)}</td>
+    </tr>`;
+  }
+
+  const revNames = SCHEMA_ACC.revenue;
+  let revM = months.map(()=>0);
+  rows += secRow('1. Revenue');
+  let z=0;
+  revNames.forEach(n=>{const r=findRow(n);if(!r)return;r.vals.forEach((v,i)=>revM[i]+=v);rows+=dataRow(r.name,r.vals,z++%2===1);});
+  rows += subtotalRow('Total revenue', revM, '#e8f5e9','#1b5e20','#4caf50');
+
+  const retNames = SCHEMA_ACC.returnsDisc;
+  let retM = months.map(()=>0);
+  rows += secRow('2. Sales returns & discounts');
+  z=0;
+  retNames.forEach(n=>{const r=findRow(n);if(!r)return;r.vals.forEach((v,i)=>retM[i]+=v);rows+=dataRow(r.name,r.vals,z++%2===1);});
+  rows += subtotalRow('Total returns & discounts', retM,'#ffebee','#b71c1c','#ef5350');
+
+  const netSalesM = revM.map((v,i)=>v-retM[i]);
+  rows += subtotalRow('= Net sales', netSalesM,'#fff8e1','#5d4037','#f0b429');
+
+  const cogsNames = SCHEMA_ACC.cogs;
+  let cogsM = months.map(()=>0);
+  rows += secRow('3. Cost of sales');
+  z=0;
+  cogsNames.forEach(n=>{const r=findRow(n);if(!r)return;r.vals.forEach((v,i)=>cogsM[i]+=v);rows+=dataRow(r.name,r.vals,z++%2===1);});
+  rows += subtotalRow('Total cost of sales', cogsM,'#ffebee','#b71c1c','#ef5350');
+
+  const grossM = netSalesM.map((v,i)=>v-cogsM[i]);
+  rows += subtotalRow('= Gross profit', grossM,'#e8f5e9','#1b5e20','#4caf50');
+
+  const expNames = SCHEMA_ACC.expenses;
+  let expM = months.map(()=>0);
+  rows += secRow('4. Operating expenses');
+  z=0;
+  expNames.forEach(n=>{const r=findRow(n);if(!r)return;r.vals.forEach((v,i)=>expM[i]+=v);rows+=dataRow(r.name,r.vals,z++%2===1);});
+  rows += subtotalRow('Total operating expenses', expM,'#ffebee','#b71c1c','#ef5350');
+
+  const netM = grossM.map((v,i)=>v-expM[i]);
+  rows += finalRow('★ Total net profit', netM);
+
+  const thC = `border:1px solid #3a5a80; padding:8px 9px; font-family:${F}; font-weight:800; font-size:11px; color:#fff; background:#1a3356; text-align:center; white-space:nowrap;`;
+  const thR = `border:1px solid #3a5a80; padding:8px 9px; font-family:${F}; font-weight:800; font-size:11px; color:#fff; background:#1a3356; text-align:right;`;
+
+  const html = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4 landscape; margin: 10mm 12mm 10mm 12mm; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: 'Cairo', Tahoma, Arial, sans-serif; direction:rtl; background:#fff; color:#1a2332; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .hdr { background:#1a3356; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; }
+  .hdr-title h1 { font-size:18px; font-weight:900; color:#f0b429; margin-bottom:3px; }
+  .hdr-title p  { font-size:10px; color:#b0c4d8; font-weight:600; }
+  .hdr-badge { background:rgba(240,180,41,0.18); border:1px solid rgba(240,180,41,0.55); border-radius:6px; padding:6px 14px; text-align:center; }
+  .b1 { color:#f0b429; font-size:9.5px; font-weight:700; display:block; }
+  .b2 { color:#fff; font-size:13px; font-weight:900; display:block; }
+  .meta { background:#0f2744; padding:5px 20px; display:flex; gap:28px; align-items:center; flex-wrap:wrap; }
+  .meta span { color:#8aacca; font-size:9px; white-space:nowrap; }
+  .meta b { color:#e0ecf8; }
+  table { width:100%; border-collapse:collapse; table-layout:fixed; direction:rtl; }
+  col.col-name { width:38%; }
+  col.col-month { width:12%; }
+  col.col-total { width:14%; }
+  thead { display:table-header-group; }
+  tr { page-break-inside:avoid; }
+  .ftr { background:#eef2f7; padding:6px 20px; border-top:1.5px solid #c5d0db; display:flex; justify-content:space-between; }
+  .ftr span { font-size:8.5px; color:#546e7a; }
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-title">
+    <h1>Detailed statement of all accounts — trading branch model 2026</h1>
+    <p>Demo</p>
+  </div>
+  <div class="hdr-badge">
+    <span class="b1">Values in SAR</span>
+    <span class="b2">SAR</span>
+  </div>
+</div>
+<div class="meta">
+  <span>Report date: <b>${today}</b></span>
+  <span>Period: <b>${months[0]} — ${months[months.length-1]} 2026</b></span>
+  <span>Setup: <b>Islam Zidan — Financial & Cost Analyst</b></span>
+</div>
+<table>
+  <colgroup>
+    <col class="col-name">
+    ${months.map(()=>`<col class="col-month">`).join('')}
+    <col class="col-total">
+  </colgroup>
+  <thead>
+    <tr>
+      <th style="${thR}">Description</th>
+      ${months.map(m=>`<th style="${thC}">${m}</th>`).join('')}
+      <th style="${thC}">Total</th>
+    </tr>
+  </thead>
+  <tbody>${rows}</tbody>
+</table>
+<div class="ftr">
+  <span>Demo with sample data</span>
+  <span>This report is confidential and for internal use only</span>
+</div>
+
+</body></html>`;
+
+  const win = window.open('', '_blank', 'width=1200,height=900');
+  if (!win) { alert('Please allow pop-ups to download PDF'); return; }
+  win.document.open();
+  win.document.write(html);
+  win.document.close();
+  const tryPrint = async () => {
+    try { if (win.document.fonts && win.document.fonts.ready) { await win.document.fonts.ready; } } catch(e){}
+    await new Promise(r => setTimeout(r, 900));
+    win.focus();
+    win.print();
+    setTimeout(() => { try{ win.close(); }catch(e){} }, 2500);
+  };
+  if (win.document.readyState === 'complete') { tryPrint(); }
+  else { win.addEventListener('load', tryPrint); }
+}
+
+refreshAll();
+</script>
+
+<!-- Landscape + full-screen button -->
+<style>
+  #landscapeBtn{position:fixed;bottom:20px;left:20px;z-index:99999;background:linear-gradient(135deg,#1a237e,#2e7d32);color:#fff;border:1px solid rgba(255,255,255,0.35);padding:12px 18px;border-radius:50px;font-family:'Cairo',sans-serif;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,0.5)}
+  #landscapeBtn i{color:#FFD700}
+  #landscapeBtn:hover{transform:translateY(-2px)}
+  #fsPromptOverlay{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;font-family:'Cairo',sans-serif}
+  #fsPromptOverlay.show{display:flex}
+  #fsPromptBox{background:linear-gradient(135deg,#1a237e,#2e7d32);color:#fff;padding:30px 28px;border-radius:18px;max-width:90%;width:420px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.2)}
+  #fsPromptBox h3{margin:0 0 10px;font-size:20px;color:#FFD700}
+  #fsPromptBox p{margin:0 0 22px;font-size:15px;line-height:1.7}
+  #fsPromptBox .btns{display:flex;gap:12px;justify-content:center}
+  #fsPromptBox button{padding:10px 28px;border-radius:50px;border:none;cursor:pointer;font-family:'Cairo',sans-serif;font-weight:700;font-size:15px;transition:transform .15s}
+  #fsPromptBox button:hover{transform:translateY(-2px)}
+  #fsYes{background:#FFD700;color:#1a237e}
+  #fsNo{background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.4)!important}
+  #exitFsBtn{position:fixed;top:15px;left:15px;z-index:99999;width:44px;height:44px;border-radius:50%;border:none;background:rgba(220,38,38,0.95);color:#fff;font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,0.5)}
+  #exitFsBtn.show{display:inline-flex}
+  #exitFsBtn:hover{background:#dc2626;transform:scale(1.08)}
+</style>
+<div id="fsPromptOverlay">
+  <div id="fsPromptBox">
+    <h3><i class="fa-solid fa-expand"></i> Full screen</h3>
+    <p>Open the dashboard in full screen (landscape) for the best experience?</p>
+    <div class="btns">
+      <button id="fsYes" onclick="goLandscape();hideFsPrompt()">Yes</button>
+      <button id="fsNo" onclick="hideFsPrompt()">No</button>
+    </div>
+  </div>
+</div>
+<button id="landscapeBtn" onclick="goLandscape()">
+  <i class="fa-solid fa-mobile-screen-button fa-rotate-90"></i>
+  <span>Landscape / full screen</span>
+</button>
+<button id="exitFsBtn" onclick="exitFullscreen()" title="Exit full screen">
+  <i class="fa-solid fa-xmark"></i>
+</button>
+<script>
+  function hideFsPrompt(){document.getElementById('fsPromptOverlay').classList.remove('show')}
+  function showFsPrompt(){document.getElementById('fsPromptOverlay').classList.add('show')}
+  async function goLandscape(){
+    let lockOk=false;
+    try{const el=document.documentElement;const req=el.requestFullscreen||el.webkitRequestFullscreen||el.mozRequestFullScreen||el.msRequestFullscreen;if(req){await req.call(el)}}catch(e){}
+    try{if(screen.orientation&&screen.orientation.lock){await screen.orientation.lock('landscape');lockOk=true}}catch(e){}
+    if(!lockOk){const isMobile=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);if(isMobile){setTimeout(()=>alert('Full screen is on. Please rotate your device to landscape (make sure rotation lock is off).'),200)}}
+  }
+  async function exitFullscreen(){
+    try{const ex=document.exitFullscreen||document.webkitExitFullscreen||document.mozCancelFullScreen||document.msExitFullscreen;if(ex&&document.fullscreenElement){await ex.call(document)}}catch(e){}
+    try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}
+  }
+  function updateExitBtn(){
+    const btn=document.getElementById('exitFsBtn');const lbtn=document.getElementById('landscapeBtn');
+    if(document.fullscreenElement||document.webkitFullscreenElement){btn.classList.add('show');lbtn.style.display='none'}
+    else{btn.classList.remove('show');lbtn.style.display='inline-flex'}
+  }
+  document.addEventListener('fullscreenchange',updateExitBtn);
+  document.addEventListener('webkitfullscreenchange',updateExitBtn);
+  let fsPromptShown=false;
+  function tryShowFsPrompt(){if(fsPromptShown)return;fsPromptShown=true;setTimeout(showFsPrompt,150)}
+  if(document.readyState==='complete'||document.readyState==='interactive'){tryShowFsPrompt()}
+  else{document.addEventListener('DOMContentLoaded',tryShowFsPrompt)}
+  window.addEventListener('load',tryShowFsPrompt);
+  window.addEventListener('pageshow',tryShowFsPrompt);
+</script>
+
+<a onclick="if(document.referrer.indexOf(location.origin+'/')===0&amp;&amp;history.length&gt;1){event.preventDefault();history.back()}" href="../en/#works" style="position:fixed;bottom:16px;left:16px;z-index:9999;background:#071824;color:#e8c47a;border:1px solid #c9a84c;border-radius:999px;padding:9px 16px;font-family:Cairo,sans-serif;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4)">→ Back to my work</a>
+</body>
+</html>

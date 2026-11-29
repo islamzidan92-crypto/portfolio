@@ -433,8 +433,8 @@ body.pg-contact .wa{display:none}
     <div>
       <div class="screen">
         <div class="screen-in">
-          <video id="heroVid" src="../media/pbi_alerts.mp4" poster="../media/pbi_alerts.jpg" autoplay muted loop playsinline aria-label="لقطات من لوحات مؤشرات صممتها"></video>
-          <span class="tag" id="heroTag">Power BI · مجمع محطة وهايبر ماركت</span>
+          <video id="heroVid" src="../media/contracting.mp4" poster="../media/contracting.jpg" autoplay muted loop playsinline aria-label="لقطات من لوحات مؤشرات صممتها"></video>
+          <span class="tag" id="heroTag">HTML · داشبورد المشروعات والموازنة</span>
         </div>
       </div>
       <div class="dots" id="dots"></div>
@@ -848,17 +848,10 @@ body.pg-contact .wa{display:none}
 
 <script>
 (function(){
-  var clips=[
-    ['../media/pbi_alerts.mp4','Power BI · مجمع محطة وهايبر ماركت'],
-    ['../media/contracting.mp4','HTML · داشبورد المشروعات والموازنة'],
-    ['../media/fuel.mp4','Tableau · تحليل مالي لمحطة وقود'],
-    ['../media/callcenter.mp4','Power BI · أداء مركز اتصال'],
-    ['../media/sales.mp4','Excel · لوحة مبيعات تفاعلية'],
-    ['../media/sales2.mp4','Excel · تصميم ثانٍ للمبيعات']
-  ];
+  var clips=[ ['../media/contracting.mp4','HTML · داشبورد المشروعات والموازنة'], ['../media/pbi_alerts.mp4','Power BI · مجمع محطة وهايبر ماركت'], ['../media/fuel.mp4','Tableau · تحليل مالي لمحطة وقود'], ['../media/callcenter.mp4','Power BI · أداء مركز اتصال'], ['../media/sales.mp4','Excel · لوحة مبيعات تفاعلية'], ['../media/sales2.mp4','Excel · تصميم ثانٍ للمبيعات'] ];
   var v=document.getElementById('heroVid'),tag=document.getElementById('heroTag'),dots=document.getElementById('dots'),i=0,t;
   clips.forEach(function(c,k){var b=document.createElement('button');b.setAttribute('aria-label','عرض '+c[1]);b.onclick=function(){go(k)};dots.appendChild(b)});
-  var posters=['../media/pbi_alerts.jpg','../media/contracting.jpg','../media/after_fuel.jpg','../media/after_callcenter.jpg','../media/after_sales1.jpg','../media/after_sales1.jpg'];
+  var posters=['../media/contracting.jpg','../media/pbi_alerts.jpg','../media/after_fuel.jpg','../media/after_callcenter.jpg','../media/after_sales1.jpg','../media/after_sales1.jpg'];
   function go(k){i=k;v.poster=posters[k];v.src=clips[k][0];tag.textContent=clips[k][1];v.play&&v.play().catch(function(){});
     [].forEach.call(dots.children,function(d,n){d.className=n===k?'on':''});clearTimeout(t);t=setTimeout(function(){go((i+1)%clips.length)},9000)}
   go(0);
@@ -969,7 +962,7 @@ body.pg-contact .wa{display:none}
 })();
 </script>
 <script>[].forEach.call(document.querySelectorAll('.lang-sw'),function(a){a.onclick=function(e){e.preventDefault();location.href=a.dataset.to+location.hash}});</script>
-<script>/*iz-count-v1*/(function(){if(!/(^|\.)islamzidan\.com$/.test(location.hostname))return;var U="https://docs.google.com/forms/d/e/1FAIpQLSffmkKkkLUwS8DHRgZ1iZ-Kuo5YNYjG2iu9g08En8i8Z0KoHw/formResponse";function s(t){try{var b=new URLSearchParams();b.append("entry.1227711280",t);b.append("entry.1003896826",location.pathname+location.hash);if(!(navigator.sendBeacon&&navigator.sendBeacon(U,b)))fetch(U,{method:"POST",mode:"no-cors",body:b,keepalive:true})}catch(e){}}document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href")||"",t="";if(/wa\.me|whatsapp/i.test(h))t="واتساب";else if(/^mailto:/i.test(h))t="إيميل";else if(/cv\/[^?#]*\.pdf/i.test(h))t="تحميل السيرة";else if(/case_study[^?#]*\.pdf/i.test(h))t="تحميل الدراسة";else if(/cal\.com|calendly/i.test(h))t="حجز مكالمة";else if(/linkedin\.com/i.test(h))t="لينكدإن";else if(/live\/[a-z]+\.html/i.test(h))t="فتح داشبورد "+h.replace(/.*live\/|\.html.*/g,"");if(t)s(t)},true);document.addEventListener("submit",function(e){var f=e.target;s("نموذج "+((f&&(f.id||f.getAttribute("name")))||"form"))},true);})();</script>
+<script>/*iz-count-v1*/(function(){if(!/(^|\.)islamzidan\.com$/.test(location.hostname))return;var U="https://docs.google.com/forms/d/e/1FAIpQLSffmkKkkLUwS8DHRgZ1iZ-Kuo5YNYjG2iu9g08En8i8Z0KoHw/formResponse";function s(t){try{var b=new URLSearchParams();b.append("entry.1227711280",t);b.append("entry.1003896826",location.pathname+location.hash);if(!(navigator.sendBeacon&&navigator.sendBeacon(U,b)))fetch(U,{method:"POST",mode:"no-cors",body:b,keepalive:true})}catch(e){}}document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href")||"",t="";if(/wa\.me|whatsapp/i.test(h))t="واتساب";else if(/^mailto:/i.test(h))t="إيميل";else if(/cv\/[^?#]*\.pdf/i.test(h))t="تحميل السيرة";else if(/case_study[^?#]*\.pdf/i.test(h))t="تحميل الدراسة";else if(/cal\.com|calendly/i.test(h))t="حجز مكالمة";else if(/linkedin\.com/i.test(h))t="لينكدإن";else if(/live\/[a-z_]+\.html/i.test(h))t="فتح داشبورد "+h.replace(/.*live\/|\.html.*/g,"");if(t)s(t)},true);document.addEventListener("submit",function(e){var f=e.target;s("نموذج "+((f&&(f.id||f.getAttribute("name")))||"form"))},true);})();</script>
 <script>window.addEventListener("load",function(){try{var b=document.querySelector('#secF button[data-f="contracting"]');if(b)b.click()}catch(e){}});</script>
 </body>
 </html>

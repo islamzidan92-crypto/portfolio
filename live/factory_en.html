@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factory dashboard — industrial branches</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="lib/chart.umd.min.js"></script>
+<style>
+/* VOICE: Industrial management dashboard | IDEA: control room for three branches (packaging, plastics, metals)
+   PICTURE: Branch comparison + unit cost + BOM + capacity | COLOUR: navy + petrol blue + gold | TYPE: Cairo | LAYOUT: tab bar + branch filter + grid */
+:root{--bg:#071824;--card:rgba(255,255,255,.06);--line:rgba(26,163,232,.25);--teal:#1287bf;--tl:#1aa3e8;--gold:#c9a84c;--gold2:#e8c47a;--txt:#eef4f8;--mut:#9ec5dc;--good:#4caf50;--bad:#ef5350}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:Cairo,Tahoma,sans-serif;color:var(--txt);background:radial-gradient(900px 500px at 90% -10%,rgba(18,135,191,.3),transparent 60%),linear-gradient(180deg,#071824,#0a2a3e);min-height:100vh;padding:18px 22px 60px}
+.wrap{max-width:1400px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.top h1{margin:0;font-size:26px;font-weight:900;flex:1}
+.note{background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.45);color:var(--gold2);border-radius:999px;padding:5px 14px;font-weight:700;font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 12px;margin-bottom:12px}
+.bar span{color:var(--gold2);font-weight:800;margin-left:4px}
+.b{font-family:inherit;font-weight:800;font-size:14px;background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:7px 16px;cursor:pointer;min-height:42px}
+.b.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.t.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1b1405;border-color:transparent}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi span{color:var(--mut);font-size:13.5px;font-weight:700}.kpi b{display:block;font-size:24px;font-weight:900;line-height:1.35}
+.kpi small{color:var(--mut);font-size:12.5px}
+.g b{color:#7bd17f}.r b{color:#ff8a8a}.y b{color:var(--gold2)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:15.5px}
+.fig{position:relative;height:260px}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.page{display:none}.page.on{display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:#0d3550;color:var(--gold2);padding:8px;text-align:right}
+td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,.07)}
+td.n{direction:ltr;text-align:center;font-variant-numeric:tabular-nums}
+.pos{color:#7bd17f;font-weight:800}.neg{color:#ff8a8a;font-weight:800}
+.ins{background:rgba(201,168,76,.10);border:1px solid rgba(201,168,76,.35);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px}
+@media(max-width:900px){.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>Industrial branches dashboard</h1><span class="note">Packaging & plastics income statements are real (Jan–Apr 2026) · metals branch, BOM and energy are simulated</span></div>
+  <div class="bar"><span>Analysis:</span><button class="b t on" data-p="cmp">Income statement & branch comparison</button><button class="b t" data-p="unit">Unit cost & variances</button><button class="b t" data-p="bom">Material cost (BOM)</button><button class="b t" data-p="cap">Operations & capacity</button></div>
+  <div class="bar"><span>Branch:</span><div id="bf" style="display:flex;gap:8px;flex-wrap:wrap"></div><span style="margin-right:14px">Month:</span><div id="mf" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+
+  <section class="page on" id="cmp">
+    <div class="kpis">
+      <div class="kpi"><span>Sales</span><b id="kS"></b><small id="kS2"></small></div>
+      <div class="kpi g"><span>Gross profit</span><b id="kG"></b><small id="kG2"></small></div>
+      <div class="kpi r"><span>Operating expenses</span><b id="kE"></b><small id="kE2"></small></div>
+      <div class="kpi y"><span>Net profit</span><b id="kN"></b><small id="kN2"></small></div>
+      <div class="kpi r"><span>Returns</span><b id="kR"></b><small id="kR2"></small></div>
+    </div>
+    <div class="grid">
+      <div class="card c7"><h3>Monthly net profit by branch</h3><div class="fig"><canvas id="c1"></canvas></div></div>
+      <div class="card c5"><h3>Gross and net margin by branch</h3><div class="fig"><canvas id="c2"></canvas></div></div>
+      <div class="card c12"><h3>Comparative income statement</h3><div style="overflow-x:auto"><table id="t1"></table></div><div class="ins" id="ins1"></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="unit">
+    <div class="grid">
+      <div class="card c7"><h3>Actual vs. standard unit cost variance (%)</h3><div class="fig"><canvas id="u1"></canvas></div></div>
+      <div class="card c5"><h3>Variance analysis (positive = unfavorable)</h3><div class="fig"><canvas id="u2"></canvas></div></div>
+      <div class="card c12"><h3>Products</h3><div style="overflow-x:auto"><table id="t2"></table></div><div class="ins" id="ins2"></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="bom">
+    <div class="grid">
+      <div class="card c6"><h3>Unit cost components</h3><div class="fig"><canvas id="m1"></canvas></div></div>
+      <div class="card c6"><h3>Bill of materials for the selected product</h3><div class="bar" id="pf" style="margin-bottom:8px"></div><div style="overflow-x:auto"><table id="t3"></table></div></div>
+    </div>
+  </section>
+
+  <section class="page" id="cap">
+    <div class="kpis">
+      <div class="kpi"><span>Available hours</span><b id="hA"></b></div>
+      <div class="kpi g"><span>Actual run hours</span><b id="hW"></b></div>
+      <div class="kpi y"><span>Capacity utilization</span><b id="hU"></b></div>
+      <div class="kpi r"><span>Downtime hours</span><b id="hD"></b></div>
+    </div>
+    <div class="grid">
+      <div class="card c7"><h3>Monthly capacity utilization</h3><div class="fig"><canvas id="p1"></canvas></div></div>
+      <div class="card c5"><h3>Downtime causes (hours)</h3><div class="fig"><canvas id="p2"></canvas></div></div>
+    </div>
+  </section>
+</div>
+<script>
+{
+const M=['Jan','Feb','Mar','Apr'];
+const REAL={"pack": {"sales": [132131, 199203, 128820, 110573], "net_sales": [131117, 195484, 128625, 105422], "cogs": [102469, 153988, 100563, 81559], "gross_profit": [28648, 41496, 28063, 23864], "net_profit": [19209, 34035, 20431, 14480], "expenses": [9439, 7461, 7632, 9384], "returns": [1014, 3720, 196, 5132]}, "plas": {"sales": [1062092, 859180, 780904, 818297], "net_sales": [1043260, 808888, 748583, 801153], "cogs": [958782, 730984, 656724, 683940], "gross_profit": [84477, 77905, 91859, 117213], "net_profit": [41842, 340, 52076, 73321], "expenses": [38286, 77412, 39784, 43891], "returns": [18832, 50292, 32321, 17144]}};
+const BR={pack:{n:'Packaging',c:'#1aa3e8',real:true},plas:{n:'Plastics',c:'#c9a84c',real:true},metal:{n:'Metals (simulated)',c:'#7bd17f',real:false}};
+const D={pack:REAL.pack,plas:REAL.plas,metal:{sales:[612000,655000,598000,701000],returns:[6100,9800,4200,7300],cogs:[0,0,0,0],expenses:[41000,43500,40200,44800]}};
+D.metal.net_sales=D.metal.sales.map((v,i)=>v-D.metal.returns[i]);D.metal.cogs=D.metal.net_sales.map((v,i)=>Math.round(v*[0.79,0.81,0.78,0.8][i]));
+D.metal.gross_profit=D.metal.net_sales.map((v,i)=>v-D.metal.cogs[i]);D.metal.net_profit=D.metal.gross_profit.map((v,i)=>v-D.metal.expenses[i]);
+const P={pack:[['5-ply corrugated board','carton',{'Kraft paper':[0.62,0.68],'Starch & glue':[0.08,0.09],'Printing inks':[0.05,0.05],'Direct Labor':[0.18,0.21],'Energy':[0.07,0.08],'Indirect':[0.10,0.11]}],['Printed boxes','box',{'Cardboard':[0.41,0.44],'Printing inks':[0.06,0.07],'Adhesive':[0.03,0.03],'Direct Labor':[0.12,0.12],'Energy':[0.05,0.05],'Indirect':[0.07,0.07]}]],
+ plas:[['Plastic bags','kg',{'Polyethylene granules':[5.10,5.62],'Color masterbatch':[0.35,0.38],'Direct Labor':[0.45,0.47],'Energy':[0.55,0.66],'Indirect':[0.40,0.41]}],['Clear wrap roll','kg',{'Polyethylene granules':[5.30,5.70],'Additives':[0.22,0.22],'Direct Labor':[0.38,0.40],'Energy':[0.60,0.71],'Indirect':[0.42,0.42]}]],
+ metal:[['Steel door','Door',{'Steel sheet':[210,226],'Brackets & hinges':[38,40],'Paint':[22,25],'Welding & consumables':[14,16],'Direct Labor':[60,68],'Indirect':[35,36]}],['Metal frame','ton',{'Steel sections':[2900,3080],'Welding consumables':[120,140],'Paint':[180,185],'Direct Labor':[650,700],'Indirect':[420,430]}]]};
+const VOL={pack:[180000,52000],plas:[410000,160000],metal:[900,140]};
+const CAP={pack:{a:[520,480,520,500],w:[402,451,398,341],dn:{'Maintenance':60,'Size change':95,'Waiting for materials':48,'Breakdowns':40}},plas:{a:[690,620,690,670],w:[612,498,571,603],dn:{'Maintenance':72,'Mold change':118,'Power outage':34,'Breakdowns':63}},metal:{a:[520,480,520,500],w:[431,446,402,468],dn:{'Maintenance':54,'Waiting for materials':70,'Rework':36,'Breakdowns':33}}};
+let br='all',mo='all',prod=0;
+const fmt=n=>Math.round(n).toLocaleString('en-US');const pct=n=>(n*100).toFixed(1)+'%';
+const keys=()=>br==='all'?Object.keys(BR):[br];const idx=()=>mo==='all'?[0,1,2,3]:[+mo];
+const sum=(a)=>a.reduce((x,y)=>x+y,0);const tot=(k,f)=>sum(idx().map(i=>D[k][f][i]));
+Chart.defaults.font.family='Cairo';Chart.defaults.color='#cfe3ef';Chart.defaults.borderColor='rgba(255,255,255,.08)';
+const C={};const mk=(id,c)=>C[id]=new Chart(document.getElementById(id),c);const o=(x={})=>Object.assign({maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}},x);
+mk('c1',{type:'bar',data:{labels:M,datasets:[]},options:o({scales:{y:{ticks:{callback:v=>fmt(v/1000)+' K'}}}})});
+mk('c2',{type:'bar',data:{labels:[],datasets:[{label:'Gross margin',data:[],backgroundColor:'#1287bf',borderRadius:6},{label:'Net profit margin',data:[],backgroundColor:'#c9a84c',borderRadius:6}]},options:o({scales:{y:{ticks:{callback:v=>v+'%'}}}})});
+mk('u1',{type:'bar',data:{labels:[],datasets:[{label:'Difference %',data:[],backgroundColor:'#c9a84c',borderRadius:6}]},options:o({plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v+'%'}}}})});
+mk('u2',{type:'bar',data:{labels:['Material price','Material quantity','Labor','Energy','Indirect'],datasets:[{data:[],backgroundColor:'#ef5350',borderRadius:6}]},options:o({indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>fmt(v/1000)+' K'}}}})});
+mk('m1',{type:'doughnut',data:{labels:[],datasets:[{data:[],backgroundColor:['#1287bf','#1aa3e8','#c9a84c','#e8c47a','#4caf50','#7aa9c4'],borderColor:'#0a2a3e',borderWidth:3}]},options:o({cutout:'55%'})});
+mk('p1',{type:'line',data:{labels:M,datasets:[]},options:o({scales:{y:{min:50,max:100,ticks:{callback:v=>v+'%'}}}})});
+mk('p2',{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:'#ef5350',borderRadius:6}]},options:o({plugins:{legend:{display:false}}})});
+function prods(){const out=[];keys().forEach(k=>P[k].forEach((p,j)=>out.push({k,j,n:p[0],u:p[1],bom:p[2],vol:VOL[k][j]})));return out}
+function unitCost(b,s){return sum(Object.values(b).map(v=>v[s]))}
+function draw(){
+  const ks=keys(),ix=idx();
+  // compare
+  const S=sum(ks.map(k=>tot(k,'sales'))),NS=sum(ks.map(k=>tot(k,'net_sales'))),G=sum(ks.map(k=>tot(k,'gross_profit'))),E=sum(ks.map(k=>tot(k,'expenses'))),N=sum(ks.map(k=>tot(k,'net_profit'))),R=sum(ks.map(k=>tot(k,'returns')));
+  kS.textContent=fmt(S);kS2.textContent='Net '+fmt(NS);kG.textContent=fmt(G);kG2.textContent=pct(G/NS)+' of net sales';kE.textContent=fmt(E);kE2.textContent=pct(E/NS);kN.textContent=fmt(N);kN2.textContent=pct(N/NS)+' net margin';kR.textContent=fmt(R);kR2.textContent=pct(R/S)+' of sales';
+  C.c1.data.labels=ix.map(i=>M[i]);C.c1.data.datasets=ks.map(k=>({label:BR[k].n,data:ix.map(i=>D[k].net_profit[i]),backgroundColor:BR[k].c,borderRadius:6}));C.c1.update();
+  C.c2.data.labels=ks.map(k=>BR[k].n);C.c2.data.datasets[0].data=ks.map(k=>+(tot(k,'gross_profit')/tot(k,'net_sales')*100).toFixed(2));C.c2.data.datasets[1].data=ks.map(k=>+(tot(k,'net_profit')/tot(k,'net_sales')*100).toFixed(2));C.c2.update();
+  const rows=[['Sales','sales'],['Returns','returns'],['Net sales','net_sales'],['Cost of sales','cogs'],['Gross profit','gross_profit'],['Operating expenses','expenses'],['Net profit','net_profit']];
+  t1.innerHTML='<tr><th>Item</th>'+ks.map(k=>'<th>'+BR[k].n+'</th>').join('')+'<th>Total</th></tr>'+rows.map(r=>'<tr><td>'+r[0]+'</td>'+ks.map(k=>'<td class="n">'+fmt(tot(k,r[1]))+'</td>').join('')+'<td class="n"><b>'+fmt(sum(ks.map(k=>tot(k,r[1]))))+'</b></td></tr>').join('');
+  if(ks.length>1){const best=ks.slice().sort((a,b)=>tot(b,'net_profit')/tot(b,'net_sales')-tot(a,'net_profit')/tot(a,'net_sales'));const big=ks.slice().sort((a,b)=>tot(b,'sales')-tot(a,'sales'));
+    ins1.innerHTML='<b>Quick read:</b> The top branch by sales is <b>'+BR[big[0]].n+'</b>, but the highest net margin is <b>'+BR[best[0]].n+'</b> ('+pct(tot(best[0],'net_profit')/tot(best[0],'net_sales'))+').'}
+  else ins1.innerHTML='<b>Quick read:</b> Net margin '+BR[ks[0]].n+' '+pct(N/NS)+', and returns '+pct(R/S)+' of sales.';
+  // unit
+  const pr=prods();C.u1.data.labels=pr.map(p=>p.n);C.u1.data.datasets[0].data=pr.map(p=>+((unitCost(p.bom,1)/unitCost(p.bom,0)-1)*100).toFixed(1));C.u1.update();
+  const vt=[0,0,0,0,0];const share=ix.length/4;
+  pr.forEach(p=>{Object.entries(p.bom).forEach(([n,v])=>{const d=(v[1]-v[0])*p.vol*share;const k=/Labor/.test(n)?2:/Energy/.test(n)?3:/Indirect/.test(n)?4:0;if(k===0){vt[0]+=d*0.6;vt[1]+=d*0.4}else vt[k]+=d})});
+  C.u2.data.datasets[0].data=vt.map(Math.round);C.u2.update();
+  t2.innerHTML='<tr><th>Product</th><th>Branch</th><th>Unit</th><th>Standard</th><th>Actual</th><th>Difference %</th><th>Variance impact</th></tr>'+pr.map(p=>{const s=unitCost(p.bom,0),a=unitCost(p.bom,1),d=(a-s)/s;return '<tr><td>'+p.n+'</td><td>'+BR[p.k].n+'</td><td>'+p.u+'</td><td class="n">'+s.toFixed(2)+'</td><td class="n">'+a.toFixed(2)+'</td><td class="n '+(d>0?'neg':'pos')+'">'+pct(d)+'</td><td class="n neg">'+fmt((a-s)*p.vol*share)+'</td></tr>'}).join('');
+  const mx=vt.indexOf(Math.max(...vt));ins2.innerHTML='<b>Largest variance source:</b> '+C.u2.data.labels[mx]+' worth '+fmt(vt[mx])+' SAR. (Sample data for illustration)';
+  // bom
+  if(prod>=pr.length)prod=0;pf.innerHTML='';pr.forEach((p,i)=>{const b=document.createElement('button');b.className='b'+(i===prod?' on':'');b.textContent=p.n;b.onclick=()=>{prod=i;draw()};pf.appendChild(b)});
+  const sp=pr[prod];C.m1.data.labels=Object.keys(sp.bom);C.m1.data.datasets[0].data=Object.values(sp.bom).map(v=>v[1]);C.m1.update();
+  const tA=unitCost(sp.bom,1),tS=unitCost(sp.bom,0);
+  t3.innerHTML='<tr><th>Component</th><th>Standard</th><th>Actual</th><th>% of cost</th></tr>'+Object.entries(sp.bom).map(([n,v])=>'<tr><td>'+n+'</td><td class="n">'+v[0].toFixed(2)+'</td><td class="n '+(v[1]>v[0]?'neg':'')+'">'+v[1].toFixed(2)+'</td><td class="n">'+pct(v[1]/tA)+'</td></tr>').join('')+'<tr><td><b>Unit cost ('+sp.u+')</b></td><td class="n"><b>'+tS.toFixed(2)+'</b></td><td class="n"><b>'+tA.toFixed(2)+'</b></td><td class="n">100%</td></tr>';
+  // capacity
+  const HA=sum(ks.map(k=>sum(ix.map(i=>CAP[k].a[i])))),HW=sum(ks.map(k=>sum(ix.map(i=>CAP[k].w[i]))));hA.textContent=fmt(HA);hW.textContent=fmt(HW);hU.textContent=pct(HW/HA);hD.textContent=fmt(HA-HW);
+  C.p1.data.labels=ix.map(i=>M[i]);C.p1.data.datasets=ks.map(k=>({label:BR[k].n,data:ix.map(i=>+(CAP[k].w[i]/CAP[k].a[i]*100).toFixed(1)),borderColor:BR[k].c,backgroundColor:BR[k].c,tension:.35,borderWidth:3,pointRadius:5}));C.p1.update();
+  const dn={};ks.forEach(k=>Object.entries(CAP[k].dn).forEach(([n,v])=>dn[n]=(dn[n]||0)+v*ix.length/4));const de=Object.entries(dn).sort((a,b)=>b[1]-a[1]);C.p2.data.labels=de.map(x=>x[0]);C.p2.data.datasets[0].data=de.map(x=>Math.round(x[1]));C.p2.update();
+}
+function chips(id,list,get,set){const el=document.getElementById(id);el.innerHTML='';list.forEach(([v,t])=>{const b=document.createElement('button');b.className='b'+(get()===v?' on':'');b.textContent=t;b.onclick=()=>{set(v);chips(id,list,get,set);draw()};el.appendChild(b)})}
+chips('bf',[['all','All branches'],...Object.keys(BR).map(k=>[k,BR[k].n])],()=>br,v=>{br=v;prod=0});
+chips('mf',[['all','All months'],...M.map((m,i)=>[String(i),m])],()=>mo,v=>mo=v);
+document.querySelectorAll('.t').forEach(b=>b.onclick=()=>{document.querySelectorAll('.t').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));setTimeout(()=>Object.values(C).forEach(c=>{c.resize();c.update()}),30)});
+draw();
+}
+</script>
+<a onclick="if(document.referrer.indexOf(location.origin+'/')===0&amp;&amp;history.length&gt;1){event.preventDefault();history.back()}" href="../en/#works" style="position:fixed;bottom:16px;left:16px;z-index:9999;background:#071824;color:#e8c47a;border:1px solid #c9a84c;border-radius:999px;padding:9px 16px;font-family:Cairo,sans-serif;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4)">→ Back to my work</a>
+</body>
+</html>
