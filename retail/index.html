@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="تحليل المخزون والهوامش لشركات التجزئة والتجارة: المخزون السالب، الأصناف الخاسرة، الأصناف بطيئة الحركة، وربح كل فئة. دراسات حالة حقيقية ونسخ حية.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:title" content="تحليل المخزون والهوامش لشركات التجزئة والتجارة | إسلام زيدان">
+<meta property="og:description" content="تحليل المخزون والهوامش لشركات التجزئة والتجارة: المخزون السالب، الأصناف الخاسرة، الأصناف بطيئة الحركة، وربح كل فئة. دراسات حالة حقيقية ونسخ حية.">
+<meta property="og:image" content="https://islamzidan.com/media/og.jpg">
+<meta property="og:url" content="https://islamzidan.com/retail/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "إسلام زيدان | تحليل التكاليف ولوحات المؤشرات", "url": "https://islamzidan.com/", "image": "https://islamzidan.com/media/og.jpg", "telephone": "+966535212052", "areaServed": "SA", "founder": {"@type": "Person", "name": "Islam Zidan"}, "sameAs": ["https://www.linkedin.com/in/islam-mohamed-zidan"]}</script>
+<link rel="alternate" hreflang="ar" href="https://islamzidan.com/retail/">
+<link rel="alternate" hreflang="en" href="https://islamzidan.com/en/retail/">
+<link rel="canonical" href="https://islamzidan.com/retail/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>تحليل المخزون والهوامش لشركات التجزئة والتجارة | إسلام زيدان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-1:#071824;--bg-2:#0a2a3e;--bg-3:#0d3550;
+  --teal:#0d6b9a;--teal-2:#1287bf;--teal-light:#1aa3e8;
+  --gold:#c9a84c;--gold-2:#e8c47a;
+  --glass:rgba(255,255,255,.06);--glass-2:rgba(255,255,255,.10);
+  --border:rgba(26,163,232,.22);--border-light:rgba(255,255,255,.12);
+  --text:#eef4f8;--muted:#9ec5dc;--muted-2:#7aa9c4;
+  --good:#4caf50;--bad:#ef5350;--r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Cairo',Tahoma,sans-serif;color:var(--text);background:var(--bg-1);line-height:1.8;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.bg-glow{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(900px 520px at 85% -10%,rgba(18,135,191,.28),transparent 60%),
+  radial-gradient(700px 480px at 5% 30%,rgba(201,168,76,.10),transparent 60%),
+  linear-gradient(180deg,var(--bg-1),var(--bg-2) 55%,var(--bg-1))}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(7,24,36,.78);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-light)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px}
+.brand i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-style:normal;background:linear-gradient(135deg,var(--teal),var(--teal-light));font-size:16px}
+.links{display:flex;gap:22px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--gold-2)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:700;font-size:16px;min-height:48px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1b1405;box-shadow:0 10px 30px -10px rgba(201,168,76,.6)}
+.btn-ghost{border:1px solid var(--border-light);color:var(--text);background:var(--glass)}
+
+/* hero */
+.hero{padding:64px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.eyebrow{display:inline-block;color:var(--gold-2);font-weight:700;font-size:15px;border:1px solid rgba(201,168,76,.4);padding:4px 14px;border-radius:999px;background:rgba(201,168,76,.08)}
+h1{font-size:clamp(34px,4.6vw,56px);line-height:1.3;margin:18px 0 14px;font-weight:900}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:19px;color:var(--muted);margin:0 0 26px;max-width:560px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.screen{position:relative;border-radius:22px;padding:10px;background:linear-gradient(160deg,rgba(26,163,232,.35),rgba(201,168,76,.35));box-shadow:0 40px 90px -30px rgba(0,0,0,.7)}
+.screen-in{border-radius:15px;overflow:hidden;background:#000;aspect-ratio:16/9;position:relative}
+.screen video{width:100%;height:100%;object-fit:cover}
+.screen .tag{position:absolute;bottom:14px;right:14px;background:rgba(7,24,36,.85);border:1px solid var(--border);padding:4px 12px;border-radius:999px;font-size:13px;font-weight:700;color:var(--gold-2)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.25);padding:0;cursor:pointer}
+.dots button.on{background:var(--gold);width:26px;border-radius:99px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:46px}
+.stat{background:var(--glass);border:1px solid var(--border-light);border-radius:var(--r);padding:18px;text-align:center}
+.stat b{display:block;font-size:34px;font-weight:900;color:var(--gold-2);line-height:1.2}
+.stat span{font-size:14px;color:var(--muted)}
+
+/* sections */
+section{padding:70px 0}
+.head{text-align:center;max-width:720px;margin:0 auto 38px}
+.head small{color:var(--gold-2);font-weight:700;font-size:14px;letter-spacing:.5px}
+h2{font-size:clamp(28px,3.4vw,40px);margin:6px 0 10px;font-weight:800;line-height:1.35}
+.head p{color:var(--muted);margin:0;font-size:17px}
+
+/* before/after */
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{font-family:inherit;font-size:15px;font-weight:700;color:var(--muted);background:var(--glass);border:1px solid var(--border-light);padding:9px 20px;border-radius:999px;cursor:pointer;min-height:44px}
+.tabs button.on{color:#1b1405;background:linear-gradient(135deg,var(--gold),var(--gold-2));border-color:transparent}
+.compare{position:relative;max-width:1000px;margin:0 auto;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;border:1px solid var(--border);box-shadow:0 30px 80px -30px rgba(0,0,0,.8);user-select:none;background:#fff}
+.compare img{position:absolute;inset:0;width:100%;height:100%}
+.compare .after{object-fit:cover;background:#071824}
+.compare .before-box{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos,50%));background:#fff}
+.compare .before-box img{object-fit:cover;object-position:top right}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;background:var(--gold);transform:translateX(-50%);pointer-events:none}
+.compare .knob{position:absolute;top:50%;left:var(--pos,50%);transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--gold);color:#1b1405;display:grid;place-items:center;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.5);pointer-events:none}
+.compare .lbl{position:absolute;top:14px;padding:4px 14px;border-radius:999px;font-weight:800;font-size:14px}
+.lbl.b{right:14px;background:#c62828;color:#fff}
+.lbl.a{left:14px;background:var(--teal);color:#fff}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-cap{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1000px;margin:18px auto 0;font-size:15px;color:var(--muted)}
+.ba-cap div{background:var(--glass);border:1px solid var(--border-light);border-radius:14px;padding:14px 18px}
+.ba-cap strong{color:var(--text)}
+
+.ba-tabs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin-bottom:10px}
+.ba-tabs button{scroll-snap-align:start;flex:none;font-family:inherit;font-weight:800;font-size:15px;color:var(--muted);background:var(--glass);border:1px solid var(--border-light);padding:10px 18px;border-radius:14px;cursor:pointer;min-height:48px;text-align:right}
+.ba-tabs button small{display:block;font-size:12px;font-weight:700;color:var(--muted-2)}
+.ba-tabs button.on{color:#1b1405;background:linear-gradient(135deg,var(--gold),var(--gold-2));border-color:transparent}
+.ba-tabs button.on small{color:#4a3a10}
+.ba-stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+.ba-stage .compare{max-width:none;margin:0}
+.compare .before-box,.compare .bar,.compare .knob{transition:none}
+.compare.anim .before-box,.compare.anim .bar,.compare.anim .knob{transition:clip-path 2.6s cubic-bezier(.65,0,.35,1),left 2.6s cubic-bezier(.65,0,.35,1)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.steps span{text-align:center;font-size:13.5px;font-weight:800;padding:8px 6px;border-radius:10px;background:var(--glass);border:1px solid var(--border-light);color:var(--muted);transition:all .4s}
+.steps span.on{background:rgba(201,168,76,.18);border-color:var(--gold);color:var(--gold-2)}
+.ba-info{background:var(--glass);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+.ba-info h3{font-size:24px;margin:8px 0 4px}
+.muted{color:var(--muted);margin:0 0 12px}
+.changes{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:10px}
+.changes li{background:rgba(255,255,255,.04);border:1px solid var(--border-light);border-radius:12px;padding:10px 12px;font-size:15px;opacity:0;transform:translateX(-10px);transition:all .5s}
+.changes li.in{opacity:1;transform:none}
+.changes li b{color:var(--gold-2)}
+.tiny{font-size:12.5px;color:var(--muted-2);margin:14px 0 0}
+@media(max-width:900px){.ba-stage{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cases{display:grid;gap:16px}
+.case{background:var(--glass);border:1px solid var(--border);border-radius:22px;overflow:hidden;transition:border-color .3s}
+.case[open]{border-color:rgba(201,168,76,.6);background:linear-gradient(135deg,rgba(13,107,154,.16),rgba(201,168,76,.06))}
+.case summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:18px 22px;flex-wrap:wrap}
+.case summary::-webkit-details-marker{display:none}
+.cs-l{flex:1 1 280px}.cs-l h3{margin:6px 0 0;font-size:21px}
+.cs-big{display:flex;align-items:center;gap:12px;flex:0 1 420px}
+.cs-big b{font-size:34px;font-weight:900;color:var(--gold-2);white-space:nowrap;direction:ltr}
+.cs-big span{font-size:14px;color:var(--muted);line-height:1.5}
+.cs-arr{font-style:normal;font-size:24px;color:var(--gold-2);transition:transform .3s}
+.case[open] .cs-arr{transform:rotate(180deg)}
+.cs-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:0 22px 22px}
+.cs-media{grid-column:1/-1;border-radius:16px;overflow:hidden;border:1px solid var(--border-light);aspect-ratio:16/7;background:#000}
+.cs-media video,.cs-media img{width:100%;height:100%;object-fit:cover}
+.cs-body h4{margin:0 0 6px;color:var(--gold-2);font-size:16px}
+.cs-text p{margin:0 0 14px;color:var(--muted)}
+.cstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.cstat{background:rgba(7,24,36,.55);border:1px solid var(--border-light);border-radius:14px;padding:10px 12px}
+.cstat span{display:block;font-size:13px;color:var(--muted)}.cstat b{display:block;font-size:20px;font-weight:900;color:#fff;unicode-bidi:plaintext;text-align:right}
+.cstat small{display:block;font-size:12.5px;color:var(--muted-2);line-height:1.5}
+.cs-why{background:rgba(201,168,76,.10);border:1px solid rgba(201,168,76,.35);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:15px}
+@media(max-width:900px){.cs-body{grid-template-columns:1fr}.cs-big b{font-size:28px}}
+.me{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.me img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.45);background:#fff}
+.me div b{display:block;font-size:20px}.me div span{color:var(--muted);font-size:14.5px}
+.final .avatar{width:110px;height:110px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid var(--gold);margin:0 auto 14px;display:block;background:#fff}
+.reqf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px;margin:22px auto 0;text-align:right}
+.reqf label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14.5px;color:#d0e8f5}
+.reqf input,.reqf select,.reqf textarea{font-family:inherit;font-size:16px;background:rgba(7,24,36,.6);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:12px;padding:10px 12px;min-height:46px}
+.reqf textarea{min-height:96px;resize:vertical}.reqf .full{grid-column:1/-1}
+.reqf input:focus,.reqf select:focus,.reqf textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+@media(max-width:700px){.reqf{grid-template-columns:1fr}}
+/* works */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:var(--glass);border:1px solid var(--border-light);border-radius:var(--r);overflow:hidden;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(201,168,76,.5)}
+.card .media{aspect-ratio:16/9;background:#000;overflow:hidden}
+.card .media video,.card .media img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:18px 20px 20px}
+.chip{display:inline-block;font-size:12.5px;font-weight:800;padding:2px 12px;border-radius:999px;margin-bottom:6px}
+.c-tab{background:rgba(232,116,26,.15);color:#f5a25d}.c-pbi{background:rgba(242,200,17,.14);color:#f2c811}
+.c-xl{background:rgba(76,175,80,.15);color:#7bd17f}.c-web{background:rgba(26,163,232,.15);color:#6cc6f5}
+.card h3{margin:2px 0 6px;font-size:20px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.cbtns{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.btn.sm{padding:8px 16px;min-height:44px;font-size:15px}
+.live-note{font-size:13px;color:var(--muted-2)}
+
+/* products */
+.prod{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;background:linear-gradient(135deg,rgba(13,107,154,.18),rgba(201,168,76,.08));border:1px solid var(--border);border-radius:24px;padding:28px;margin-bottom:22px}
+.prod img{border-radius:14px;border:1px solid var(--border-light)}
+.prod h3{font-size:26px;margin:4px 0 8px}
+.prod p{color:var(--muted);margin:0 0 12px}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15.5px}
+.ticks li::before{content:"✓";color:var(--gold-2);font-weight:900;margin-left:8px}
+.mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.mini .box{background:var(--glass);border:1px solid var(--border-light);border-radius:var(--r);padding:24px}
+.mini h3{margin:6px 0;font-size:21px}
+.mini p{margin:0 0 10px;color:var(--muted);font-size:15.5px}
+.flow{display:flex;flex-wrap:wrap;gap:6px}
+.flow span{font-size:12.5px;padding:3px 10px;border-radius:8px;background:rgba(26,163,232,.12);color:#9fd6f5}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.sk{background:var(--glass);border:1px solid var(--border-light);border-radius:var(--r);padding:24px}
+.sk h3{margin:0 0 14px;font-size:20px;display:flex;align-items:center;gap:10px}
+.sk h3 i{font-style:normal;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(201,168,76,.14);color:var(--gold-2);font-size:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:14px;padding:5px 12px;border-radius:10px;background:var(--glass-2);border:1px solid var(--border-light)}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.pk{background:var(--glass);border:1px solid var(--border-light);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:12px}
+.pk.hot{border:2px solid var(--gold);background:linear-gradient(180deg,rgba(201,168,76,.10),var(--glass))}
+.pk h3{margin:0;font-size:22px}
+.pk .when{font-size:14px;color:var(--gold-2);font-weight:700}
+.pk ul{margin:0;padding:0 18px 0 0;color:var(--muted);font-size:15.5px}
+.pk .price{margin-top:auto;padding-top:12px;border-top:1px solid var(--border-light);font-weight:800;color:var(--text)}
+
+/* final cta */
+.final{text-align:center;background:linear-gradient(135deg,var(--bg-3),var(--teal));border:1px solid rgba(201,168,76,.45);border-radius:28px;padding:54px 26px}
+.final h2{margin-top:0}
+.final p{color:#d0e8f5;max-width:640px;margin:0 auto 24px;font-size:18px}
+.final .cta-row{justify-content:center}
+footer{text-align:center;color:var(--muted-2);font-size:14px;padding:30px 0 40px}
+
+/* pages */
+.page{display:none;min-height:calc(100vh - 66px);scroll-margin-top:140px}
+.page.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.links a{padding:6px 2px;border-bottom:2px solid transparent}
+.links a.on{color:var(--gold-2);border-bottom-color:var(--gold)}
+.next{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:44px}
+.go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.go a{background:var(--glass);border:1px solid var(--border-light);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:4px;transition:transform .2s,border-color .2s}
+.go a:hover{transform:translateY(-3px);border-color:var(--gold)}
+.go b{font-size:18px}.go span{color:var(--muted);font-size:14.5px}
+.go em{font-style:normal;color:var(--gold-2);font-size:22px}
+.rot{display:inline-block;color:var(--gold-2);border-bottom:3px solid rgba(201,168,76,.5);transition:opacity .35s,transform .35s}
+.rot.out{opacity:0;transform:translateY(-10px)}
+.card{position:relative}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(201,168,76,.13),transparent 45%);opacity:0;transition:opacity .3s}
+.card:hover::after{opacity:1}
+.card.hide{display:none}
+#secF{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#secF button{font-family:inherit;font-weight:800;font-size:14.5px;color:var(--muted);background:var(--glass);border:1px solid var(--border-light);padding:8px 18px;border-radius:999px;cursor:pointer;min-height:44px}
+#secF button.on{color:#1b1405;background:linear-gradient(135deg,var(--gold),var(--gold-2));border-color:transparent}
+.quiz{background:linear-gradient(135deg,rgba(13,107,154,.22),rgba(201,168,76,.10));border:1px solid var(--border);border-radius:22px;padding:24px;margin-bottom:26px}
+.qhead{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin-bottom:10px}.qhead b{font-size:22px}.qhead span{color:var(--muted)}
+.qstep{display:none}.qstep.on{display:block;animation:fade .4s}
+.qstep p{font-size:18px;font-weight:700;margin:6px 0 12px}
+.qopts{display:flex;flex-wrap:wrap;gap:10px}
+.qopts button{font-family:inherit;font-weight:700;font-size:15px;color:var(--text);background:var(--glass-2);border:1px solid var(--border-light);border-radius:12px;padding:10px 16px;cursor:pointer;min-height:46px;transition:all .2s}
+.qopts button:hover{border-color:var(--gold);transform:translateY(-2px)}
+.qres{display:none}.qres.on{display:block;animation:fade .4s}
+.qres h3{font-size:22px;margin:4px 0;color:var(--gold-2)}.qres p{color:var(--muted);margin:0 0 14px}
+.wa{position:fixed;bottom:18px;left:18px;z-index:30;display:flex;align-items:center;gap:8px;background:#1fa855;color:#fff;font-weight:800;border-radius:999px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.45);min-height:48px}
+.wa:hover{transform:translateY(-2px)}
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:900px){
+  .hero-grid,.prod{grid-template-columns:1fr}
+  .grid,.mini,.skills,.svc,.ba-cap{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:18px;padding-bottom:6px;white-space:nowrap}
+  .go{grid-template-columns:1fr}
+}
+
+/* ===== theme v2: full-width + navy/emerald/gold gradients ===== */
+:root{--teal:#0f8a5f;--teal-2:#14a873;--teal-light:#2fd38f;--emerald:#14a873;--border:rgba(47,211,143,.28);--muted:#a9d1c3;--muted-2:#86b3a3;--glass:rgba(255,255,255,.055);--glass-2:rgba(255,255,255,.09)}
+.wrap{max-width:none;width:100%;padding:0 clamp(16px,3.2vw,64px)}
+@media(min-width:1900px){html{zoom:1.12}}
+@media(min-width:2500px){html{zoom:1.32}}
+.bg-glow{background:radial-gradient(60vw 45vw at 85% -10%,rgba(20,168,115,.30),transparent 60%),radial-gradient(50vw 40vw at 0% 35%,rgba(201,168,76,.16),transparent 62%),radial-gradient(55vw 45vw at 60% 110%,rgba(15,138,95,.22),transparent 60%),linear-gradient(160deg,#061521 0%,#08243a 45%,#061a22 100%);background-size:140% 140%;animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{0%{background-position:0% 0%}100%{background-position:100% 60%}}
+@media (prefers-reduced-motion:reduce){.bg-glow{animation:none}}
+nav{background:rgba(6,21,33,.72);border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(47,211,143,.55),rgba(201,168,76,.6),transparent) 1}
+.brand i{background:linear-gradient(135deg,#0f8a5f,#2fd38f)}
+h2{background:linear-gradient(90deg,#ffffff 0%,#bff0dc 45%,#e8c47a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{background:linear-gradient(90deg,#2fd38f,#e8c47a 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card,.stat,.sk,.pk,.mini .box,.ba-info,.case,.quiz,.go a,.prod{border:1px solid transparent!important;background:linear-gradient(160deg,rgba(13,40,52,.92),rgba(8,26,38,.92)) padding-box,linear-gradient(135deg,rgba(47,211,143,.55),rgba(201,168,76,.45) 55%,rgba(255,255,255,.08)) border-box!important}
+.pk.hot,.case[open]{background:linear-gradient(160deg,rgba(15,60,58,.95),rgba(10,32,44,.95)) padding-box,linear-gradient(135deg,#2fd38f,#e8c47a) border-box!important}
+.card:hover,.go a:hover{box-shadow:0 18px 50px -18px rgba(47,211,143,.45)}
+.btn-ghost{background:rgba(20,168,115,.10);border-color:rgba(47,211,143,.45)}
+.screen{background:linear-gradient(160deg,rgba(47,211,143,.6),rgba(201,168,76,.6))}
+.final{background:linear-gradient(135deg,#0a3a3a 0%,#0f6b55 45%,#7a6424 120%)!important;border-color:rgba(232,196,122,.55)!important}
+.ch.on,#secF button.on,.tabs button.on,.ba-tabs button.on{background:linear-gradient(135deg,#c9a84c,#e8c47a)}
+.chip.c-web{background:rgba(47,211,143,.14);color:#7fe3b8}
+#works .grid,.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.svc{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.skills{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.mini{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.go{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.head{max-width:min(900px,100%)}
+.compare{max-width:none}
+.ba-cap{max-width:none}
+
+/* ===== v3 (28-11): موبايل + ثقة + أرقام + قرار + قطاعات ===== */
+html,body{overflow-x:hidden}
+.links{scrollbar-width:none;-ms-overflow-style:none}.links::-webkit-scrollbar{display:none}
+.h1-sub{font-size:.62em;color:var(--gold-2);-webkit-text-fill-color:var(--gold-2)}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.proof div{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(232,196,122,.35)}
+.proof b{display:block;font-size:24px;font-weight:900;color:var(--gold-2);line-height:1.2}
+.proof span{display:block;font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:4px}
+.cs-dec{margin:10px 0 0;padding:11px 14px;border-radius:12px;background:rgba(47,211,143,.10);border-inline-start:4px solid #2fd38f;font-size:15px}
+.cs-dec b{color:#7fe3b8}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px 0 4px}
+.trust span{font-size:13.5px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.secret{max-width:760px;margin:12px auto 0;font-size:14.5px;padding:11px 14px;border-radius:12px;background:rgba(0,0,0,.18);border:1px solid rgba(232,196,122,.35)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.secb{margin:0 0 16px;padding:12px 16px;border-radius:12px;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.45);color:var(--gold-2);font-weight:700}
+.seclinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:12px}
+.seclinks a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--border);font-weight:700}
+.seclinks button{font:inherit;font-size:12.5px;padding:5px 10px;border-radius:8px;border:1px solid rgba(232,196,122,.5);background:transparent;color:var(--gold-2);cursor:pointer}
+body.pg-contact .wa{display:none}
+.tool-vid{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--border-light);background:#000;align-self:center}.tool-vid video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}.tool-vid span{position:absolute;top:10px;right:10px;font-size:13px;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(201,168,76,.92);color:#111;pointer-events:none}
+.cs-media{width:80%;max-width:980px;margin:0 auto;aspect-ratio:16/9}.cs-media video{width:100%;height:100%;object-fit:contain;background:#000}
+@media(max-width:900px){.cs-media{width:100%}}
+@media(max-width:900px){
+  .proof{grid-template-columns:1fr;gap:8px}.proof div{display:flex;align-items:center;gap:12px}.proof b{font-size:20px;min-width:128px;white-space:nowrap}.proof span{margin:0}
+  .wa{width:52px;height:52px;padding:0;justify-content:center;font-size:0;gap:0;left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  .wa svg{width:24px;height:24px}
+  body{padding-bottom:76px}
+  .page .next{padding-bottom:10px}
+}
+
+.nav-act{display:flex;align-items:center}
+.lang-sw{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:42px;padding:0 12px;border-radius:12px;border:1px solid rgba(232,196,122,.6);color:var(--gold-2);font-weight:900;font-size:15px;margin-inline-end:10px}.lang-sw:hover{background:rgba(232,196,122,.12)}
+.brand i.iz{position:relative;direction:ltr;font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:15px;letter-spacing:-.3px;color:#fff;padding-bottom:4px}.brand i.iz b{position:absolute;left:8px;right:8px;bottom:6px;height:2.5px;border-radius:2px;background:#e8c47a}
+/* ===== v4: conversion ===== */
+.mbar{display:none}
+@media(max-width:900px){
+  .mbar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(6,20,30,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(232,196,122,.35)}
+  .mbar a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;font-weight:900;font-size:15.5px}
+  .mbar .m1{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1a1405}
+  .mbar .m2{flex:0 0 auto;padding:0 18px;background:#1fa855;color:#fff}
+  .mbar .m2.alt{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:var(--text)}
+  body{padding-bottom:78px}
+  .wa{display:none!important}
+  body.pg-contact .mbar{display:none}
+  body.pg-contact{padding-bottom:0}
+}
+.hc{margin-top:56px;border-radius:var(--r);padding:clamp(20px,3vw,36px);background:linear-gradient(160deg,rgba(13,40,52,.95),rgba(8,26,38,.95)) padding-box,linear-gradient(135deg,rgba(232,196,122,.75),rgba(47,211,143,.45)) border-box;border:1px solid transparent}
+.hc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.hc-top h2{margin:6px 0 4px;font-size:clamp(24px,2.6vw,36px)}
+.hc-top p{margin:0;color:var(--muted)}
+.hc-top small{color:var(--gold-2);font-weight:800}
+.hc-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;min-width:180px;flex:0 1 260px}
+.hc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal-light),var(--gold));transition:width .35s}
+.hc-q{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hc-i{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.hc-i p{margin:0;font-weight:700;line-height:1.7}
+.hc-i .o{display:flex;gap:8px;flex-wrap:wrap}
+.hc-i button{flex:1;min-height:42px;min-width:84px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:transparent;color:var(--text);font:inherit;font-weight:800;cursor:pointer}
+.hc-i button:hover{border-color:var(--gold)}
+.hc-i button.on[data-v="2"]{background:rgba(47,211,143,.18);border-color:#2fd38f}
+.hc-i button.on[data-v="1"]{background:rgba(232,196,122,.16);border-color:var(--gold)}
+.hc-i button.on[data-v="0"]{background:rgba(239,83,80,.16);border-color:#ef5350}
+.hc-r{display:none;margin-top:20px;padding-top:20px;border-top:1px dashed rgba(255,255,255,.18)}
+.hc-r.on{display:block}
+.hc-score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hc-score b{font-size:clamp(40px,5vw,60px);line-height:1;color:var(--gold-2)}
+.hc-score h3{margin:0 0 4px;font-size:22px}
+.hc-score p{margin:0;color:var(--muted)}
+.hc-gaps{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.hc-gaps li{background:rgba(239,83,80,.07);border-inline-start:3px solid #ef5350;border-radius:10px;padding:10px 14px;line-height:1.7}
+.hc-gaps li.u{background:rgba(232,196,122,.07);border-color:var(--gold)}
+.hc-gaps li b{display:block}
+.hc-gaps li a{color:var(--gold-2);font-weight:800}
+@media(max-width:900px){.hc-q{grid-template-columns:1fr}}
+.proc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px;counter-reset:st}
+.proc div{position:relative;background:var(--glass);border:1px solid var(--border-light);border-radius:var(--r);padding:22px 18px 18px;counter-increment:st}
+.proc div:before{content:counter(st);position:absolute;top:-14px;inset-inline-start:16px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1a1405;font-weight:900}
+.proc b{display:block;margin-bottom:6px;font-size:17px}
+.proc span{color:var(--muted);line-height:1.75;font-size:15px}
+@media(max-width:900px){.proc{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.proc{grid-template-columns:1fr}}
+.faq{max-width:900px;margin:34px auto 0;display:grid;gap:10px}
+.faq details{background:var(--glass);border:1px solid var(--border-light);border-radius:14px;padding:0 18px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:800;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:'+';color:var(--gold-2);font-size:22px;line-height:1}
+.faq details[open] summary:after{content:'−'}
+.faq details p{margin:0 0 16px;color:var(--muted);line-height:1.85}
+.rq{margin-top:56px;border-radius:var(--r);padding:clamp(20px,3vw,34px);background:linear-gradient(160deg,rgba(13,40,52,.95),rgba(8,26,38,.95)) padding-box,linear-gradient(135deg,rgba(232,196,122,.75),rgba(47,211,143,.45)) border-box;border:1px solid transparent}
+.rq-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.rq-h h2{margin:4px 0 0;font-size:clamp(22px,2.4vw,32px)}
+.rq-h small{color:var(--gold-2);font-weight:800}
+.rq dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.rq dl div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px}
+.rq dt{color:var(--muted-2);font-size:13.5px;font-weight:700;margin-bottom:4px}
+.rq dd{margin:0;font-weight:800;line-height:1.7}
+.rq .cta-row{margin-top:18px}
+@media(max-width:900px){.rq dl{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.rq dl{grid-template-columns:1fr}}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.plan div{background:var(--glass);border:1px solid var(--border-light);border-radius:var(--r);padding:22px}
+.plan em{font-style:normal;display:inline-block;font-weight:900;color:#1a1405;background:linear-gradient(135deg,var(--gold),var(--gold-2));border-radius:999px;padding:3px 12px;font-size:14px}
+.plan h4{margin:10px 0 8px;font-size:18px}
+.plan ul{margin:0;padding-inline-start:18px;color:var(--muted);line-height:1.85}
+@media(max-width:900px){.plan{grid-template-columns:1fr}}
+.xm{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,10,16,.72);backdrop-filter:blur(4px)}
+.xm.on{display:flex}
+.xm-b{position:relative;max-width:520px;width:100%;border-radius:20px;padding:30px 26px 24px;text-align:center;background:linear-gradient(160deg,#0d2834,#081a26) padding-box,linear-gradient(135deg,var(--gold),#2fd38f) border-box;border:1px solid transparent;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.xm-b h3{margin:0 0 8px;font-size:24px}
+.xm-b p{margin:0 0 18px;color:var(--muted);line-height:1.8}
+.xm-b .cta-row{justify-content:center}
+.xm-x{position:absolute;top:10px;inset-inline-end:12px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:var(--text);font-size:20px;cursor:pointer}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);z-index:70;background:#1fa855;color:#fff;font-weight:800;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#home"><i class="iz">IZ<b></b></i>إسلام زيدان</a>
+    <div class="links" id="links">
+      <a href="#home">الرئيسية</a><a href="#ba">قبل وبعد</a><a href="#works">أعمالي</a><a href="#cases">دراسات الحالة</a><a href="#tools">أدوات بنيتها</a><a href="#skills">مهاراتي</a><a href="#services">خدماتي</a><a href="#contact">تواصل</a>
+    </div>
+    <div class="nav-act"><a class="lang-sw" href="../en/retail/" data-to="../en/retail/">EN</a><a class="btn btn-gold" href="#contact" style="padding:9px 18px;min-height:42px;font-size:15px">تحليل مجاني</a></div>
+  </div>
+</nav>
+
+<div class="page" id="home">
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="me"><img src="../media/me.jpg" alt="صورة إسلام زيدان"><div><b>إسلام زيدان</b><span>+13 سنة خبرة · المملكة العربية السعودية</span></div></div>
+      <span class="eyebrow">تحليل المخزون والهوامش · التجزئة والتجارة</span>
+      <h1>أرقام متجرك تعرف <span class="rot" id="rot">أين يضيع المال</span>.<br><em>أنا أجعلها تقولها لك.</em></h1>
+      <p class="lead">في مجمّع محطة وماركت كشفت مخزوناً سالباً بقيمة 50,212 ريال وأصنافاً تُباع بخسارة. أبني لوحات تُظهر المخزون السالب والأصناف بطيئة الحركة والهامش الحقيقي لكل فئة، لتعرف من أين تبدأ.</p>
+      <div class="proof rv in"><div><b><bdi>6.2</bdi> مليون ر.س</b><span>مبيعات وقود حللتها، وكشفت أن 82% من مجمل الربح تأكله المصروفات</span></div><div><b><bdi>50,212</bdi> ر.س</b><span>مخزون سالب كشفته في مجمع محطة وماركت</span></div><div><b><bdi>+786%</bdi></b><span>قفزة في المكالمات المتروكة ظهرت في شهر واحد</span></div></div>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#ba">شاهد الفرق بنفسك ←</a>
+        <a class="btn btn-ghost" href="#works">أعمالي</a>
+      </div>
+      <p class="tiny" style="margin-top:12px">✓ رد خلال 24 ساعة · ✓ سرية تامة وNDA عند الطلب · ✓ أعمل عن بُعد مع أي شركة · <a href="#hc" id="hcGo" style="color:var(--gold-2);font-weight:800">افحص أرقامك في 60 ثانية ←</a></p>
+    </div>
+    <div>
+      <div class="screen">
+        <div class="screen-in">
+          <video id="heroVid" src="../media/pbi_alerts.mp4" poster="../media/pbi_alerts.jpg" autoplay muted loop playsinline aria-label="لقطات من لوحات مؤشرات صممتها"></video>
+          <span class="tag" id="heroTag">Power BI · مجمع محطة وهايبر ماركت</span>
+        </div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats rv">
+      <div class="stat"><b data-count="13" data-pre="+">+13</b><span>سنة خبرة في المحاسبة والتكاليف</span></div>
+      <div class="stat"><b data-count="6">6</b><span>قطاعات: مقاولات، صناعة، تجارة، خدمات بترولية…</span></div>
+      <div class="stat"><b data-count="5">5</b><span>أنظمة ERP أعمل عليها</span></div>
+      <div class="stat"><b data-count="4">4</b><span>أدوات تحليل: Excel · Power BI · Tableau · HTML</span></div>
+    </div>
+    <div class="head" style="margin:56px auto 0"><small>ابدأ من هنا</small><h2>ماذا تريد أن ترى؟</h2></div>
+    <div class="go">
+      <a href="#cases"><em>★</em><b>دراسات الحالة</b><span>7 مشاريع حقيقية بالتحدي والحل والأرقام</span></a>
+      <a href="#ba"><em>⇆</em><b>قبل وبعد</b><span>اسحب الخط وشاهد ملف إكسل مبعثر يتحول إلى لوحة</span></a>
+      <a href="#works"><em>▶</em><b>أعمالي</b><span>6 لوحات بفيديو ونسخة حية تجرّبها بنفسك</span></a>
+      <a href="#tools"><em>⚒</em><b>أدوات بنيتها</b><span>مُطابق، ومحوّل الفواتير، وصانع الإقرار الضريبي، و3 أنظمة إدارة كاملة تجرّبها بنفسك</span></a>
+      <a href="#skills"><em>∑</em><b>مهاراتي</b><span>المحاسبة والتكاليف، وتحليل البيانات، والأنظمة</span></a>
+      <a href="#services"><em>◆</em><b>خدماتي</b><span>3 باقات واضحة ومدة تسليم محددة</span></a>
+      <a href="#contact"><em>✉</em><b>تحليل مجاني</b><span>جرّبني على سؤال واحد من بياناتك</span></a>
+    </div>
+    <div class="rq rv" id="who">
+      <div class="rq-h"><div><small>تعرّف عليّ</small><h2>من هو إسلام زيدان؟</h2></div></div>
+      <p style="margin:0 0 16px;color:var(--muted);line-height:1.9;font-size:17px">«إسلام زيدان» هو الاسم الذي أقدّم به خدماتي وأدواتي. واسمي في السيرة الذاتية والأوراق الرسمية: <b style="color:var(--text)">إسلام محمد أحمد</b>. رئيس حسابات ومدير محاسبة تكاليف ومحلل مالي، أعمل داخل المملكة العربية السعودية، وأحوّل أرقام الشركات إلى قرارات واضحة.</p>
+      <dl>
+        <div><dt>الاسم الكامل</dt><dd>إسلام محمد أحمد</dd></div>
+        <div><dt>الدور الحالي</dt><dd>رئيس حسابات ومحلل مالي في مؤسسة تجارية متعددة الفروع · نجران، منذ 2024</dd></div>
+        <div><dt>الخبرة</dt><dd>+13 سنة في 6 قطاعات: المقاولات، والصناعة، والتجارة والتجزئة، ومحطات الوقود، والخدمات البترولية</dd></div>
+        <div><dt>التخصص</dt><dd>محاسبة التكاليف، وإعداد القوائم وتحليلها، والموازنات والانحرافات، والزكاة وضريبة القيمة المضافة (ZATCA)</dd></div>
+        <div><dt>الأدوات</dt><dd>5 أنظمة ERP · Excel متقدم · Power BI · Tableau · SQL · Python</dd></div>
+        <div><dt>المؤهلات</dt><dd>بكالوريوس تجارة — محاسبة · دبلوم تحليل البيانات · MOS Master</dd></div>
+      </dl>
+      <div class="cta-row"><a class="btn btn-gold" href="#contact">اطلب تحليلاً مجانياً ←</a><a class="btn btn-ghost" href="../hire/">تبحث عن موظف بدوام كامل؟ ملفي المهني ←</a></div>
+    </div>
+    <div class="hc rv" id="hc">
+      <div class="hc-top"><div><small>فحص مجاني · 60 ثانية</small><h2>هل ترى أرقامك أين يضيع المال؟</h2><p>6 أسئلة سريعة تكشف نقاط الضعف في أرقام شركتك، ومعها الحل المناسب لكل نقطة.</p></div><div class="hc-bar" aria-hidden="true"><i id="hcBar"></i></div></div>
+      <div class="hc-q" id="hcQ">
+        <div class="hc-i"><p>هل تعرف صافي ربح كل فرع أو مشروع أو منتج على حدة؟</p><div class="o"><button data-v="2">نعم</button><button data-v="1">غير متأكد</button><button data-v="0">لا</button></div></div>
+        <div class="hc-i"><p>هل تصلك تقارير الشهر خلال 7 أيام من نهايته؟</p><div class="o"><button data-v="2">نعم</button><button data-v="1">غير متأكد</button><button data-v="0">لا</button></div></div>
+        <div class="hc-i"><p>هل يطابق رصيد المخزون في النظام الجرد الفعلي؟</p><div class="o"><button data-v="2">نعم</button><button data-v="1">غير متأكد</button><button data-v="0">لا</button></div></div>
+        <div class="hc-i"><p>هل تقارن المصروفات الفعلية بالموازنة كل شهر؟</p><div class="o"><button data-v="2">نعم</button><button data-v="1">غير متأكد</button><button data-v="0">لا</button></div></div>
+        <div class="hc-i"><p>هل ترى مؤشراتك الرئيسية في لوحة واحدة دون تجميع ملفات يدوياً؟</p><div class="o"><button data-v="2">نعم</button><button data-v="1">غير متأكد</button><button data-v="0">لا</button></div></div>
+        <div class="hc-i"><p>هل يُجهَّز إقرار ضريبة القيمة المضافة دون تعديلات يدوية كثيرة؟</p><div class="o"><button data-v="2">نعم</button><button data-v="1">غير متأكد</button><button data-v="0">لا</button></div></div>
+      </div>
+      <div class="hc-r" id="hcR"></div>
+    </div>
+  </div>
+</header>
+</div>
+
+<section class="page" id="ba">
+  <div class="wrap">
+    <div class="head rv">
+      <small>قبل وبعد</small>
+      <h2>اختر مشروعاً… واضغط «شغّل التحويل»</h2>
+      <p>على اليمين البيانات كما تصل عادة، وعلى اليسار نفس النوع من البيانات بعد شغلي. اسحب الخط بيدك، أو دع الزر يشغّل التحويل أمامك.</p>
+    </div>
+    <div class="ba-tabs" id="baTabs" role="tablist"></div>
+    <div class="ba-stage rv">
+      <div>
+        <div class="compare" id="cmp" style="--pos:50%">
+          <img class="after" id="aImg" alt="بعد: لوحة المؤشرات">
+          <div class="before-box"><img id="bImg" alt="قبل: البيانات الخام"></div>
+          <div class="bar"></div><div class="knob">⇆</div>
+          <span class="lbl b">قبل</span><span class="lbl a">بعد</span>
+          <input type="range" min="0" max="100" value="100" id="rng" aria-label="حرك للمقارنة بين قبل وبعد">
+        </div>
+        <div class="steps" id="steps"><span>1 استلام البيانات</span><span>2 تنظيف وتوحيد</span><span>3 بناء المؤشرات</span><span>4 قرار واضح</span></div>
+      </div>
+      <aside class="ba-info">
+        <span class="chip c-web" id="baTool"></span>
+        <h3 id="baTitle"></h3>
+        <p id="baBefore" class="muted"></p>
+        <ul class="changes" id="baChanges"></ul>
+        <div class="cta-row">
+          <button class="btn btn-gold" id="play">▶ شغّل التحويل</button>
+          <a class="btn btn-ghost" id="baLive">افتح النسخة الحية</a>
+        </div>
+        <p class="tiny">صور «قبل» عينات توضيحية ببيانات افتراضية، وصور «بعد» من النسخ الحية التجريبية.</p>
+      </aside>
+    </div>
+    <div class="next"><a class="btn btn-ghost" href="#home">→ الرئيسية</a><a class="btn btn-gold" href="#works">التالي: أعمالي ←</a></div>
+  </div>
+</section>
+
+<section class="page" id="works">
+  <div class="wrap">
+    <div class="head rv">
+      <small>أعمالي</small>
+      <h2>لوحات صممتها بنفسي… شاهدها أو جرّبها</h2>
+      <p>كل لوحة معها فيديو من الشغل الأصلي، ونسخة حية تضغط فيها وتفلتر بنفسك ببيانات افتراضية.</p>
+    </div>
+    <div class="secb" id="secB" hidden></div>
+    <div class="tabs" id="secF" style="margin-bottom:22px"><button class="on" data-f="all">الكل</button><button data-f="contracting">مقاولات</button><button data-f="fuel">محطات وقود</button><button data-f="retail">تجارة وتجزئة</button><button data-f="factory">صناعة</button><button data-f="services">خدمات</button></div>
+    <div class="grid">
+      <article class="card rv" data-sec="fuel retail">
+        <div class="media"><video src="../media/pbi_alerts.mp4" poster="../media/pbi_alerts.jpg" autoplay muted loop playsinline aria-label="نظام تحليل مجمع محطة وقود وهايبر ماركت"></video></div>
+        <div class="body"><span class="chip c-pbi">Power BI</span><h3>نظام تحليل مجمع محطة وقود وهايبر ماركت</h3><p>تحليل عام حسب مركز التكلفة، والموردين، والمخزون السالب والراكد، والمبيعات بخسارة، وحد الطلب. ومعه لوحة تنبيهات تشرح سبب كل مشكلة وتقترح الحل.</p>
+          <div class="cbtns"><a class="btn btn-gold sm" href="../live/complex.html">جرّبه بنفسك ←</a><span class="live-note">نسخة حية ببيانات افتراضية</span></div></div>
+      </article>
+      <article class="card rv" data-sec="contracting">
+        <div class="media"><video src="../media/contracting.mp4" poster="../media/contracting.jpg" autoplay muted loop playsinline aria-label="داشبورد المشروعات والموازنة للمقاولات"></video></div>
+        <div class="body"><span class="chip c-web">HTML تفاعلي</span><h3>داشبورد المشروعات والموازنة للمقاولات</h3><p>الإيرادات والمصروفات وصافي الربح لكل مشروع، ونسبة استهلاك الموازنة، وتقرير تفصيلي، وتحليل تنبؤي للأشهر القادمة.</p>
+          <div class="cbtns"><a class="btn btn-gold sm" href="../live/contracting.html">جرّبه بنفسك ←</a><span class="live-note">نسخة حية ببيانات افتراضية</span></div></div>
+      </article>
+      <article class="card rv" data-sec="fuel">
+        <div class="media"><video src="../media/fuel.mp4" poster="../media/after_fuel.jpg" autoplay muted loop playsinline aria-label="التحليل المالي لمحطة وقود"></video></div>
+        <div class="body"><span class="chip c-tab">Tableau</span><h3>التحليل المالي لمحطة وقود</h3><p>المشتريات والمبيعات والأرباح لكل نوع وقود ولكل شهر، والأرباح حسب العميل، وعجز الوقود. الضغط على أي عنصر يفلتر اللوحة كلها.</p>
+          <div class="cbtns"><a class="btn btn-gold sm" href="../live/fuel.html">جرّبه بنفسك ←</a><span class="live-note">نسخة حية ببيانات افتراضية</span></div></div>
+      </article>
+      <article class="card rv" data-sec="factory retail">
+        <div class="media"><video src="../media/factory.mp4" poster="../media/factory.jpg" autoplay muted loop playsinline aria-label="لوحة الفروع الصناعية"></video></div>
+        <div class="body"><span class="chip c-web">HTML تفاعلي</span><h3>لوحة الفروع الصناعية (تغليف · بلاستيك · معادن)</h3><p>قائمة دخل ومقارنة الفروع، وتكلفة الوحدة الفعلية مقابل المعيارية وانحرافاتها، وتكلفة المواد BOM لكل منتج، وساعات التشغيل واستغلال الطاقة.</p>
+          <div class="cbtns"><a class="btn btn-gold sm" href="../live/factory.html">جرّبه بنفسك ←</a><span class="live-note">نسخة حية ببيانات افتراضية</span></div></div>
+      </article>
+      <article class="card rv" data-sec="services">
+        <div class="media"><video src="../media/callcenter.mp4" poster="../media/after_callcenter.jpg" autoplay muted loop playsinline aria-label="لوحة أداء مركز اتصال"></video></div>
+        <div class="body"><span class="chip c-pbi">Power BI</span><h3>لوحة أداء مركز اتصال</h3><p>المكالمات المتوقعة والواردة والمُجاب عليها، والمتروكة ونسبة تغيرها، ومتوسط زمن الرد لكل موظف وكل مشروع.</p>
+          <div class="cbtns"><a class="btn btn-gold sm" href="../live/callcenter.html">جرّبه بنفسك ←</a><span class="live-note">نسخة حية ببيانات افتراضية</span></div></div>
+      </article>
+      <article class="card rv" data-sec="retail">
+        <div class="media"><video src="../media/sales.mp4" poster="../media/after_sales1.jpg" autoplay muted loop playsinline aria-label="لوحة مبيعات تفاعلية"></video></div>
+        <div class="body"><span class="chip c-xl">Excel</span><h3>لوحة مبيعات تفاعلية</h3><p>المبيعات حسب المنتج والمنصة والمدينة وشركة الشحن ونوع العميل وطريقة الدفع، بفلاتر تعمل مباشرة.</p>
+          <div class="cbtns"><a class="btn btn-gold sm" href="../live/sales.html">جرّبه بنفسك ←</a><span class="live-note">نسخة حية ببيانات افتراضية</span></div></div>
+      </article>
+    </div>
+    <div class="next"><a class="btn btn-ghost" href="#ba">→ قبل وبعد</a><a class="btn btn-gold" href="#cases">التالي: دراسات الحالة ←</a></div>
+  </div>
+</section>
+
+<section class="page" id="cases">
+  <div class="wrap">
+    <div class="head rv">
+      <small>دراسات الحالة</small>
+      <h2>مشاكل حقيقية… وأرقام حقيقية كشفتها</h2>
+      <p>كل دراسة من مشروع فعلي: التحدي، وما بنيته، وما أظهرته البيانات. الأرقام من المشاريع نفسها بدون أسماء العملاء.</p>
+    </div>
+    <!--lm--><div class="lm rv" id="lm" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:1px solid rgba(232,196,122,.45);background:rgba(232,196,122,.07);border-radius:14px;padding:16px 18px;margin:0 0 22px"><div style="flex:1;min-width:240px"><small style="color:var(--gold-2);font-weight:800;letter-spacing:.5px">PDF مجاني · 4 صفحات</small><h3 style="margin:4px 0 6px">مبيعات <bdi>6.2</bdi> مليون ريال، وصافي ربح <bdi>1.5%</bdi> فقط</h3><p style="margin:0">دراسة حالة محطة الوقود كاملة: الأرقام، واللوحة، والقرار، ومنهجيتي في 7 أيام مع أي محطة.</p></div><div style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:8px"><form class="lmf" style="display:flex;gap:8px;flex-wrap:wrap;width:100%" onsubmit="return lmGo(this)"><input type="email" name="e" required placeholder="بريدك الإلكتروني" style="flex:1;min-width:200px;padding:11px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;font:inherit"><button class="btn btn-gold sm" type="submit">أرسل لي الدراسة ←</button></form><div class="lmok" hidden style="width:100%;font-weight:700">تم! نسختك جاهزة: <a class="btn btn-gold sm" href="../media/fuel_case_study_ar.pdf" target="_blank" rel="noopener" download>النسخة العربية ⬇</a> <a class="btn btn-ghost sm" href="../media/fuel_case_study.pdf" target="_blank" rel="noopener" download>النسخة الإنجليزية ⬇</a></div><script>function lmGo(f){var e=f.e.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){f.e.setCustomValidity("من فضلك اكتب بريداً صحيحاً.");f.e.reportValidity();f.e.setCustomValidity("");return false}var b=new URLSearchParams();b.append("emailAddress",e);b.append("entry.230565921","العربية");try{fetch("https://docs.google.com/forms/d/e/1FAIpQLScj9vYYAXKlNU_wqf9stFeZcDa0l0VTxq1om5j3mmZJx1VVoA/formResponse",{method:"POST",mode:"no-cors",body:b})}catch(x){}f.style.display="none";f.parentNode.querySelector(".lmok").hidden=false;return false}</script><a href="https://wa.me/966535212052?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%A3%D8%B1%D8%AC%D9%88%20%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%20%D8%AF%D8%B1%D8%A7%D8%B3%D8%A9%20%D8%AD%D8%A7%D9%84%D8%A9%20%D9%85%D8%AD%D8%B7%D8%A9%20%D8%A7%D9%84%D9%88%D9%82%D9%88%D8%AF%20%28PDF%29." target="_blank" rel="noopener" style="font-size:13px;color:var(--gold-2);font-weight:700">أو استلمها على واتساب</a></div></div><!--/lm-->
+    <div class="cases">
+      <details class="case rv" open>
+        <summary><div class="cs-l"><span class="chip c-web">تجزئة ومحطات وقود · Power BI</span><h3>مجمع محطة وقود وهايبر ماركت</h3></div>
+          <div class="cs-big"><b>-7,232</b><span>ر.س صافي خسارة الماركت رغم أن مجمل ربحه 295,814</span></div><i class="cs-arr" aria-hidden="true">⌄</i></summary>
+        <div class="cs-body">
+          <div class="cs-media"><video src="../media/pbi_alerts.mp4" poster="../media/pbi_alerts.jpg" muted loop playsinline preload="none" aria-label="مجمع محطة وقود وهايبر ماركت"></video></div>
+          <div class="cs-text">
+            <h4>التحدي</h4><p>مجمع فيه محطة وقود وهايبر ماركت بآلاف الأصناف. البيانات موجودة في النظام، لكن لا أحد يرى أين تتسرب الأموال: هل الماركت يربح؟ هل المخزون سليم؟ هل هناك أصناف تُباع بخسارة؟</p>
+            <h4>ما بنيته</h4><ul class="ticks"><li>نظام Power BI متعدد الصفحات: تحليل عام حسب مركز التكلفة، والماركت، ومراجعة المخزون، وحركة الصنف، والمحطة</li><li>محرك تنبيهات يعرض كل مشكلة بقيمتها وسببها المحتمل والمقترح</li><li>فلاتر للشهر والمورد والصنف، وانتقال بين الصفحات بقائمة واحدة</li></ul>
+          </div>
+          <div class="cs-res"><h4>ما كشفته البيانات</h4><div class="cstats"><div class="cstat"><span>صافي الماركت</span><b>-7,232 ر.س</b><small>مجمل ربح 295,814 (10.4%) أكلته مصروفات 303,046 (10.6%)</small></div><div class="cstat"><span>مخزون سالب</span><b><bdi>50,212</bdi> ر.س</b><small>بيع قبل إدخال فواتير الشراء أو أخطاء جرد</small></div><div class="cstat"><span>مبيعات بخسارة</span><b>5,085 ر.س</b><small>أصناف تُباع بأقل من التكلفة</small></div><div class="cstat"><span>مخزون راكد</span><b>79,210 ر.س</b><small>أصناف لا تتحرك وتجمد السيولة</small></div><div class="cstat"><span>قيمة المخزون</span><b>913,145 ر.س</b><small>مقابل مبيعات 2,847,883 للماركت</small></div><div class="cstat"><span>فواتير بلا ربح</span><b>19 فاتورة</b><small>تسعير أو تكلفة خاطئة</small></div><div class="cstat"><span>مبيعات المحطة</span><b>7,216,201 ر.س</b><small>4,253,190 لتر بمجمل ربح 670,964 (9.3%)</small></div></div>
+            <p class="cs-why"><b>لماذا يهم صاحب القرار:</b> صاحب المجمع يرى بوضوح أن الماركت يخسر تشغيلياً، ويعرف بالضبط أين يبدأ: المخزون السالب، والأصناف الخاسرة، والراكد.</p><p class="cs-dec"><b>القرار بعد الكشف:</b> ربط البيع بإدخال فواتير الشراء أولاً، وجرد الأصناف ذات الرصيد السالب، وإعادة تسعير الأصناف التي تُباع بخسارة.</p>
+            <div class="cta-row"><a class="btn btn-gold sm" href="../live/complex.html">جرّب النسخة الحية ←</a></div></div>
+        </div>
+      </details>
+      <details class="case rv">
+        <summary><div class="cs-l"><span class="chip c-web">تجارة إلكترونية · Excel + VBA</span><h3>مبيعات متجر أثاث</h3></div>
+          <div class="cs-big"><b>39%</b><span>من الطلبات لم تُسلَّم في موعدها</span></div><i class="cs-arr" aria-hidden="true">⌄</i></summary>
+        <div class="cs-body">
+          <div class="cs-media"><video src="../media/sales.mp4" poster="../media/after_sales1.jpg" muted loop playsinline preload="none" aria-label="مبيعات متجر أثاث"></video></div>
+          <div class="cs-text">
+            <h4>التحدي</h4><p>متجر أثاث يبيع عبر عدة منصات. شيت الطلبات يكتب فيه كل الموظفين بطرق مختلفة، فلا تظهر صورة حقيقية للمبيعات أو التسليم.</p>
+            <h4>ما بنيته</h4><ul class="ticks"><li>تنظيف البيانات: من 126 سجلاً خاماً إلى 112 سجلاً صالحاً</li><li>16 جدولاً محورياً و39 رسماً، و5 تصميمات للوحة، وتنقل بأزرار VBA</li><li>فلاتر للحالة والمحافظة تحدّث اللوحة كلها</li></ul>
+          </div>
+          <div class="cs-res"><h4>ما كشفته البيانات</h4><div class="cstats"><div class="cstat"><span>إجمالي المبيعات</span><b>1,145,308</b><small></small></div><div class="cstat"><span>الطلبات</span><b>112 طلباً</b><small>بعد استبعاد 14 سجلاً غير صالح</small></div><div class="cstat"><span>الالتزام بالموعد</span><b>61%</b><small>39% تأخر تسليمها</small></div><div class="cstat"><span>طرق الدفع</span><b>50% نقداً</b><small>42% دفع مقدم و8% تحويل بنكي</small></div></div>
+            <p class="cs-why"><b>لماذا يهم صاحب القرار:</b> صاحب المتجر اكتشف أن المشكلة الأكبر ليست في البيع بل في التسليم، وأن أغلب العملاء يدفعون نقداً أو مقدماً.</p><p class="cs-dec"><b>القرار بعد الكشف:</b> متابعة الطلبات المتأخرة أسبوعياً وإعادة ضبط مواعيد التسليم المعلنة للعملاء.</p>
+            <div class="cta-row"><a class="btn btn-gold sm" href="../live/sales.html">جرّب النسخة الحية ←</a></div></div>
+        </div>
+      </details>
+      <details class="case rv">
+        <summary><div class="cs-l"><span class="chip c-web">محطات وقود · Tableau</span><h3>التحليل المالي لمحطة وقود</h3></div>
+          <div class="cs-big"><b>82%</b><span>من مجمل الربح تستهلكه المصروفات</span></div><i class="cs-arr" aria-hidden="true">⌄</i></summary>
+        <div class="cs-body">
+          <div class="cs-media"><video src="../media/fuel.mp4" poster="../media/after_fuel.jpg" muted loop playsinline preload="none" aria-label="التحليل المالي لمحطة وقود"></video></div>
+          <div class="cs-text">
+            <h4>التحدي</h4><p>محطة تبيع 3 أنواع وقود. المبيعات تتجاوز 6 ملايين ريال، لكن صافي الربح لا يعكس هذا الحجم، ولا يُعرف أي صنف وأي مصروف هو السبب.</p>
+            <h4>ما بنيته</h4><ul class="ticks"><li>31 ورقة عمل في Tableau: لوحة عامة ولوحة لكل نوع وقود (91 و95 والديزل)</li><li>15 إجراء تفاعلي: الضغط على شهر أو صنف أو حساب يفلتر اللوحة كلها</li><li>الأرباح حسب العميل، وكمية الوقود الخارجة بدون بيع (العجز واستهلاكات المؤسسة)</li></ul>
+          </div>
+          <div class="cs-res"><h4>ما كشفته البيانات</h4><div class="cstats"><div class="cstat"><span>إجمالي المبيعات</span><b>6,240,394 ر.س</b><small>مقابل مشتريات 6,135,209</small></div><div class="cstat"><span>مجمل الربح</span><b>532,221 ر.س</b><small>هامش ضيق بطبيعة نشاط الوقود</small></div><div class="cstat"><span>المصروفات</span><b>437,955 ر.س</b><small>82% من مجمل الربح</small></div><div class="cstat"><span>صافي الربح</span><b>94,265 ر.س</b><small>1.5% فقط من المبيعات</small></div></div>
+            <p class="cs-why"><b>لماذا يهم صاحب القرار:</b> الإدارة عرفت أن المشكلة ليست في المبيعات بل في المصروفات، وأن كل ريال مصروف إضافي يأكل جزءاً كبيراً من ربح ضيق.</p><p class="cs-dec"><b>القرار بعد الكشف:</b> مراجعة المصروفات بنداً بنداً ووضع سقف شهري لكل بند، بدل التركيز على زيادة المبيعات.</p>
+            <div class="cta-row"><a class="btn btn-gold sm" href="../live/fuel.html">جرّب النسخة الحية ←</a></div></div>
+        </div>
+      </details>
+      <details class="case rv">
+        <summary><div class="cs-l"><span class="chip c-web">صناعة وتجارة · HTML تفاعلي</span><h3>قوائم الدخل لفرعي التغليف والبلاستيك</h3></div>
+          <div class="cs-big"><b>6×</b><span>مبيعات فرع البلاستيك مقابل ثلث هامش التغليف</span></div><i class="cs-arr" aria-hidden="true">⌄</i></summary>
+        <div class="cs-body">
+          <div class="cs-media"><video src="../media/pl.mp4" poster="../media/pl.jpg" muted loop playsinline preload="none" aria-label="قوائم الدخل لفرعي التغليف والبلاستيك"></video></div>
+          <div class="cs-text">
+            <h4>التحدي</h4><p>منشأة بفرعين صناعيين. كل فرع له حسابات منفصلة في النظام، والإدارة تحتاج قائمة دخل شهرية واضحة تقارن الفرعين بسرعة.</p>
+            <h4>ما بنيته</h4><ul class="ticks"><li>قائمة أرباح وخسائر تفاعلية لكل فرع، مرتبة محاسبياً من الإيرادات حتى صافي الربح</li><li>فلتر للأشهر، وتحليل للمصاريف حسب الفئة، وكشف حسابات مع بحث فوري</li><li>تصدير الكشف التفصيلي PDF</li></ul>
+          </div>
+          <div class="cs-res"><h4>ما كشفته البيانات</h4><div class="cstats"><div class="cstat"><span>مبيعات البلاستيك</span><b>3,520,472 ر.س</b><small>يناير–أبريل 2026</small></div><div class="cstat"><span>صافي هامش البلاستيك</span><b>4.93%</b><small>صافي ربح 167,580</small></div><div class="cstat"><span>مبيعات التغليف</span><b>570,727 ر.س</b><small>نفس الفترة</small></div><div class="cstat"><span>صافي هامش التغليف</span><b>15.72%</b><small>صافي ربح 88,154</small></div><div class="cstat"><span>مردودات البلاستيك</span><b>118,588 ر.س</b><small>3.4% من المبيعات</small></div></div>
+            <p class="cs-why"><b>لماذا يهم صاحب القرار:</b> الفرع الأكبر في المبيعات ليس الأعلى ربحية. التغليف يحقق ثلاثة أضعاف هامش البلاستيك، والمردودات تستحق مراجعة مستقلة.</p><p class="cs-dec"><b>القرار بعد الكشف:</b> مراجعة تسعير فرع البلاستيك وهامشه، وفحص المردودات بتقرير مستقل قبل أي توسع.</p>
+            <div class="cta-row"><a class="btn btn-gold sm" href="../live/factory.html">جرّب النسخة الحية ←</a></div></div>
+        </div>
+      </details>
+      <details class="case rv">
+        <summary><div class="cs-l"><span class="chip c-web">خدمات · Power BI</span><h3>أداء مركز اتصال</h3></div>
+          <div class="cs-big"><b>+786%</b><span>قفزة في المكالمات المتروكة خلال شهر واحد</span></div><i class="cs-arr" aria-hidden="true">⌄</i></summary>
+        <div class="cs-body">
+          <div class="cs-media"><video src="../media/callcenter.mp4" poster="../media/after_callcenter.jpg" muted loop playsinline preload="none" aria-label="أداء مركز اتصال"></video></div>
+          <div class="cs-text">
+            <h4>التحدي</h4><p>مركز اتصال يخدم عدة مشاريع. الإدارة تحتاج أن تعرف: هل نرد على المكالمات في الوقت المطلوب؟ وأي شهر أو موظف يحتاج تدخلاً؟</p>
+            <h4>ما بنيته</h4><ul class="ticks"><li>صفحتا «نظرة عامة» و«الأداء»، ونسخة داكنة لكل صفحة، وبطاقة تفاصيل تظهر عند المرور</li><li>فلاتر للمشروع والشهر والموظف</li><li>مقاييس الكفاءة: المُجاب عليها مقابل الواردة، وضمن الحد مقابل المُجاب عليها</li></ul>
+          </div>
+          <div class="cs-res"><h4>ما كشفته البيانات</h4><div class="cstats"><div class="cstat"><span>المكالمات المتوقعة</span><b>2.44 مليون</b><small></small></div><div class="cstat"><span>الواردة</span><b>1.74 مليون</b><small>71% من المتوقع</small></div><div class="cstat"><span>المُجاب عليها</span><b>1.72 مليون</b><small>92% منها ضمن الحد (1.59 مليون)</small></div><div class="cstat"><span>المتروكة في مارس</span><b>18,802</b><small>مقابل 2,122 في فبراير، ثم انخفضت 88.7% في أبريل</small></div></div>
+            <p class="cs-why"><b>لماذا يهم صاحب القرار:</b> اللوحة أظهرت شهراً استثنائياً في المكالمات المتروكة، فصار التركيز على السبب بدل متابعة أرقام عامة تبدو جيدة.</p><p class="cs-dec"><b>القرار بعد الكشف:</b> البحث في سبب الشهر الاستثنائي (الورديات والطاقم وقت الذروة)، وإضافة تنبيه عند تجاوز نسبة المكالمات المتروكة حداً محدداً.</p>
+            <div class="cta-row"><a class="btn btn-gold sm" href="../live/callcenter.html">جرّب النسخة الحية ←</a></div></div>
+        </div>
+      </details>
+      <details class="case rv">
+        <summary><div class="cs-l"><span class="chip c-web">مقاولات · HTML تفاعلي</span><h3>داشبورد المشروعات والموازنة للمقاولات</h3></div>
+          <div class="cs-big"><b>4</b><span>شركات في لوحة واحدة، لكل منها هويتها</span></div><i class="cs-arr" aria-hidden="true">⌄</i></summary>
+        <div class="cs-body">
+          <div class="cs-media"><video src="../media/contracting.mp4" poster="../media/contracting.jpg" muted loop playsinline preload="none" aria-label="داشبورد المشروعات والموازنة للمقاولات"></video></div>
+          <div class="cs-text">
+            <h4>التحدي</h4><p>مجموعة شركات مقاولات، لكل شركة عدة مشاريع بملفات إكسل منفصلة. الإدارة تحتاج رؤية كل مشروع والإجمالي، دون إرسال ملفات كثيرة.</p>
+            <h4>ما بنيته</h4><ul class="ticks"><li>رفع ملف إكسل واحد بعدة أوراق، فيقرأ كل مشروع ويبني إجمالياً لكل المشاريع تلقائياً</li><li>5 تبويبات: نظرة عامة، وتحليل المصاريف، ومقارنة الموازنة، وتقرير تفصيلي، وتحليل تنبؤي</li><li>نسخة مشاركة يختار فيها المدير التبويبات التي تظهر، وتصدير PDF</li></ul>
+          </div>
+          <div class="cs-res"><h4>ما كشفته البيانات</h4><div class="cstats"><div class="cstat"><span>الشركات</span><b>4 شركات</b><small>لكل شركة اسمها وشعارها وألوانها</small></div><div class="cstat"><span>التبويبات</span><b>5 تحليلات</b><small>منها توقع الأشهر القادمة</small></div><div class="cstat"><span>مصدر البيانات</span><b>ملف إكسل واحد</b><small>بدون إعادة بناء عند كل تحديث</small></div></div>
+            <p class="cs-why"><b>لماذا يهم صاحب القرار:</b> المدير يفتح ملفاً واحداً فيرى كل مشروع، ومدى استهلاك موازنته، وما المتوقع في الأشهر القادمة.</p><p class="cs-dec"><b>القرار بعد الكشف:</b> متابعة المشروعات الأقرب لاستهلاك موازنتها أولاً بأول، وتعديل التوقعات قبل حدوث التجاوز.</p>
+            <div class="cta-row"><a class="btn btn-gold sm" href="../live/contracting.html">جرّب النسخة الحية ←</a></div></div>
+        </div>
+      </details>
+      <details class="case rv">
+        <summary><div class="cs-l"><span class="chip c-web">كل القطاعات · أداة ويب</span><h3>محوّل الفواتير إلى إكسل</h3></div>
+          <div class="cs-big"><b>1,258</b><span>حساباً مدمجاً للبحث والترحيل الفوري</span></div><i class="cs-arr" aria-hidden="true">⌄</i></summary>
+        <div class="cs-body">
+          <div class="cs-media"><img src="../media/invoices.jpg" alt="محوّل الفواتير إلى إكسل" loading="lazy"></div>
+          <div class="cs-text">
+            <h4>التحدي</h4><p>فواتير الموردين تصل PDF بأشكال مختلفة، وبعضها مصوّر. إدخالها يدوياً بطيء، ويفتح الباب لتكرار فاتورة أو خطأ في رقم.</p>
+            <h4>ما بنيته</h4><ul class="ticks"><li>قراءة الفواتير النصية والمصوّرة</li><li>ترقيم المستندات تلقائياً من آخر رقم محفوظ، واستبعاد أي فاتورة مدخلة من قبل برقم فاتورة المورد</li><li>12 عموداً ثابتاً محفوظاً (الفرع، المخزن، مركز التكلفة…)، وتصدير Book.xls جاهز للاستيراد</li></ul>
+          </div>
+          <div class="cs-res"><h4>ما كشفته البيانات</h4><div class="cstats"><div class="cstat"><span>دليل الحسابات</span><b>1,258 حساباً</b><small>عملاء وموردون مع بحث ونسخ بضغطة</small></div><div class="cstat"><span>الأعمدة الثابتة</span><b>12 عموداً</b><small>لا تُكتب يدوياً مع كل فاتورة</small></div><div class="cstat"><span>التكرار</span><b>صفر</b><small>كل فاتورة تُعرف برقمها</small></div></div>
+            <p class="cs-why"><b>لماذا يهم صاحب القرار:</b> الإدخال اليدوي يتحول إلى رفع ملف وضغطة تصدير، مع ضمان عدم إدخال الفاتورة مرتين.</p><p class="cs-dec"><b>القرار بعد الكشف:</b> اعتماد رفع ملف الفواتير بدل الإدخال اليدوي، مع فحص التكرار برقم فاتورة المورد قبل الترحيل.</p>
+            <div class="cta-row"><a class="btn btn-gold sm" href="#tools">تفاصيل الأداة ←</a></div></div>
+        </div>
+      </details></div>
+  </div>
+</section>
+
+<section class="page" id="tools">
+  <div class="wrap">
+    <div class="head rv">
+      <small>أدوات بنيتها بنفسي</small>
+      <h2>لا أكتفي بالتحليل… أبني أدوات توفر وقت المحاسب</h2>
+    </div>
+    <div class="prod rv">
+      <div>
+        <span class="chip c-web">أداة ويب · فكرة وتنفيذ</span>
+        <h3>مُطابق | Mutabiq</h3>
+        <p>أداة لمطابقة كشوف الحسابات: ترفع ملفين ماليين، فتعرض لك المتطابق والمعلّق والفروقات.</p>
+        <ul class="ticks">
+          <li>مطابقة بنكية، وموردين، وعملاء، وفروع</li>
+          <li>مطابقة دقيقة (المبلغ والتاريخ) ومرنة بهامش أيام</li>
+          <li>الحالات غير المحسومة تُترك للمراجعة، بلا تخمين</li>
+          <li>يقرأ ملفات Excel وCSV وPDF</li>
+        </ul>
+      </div>
+      <div class="tool-vid"><video src="../media/mutabiq_demo.mp4" poster="../media/mutabiq_demo.jpg" controls muted playsinline preload="none" aria-label="فيديو طريقة استخدام: أداة مطابق"></video><span>▶ شاهد طريقة الاستخدام</span></div>
+    </div>
+    <div class="prod rv">
+      <div class="tool-vid"><video src="../media/invoices_demo.mp4" poster="../media/invoices_demo.jpg" controls muted playsinline preload="none" aria-label="فيديو طريقة استخدام: محوّل الفواتير إلى إكسل"></video><span>▶ شاهد طريقة الاستخدام</span></div>
+      <div>
+        <span class="chip c-web">نسخة مخصصة تعمل الآن · قيد التطوير</span>
+        <h3>محوّل الفواتير إلى إكسل</h3>
+        <p>ترفع فواتير الموردين بصيغة PDF، فيخرج لك ملف إكسل جاهز للاستيراد مباشرة على برنامجك المحاسبي. لا إدخال يدوي، ولا أخطاء نسخ.</p>
+        <ul class="ticks">
+          <li>يقرأ الفواتير النصية والمصوّرة</li>
+          <li>يرقّم المستندات تلقائياً، ويكمل من آخر رقم محفوظ</li>
+          <li>يستبعد أي فاتورة أُدخلت من قبل برقم فاتورة المورد</li>
+          <li>يطابق الإجماليات ويعرض البنود قبل التصدير</li>
+          <li>يحفظ الأعمدة الثابتة: الفرع، المخزن، الحساب، مركز التكلفة…</li>
+          <li>سجل كامل للفواتير المحوّلة، قابل للتصدير</li>
+        </ul>
+        <p style="margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(201,168,76,.10);border:1px solid rgba(201,168,76,.35);color:var(--gold-2);font-size:15px">النسخة الحالية مخصصة لشكل فواتير محدد، وأطوّرها لتقرأ كل أنواع وأشكال الفواتير. عندك فواتير بشكل مختلف؟ أرسل عينة.</p>
+      </div>
+    </div>
+    <div class="prod rv">
+      <div>
+        <span class="chip c-web">أداة ويب · تعمل بدون إنترنت</span>
+        <h3>صانع الإقرار الضريبي الشهري</h3>
+        <p>ترفع ملفات النظام المحاسبي، فيُجهَّز لك ملف Excel لإقرار ضريبة القيمة المضافة، منسّق ومطابق مع إقرار النظام.</p>
+        <ul class="ticks">
+          <li>يتعرّف على نوع كل ملف وكل ورقة تلقائياً</li>
+          <li>يفصل المبيعات الحكومية في البند 1-أ ويطابق أرقامها</li>
+          <li>ورقة ملخص ومطابقة: مكونات كل بند والفروقات وحالة المطابقة</li>
+          <li>أوراق تفاصيل مرتبطة بمعادلات، فيتحدّث الإقرار لو عدّلت أي حركة</li>
+          <li>الملفات لا تغادر جهازك</li>
+        </ul>
+        <div class="cta-row" style="margin-top:14px"><a class="btn btn-gold sm" href="../live/vat.html">افتح الأداة ←</a></div>
+      </div>
+      <div class="tool-vid"><video src="../media/vat_demo.mp4" poster="../media/vat_demo.jpg" controls muted playsinline preload="none" aria-label="فيديو طريقة استخدام: صانع الإقرار الضريبي الشهري"></video><span>▶ شاهد طريقة الاستخدام</span></div>
+    </div>
+    <div class="head rv" style="margin-top:40px"><small>أنظمة إدارة كاملة</small><h2>أنظمة بنيتها من الصفر</h2><p>واجهات تعمل في المتصفح وتتزامن مع Google Sheets. جرّب كل نظام ببيانات تجريبية.</p></div>
+    <div class="grid" style="margin-bottom:26px">
+      <article class="card rv"><div class="media"><video src="../media/office.mp4" poster="../media/office.jpg" autoplay muted loop playsinline aria-label="المكتب المالي الخاص"></video></div>
+        <div class="body"><span class="chip c-web">HTML + Google Sheets</span><h3>المكتب المالي الخاص</h3><p>مركز قيادة تنفيذي للأموال: الحسابات والسيولة، والالتزامات القادمة والمتأخرة، والتنبيهات الذكية، والتقارير التنفيذية، وخانة «اسأل بياناتك».</p>
+        <div class="cbtns"><a class="btn btn-gold sm" href="../live/office.html">جرّبه بنفسك ←</a><span class="live-note">بيانات تجريبية</span></div></div></article>
+      <article class="card rv"><div class="media"><video src="../media/legal.mp4" poster="../media/legal.jpg" autoplay muted loop playsinline aria-label="نظام إدارة مكتب المحاماة"></video></div>
+        <div class="body"><span class="chip c-web">HTML + Apps Script</span><h3>نظام إدارة مكتب محاماة</h3><p>القضايا والجلسات وتعارضاتها، والعملاء والمحامون، والمستندات المرتبطة بـ Drive، والمهام والإشعارات، وتقارير الأداء وجودة البيانات.</p>
+        <div class="cbtns"><a class="btn btn-gold sm" href="../live/legal.html">جرّبه بنفسك ←</a><span class="live-note">بيانات تجريبية</span></div></div></article>
+      <article class="card rv"><div class="media"><video src="../media/gold.mp4" poster="../media/gold.jpg" autoplay muted loop playsinline aria-label="محفظة الذهب الذكية"></video></div>
+        <div class="body"><span class="chip c-web">HTML + أسعار مباشرة</span><h3>محفظة الذهب الذكية</h3><p>تتبع مشتريات الذهب بكل عيار، بسعر لحظي من أكثر من مصدر، والربح والخسارة غير المحققة، والسيناريوهات، وفحص جودة البيانات.</p>
+        <div class="cbtns"><a class="btn btn-gold sm" href="../live/gold.html">جرّبه بنفسك ←</a><span class="live-note">بيانات وأسعار تجريبية</span></div></div></article>
+    </div>
+    <div class="mini">
+      <div class="box rv">
+        <span class="chip c-web">قيد التطوير</span>
+        <h3>قوائم | محرك القوائم المالية</h3>
+        <p>يحوّل ميزان المراجعة إلى قوائم مالية مصنفة ومدققة داخل المتصفح، دون أن تخرج البيانات من جهازك.</p>
+        <div class="flow"><span>رفع</span><span>تصنيف</span><span>حساب</span><span>تحقق متقاطع</span><span>مراجعة الاستثناءات</span><span>تصدير</span></div>
+      </div>
+      <div class="box rv">
+        <span class="chip c-web">HTML تفاعلي</span>
+        <h3>لوحات مالية من ميزان المراجعة</h3>
+        <p>لوحات عربية تفاعلية لعدة شركات في التجارة والمقاولات والخدمات، مع وحدة VBA لقائمة الدخل على Excel.</p>
+        <div class="flow"><span>نسخ تجريبية منها في صفحة «أعمالي» — بدون أي بيانات عملاء</span></div>
+      </div>
+    </div>
+    <div class="next"><a class="btn btn-ghost" href="#works">→ دراسات الحالة</a><a class="btn btn-gold" href="#skills">التالي: مهاراتي ←</a></div>
+  </div>
+</section>
+
+<section class="page" id="skills">
+  <div class="wrap">
+    <div class="head rv">
+      <small>مهاراتي</small>
+      <h2>محاسب يفهم البيانات… ومحلل يفهم المحاسبة</h2>
+    </div>
+    <div class="skills">
+      <div class="sk rv"><h3><i>∑</i>المحاسبة والتكاليف</h3><div class="tags"><span>التكاليف المعيارية والانحرافات</span><span>BOM وتكلفة الوحدة</span><span>تكاليف المشاريع</span><span>الموازنات وتحليل الانحراف</span><span>القوائم المالية</span><span>الزكاة وضريبة القيمة المضافة (ZATCA)</span><span>الاعتمادات وخطابات الضمان</span><span>الرقابة الداخلية</span></div></div>
+      <div class="sk rv"><h3><i>◧</i>تحليل البيانات</h3><div class="tags"><span>Excel متقدم</span><span>VBA</span><span>Power BI</span><span>Power Query</span><span>Tableau</span><span>SQL</span><span>Python</span><span>لوحات HTML تفاعلية</span><span>أتمتة التقارير</span></div></div>
+      <div class="sk rv"><h3><i>⚙</i>الأنظمة</h3><div class="tags"><span>Odoo</span><span>ERPNext</span><span>دفترة</span><span>قيود</span><span>NewPoint ERP</span><span>تقييم وتدقيق أنظمة ERP</span></div></div>
+    </div>
+    <div class="next"><a class="btn btn-ghost" href="#tools">→ أدوات بنيتها</a><a class="btn btn-gold" href="#services">التالي: خدماتي ←</a></div>
+  </div>
+</section>
+
+<section class="page" id="services">
+  <div class="wrap">
+    <div class="head rv">
+      <small>خدماتي</small>
+      <h2>اختر ما يناسبك</h2>
+      <p>أرسل تفاصيل مشروعك، وأرد عليك بعرض سعر واضح خلال 24 ساعة.</p>
+    </div>
+    <div class="quiz rv" id="quiz">
+      <div class="qhead"><b>لا تعرف ماذا تحتاج؟</b><span>3 أسئلة وأرشّح لك الباقة المناسبة</span></div>
+      <div class="qstep on" data-q="0"><p>ما قطاع شركتك؟</p><div class="qopts"><button data-v="contracting">مقاولات</button><button data-v="fuel">محطات وقود</button><button data-v="retail">تجارة وتجزئة</button><button data-v="factory">مصنع</button><button data-v="services">خدمات</button></div></div>
+      <div class="qstep" data-q="1"><p>ما أكثر ما يزعجك الآن؟</p><div class="qopts"><button data-v="blind">لا أعرف أين يذهب المال</button><button data-v="late">التقارير تتأخر وتأخذ وقتاً</button><button data-v="mess">البيانات مبعثرة في ملفات كثيرة</button></div></div>
+      <div class="qstep" data-q="2"><p>كم مرة تحتاج الأرقام؟</p><div class="qopts"><button data-v="once">مرة لاتخاذ قرار</button><button data-v="monthly">كل شهر</button><button data-v="live">أريد متابعتها باستمرار</button></div></div>
+      <div class="qres" id="qres"></div>
+    </div>
+    <div class="svc">
+      <div class="pk rv"><span class="when">يُسلَّم خلال 7 أيام عمل</span><h3>مراجعة تكاليف لمرة واحدة</h3><ul><li>مراجعة آخر 3 إلى 6 أشهر</li><li>الفعلي مقابل الميزانية أو المعيار</li><li>أعلى مصادر الهدر والتجاوز</li><li>تقرير أولويات واجتماع لعرض النتائج</li></ul><div class="price">اطلب عرض سعر خلال 24 ساعة</div></div>
+      <div class="pk hot rv"><span class="when">يُسلَّم خلال 10 إلى 14 يوم عمل</span><h3>لوحة مؤشرات مخصصة</h3><ul><li>تنظيف وتوحيد بياناتك الحالية</li><li>مؤشرات مصممة لقطاعك</li><li>على Excel أو Power BI أو Tableau أو HTML</li><li>تتحدث بإضافة بيانات الشهر، مع تدريب</li></ul><div class="price">اطلب عرض سعر خلال 24 ساعة</div></div>
+      <div class="pk rv"><span class="when">شهرياً · 3 أيام عمل من استلام البيانات</span><h3>تقرير التكلفة الشهري</h3><ul><li>ملخص تنفيذي في صفحة</li><li>أهم 5 مؤشرات وحالتها</li><li>الانحرافات وأسبابها</li><li>3 توصيات قابلة للتنفيذ</li></ul><div class="price">اطلب عرض سعر خلال 24 ساعة</div></div>
+    </div>
+    <div class="head rv" style="margin:64px auto 0"><small>كيف نعمل معاً</small><h2>4 خطوات من الملف المبعثر إلى القرار</h2></div>
+    <div class="proc rv">
+      <div><b>ترسل عينة وسؤالاً</b><span>عبر واتساب أو البريد، ويمكن أن تكون الأسماء مخفية.</span></div>
+      <div><b>أرد خلال 24 ساعة</b><span>بفهمي للمشكلة، ونطاق العمل، والمدة، وعرض سعر واضح.</span></div>
+      <div><b>أبني التحليل أو اللوحة</b><span>وأراجع معك النتائج في اجتماع قصير قبل التسليم.</span></div>
+      <div><b>تستلم وتبدأ القرار</b><span>الملفات مع شرح طريقة التحديث، وأبقى متاحاً لأسئلتك بعد التسليم.</span></div>
+    </div>
+    <div class="head rv" style="margin:64px auto 0"><small>أسئلة شائعة</small><h2>قبل أن ترسل لي</h2></div>
+    <div class="faq rv">
+      <details><summary>هل بياناتي في أمان؟</summary><p>نعم. لا أشارك بياناتك مع أي طرف، وأستخدمها للتحليل المطلوب فقط، وأوقّع اتفاقية عدم إفصاح (NDA) عند الطلب. ويمكنك إرسال عينة بأسماء مخفية.</p></details>
+      <details><summary>بياناتي غير منظمة، هل يمكن البدء؟</summary><p>نعم. معظم المشاريع تبدأ بملفات إكسل مبعثرة أو تصدير من النظام المحاسبي، وتنظيف البيانات وتوحيدها جزء من العمل.</p></details>
+      <details><summary>على أي برنامج أستلم اللوحة؟</summary><p>Excel أو Power BI أو Tableau أو صفحة HTML تفتح في أي متصفح، حسب ما يناسب فريقك، وتتحدث بإضافة بيانات الشهر.</p></details>
+      <details><summary>نظامنا المحاسبي مختلف، هل هذه مشكلة؟</summary><p>لا. أعمل على 5 أنظمة ERP، وأستطيع البدء من أي تصدير Excel أو CSV من نظامك.</p></details>
+      <details><summary>كم يستغرق التنفيذ؟</summary><p>مراجعة التكاليف خلال 7 أيام عمل، واللوحة المخصصة خلال 10 إلى 14 يوم عمل، والتقرير الشهري خلال 3 أيام عمل من استلام البيانات.</p></details>
+      <details><summary>كم التكلفة؟</summary><p>تعتمد على حجم البيانات والنطاق. أرسل التفاصيل وأرد بعرض سعر واضح خلال 24 ساعة. والتحليل الأول لسؤال واحد مجاني ودون أي التزام.</p></details>
+      <details><summary>هل تعمل مع شركات خارج المملكة؟</summary><p>نعم. العمل كله يمكن أن يتم عن بُعد عبر واتساب والبريد واجتماعات الفيديو.</p></details>
+    </div>
+    <div class="next"><a class="btn btn-ghost" href="#skills">→ مهاراتي</a><a class="btn btn-gold" href="#contact">اطلب التحليل المجاني ←</a></div>
+  </div>
+</section>
+
+<section class="page" id="contact">
+  <div class="wrap">
+    <div class="final rv">
+      <img class="avatar" src="../media/me.jpg" alt="صورة إسلام زيدان">
+      <h2>جرّبني على سؤال واحد… مجاناً</h2>
+      <p>أرسل عينة من بياناتك ومعها سؤال يشغلك، مثل: «أي فرع يربح فعلاً؟» أو «أين تذهب تكلفة المشروع؟». أرد عليك بتحليل واضح دون أي التزام، وبياناتك تبقى سرية.</p>
+      <div class="trust"><span>🎓 بكالوريوس تجارة — محاسبة</span><span>📊 دبلوم تحليل البيانات</span><span>🏅 MOS Master</span><span>🇸🇦 خبرة <bdi>+13</bdi> سنة · منها داخل المملكة</span><span>📞 <bdi>+966 53 521 2052</bdi></span></div>
+      <p class="secret">🔒 <b>بياناتك سرية:</b> لا أشاركها مع أي طرف، وأستخدمها للتحليل المطلوب فقط، وأوقّع اتفاقية عدم إفصاح (NDA) عند الطلب. ويمكنك إرسال عينة بأسماء مخفية.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://wa.me/966535212052" target="_blank" rel="noopener">راسلني على واتساب</a>
+        <a class="btn btn-ghost cal-btn" href="https://cal.com/islamzidan/30min" target="_blank" rel="noopener">📅 مكالمة لمراجعة أرقامك · 30 دقيقة</a><a class="btn btn-ghost" href="https://www.linkedin.com/in/islam-mohamed-zidan" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <form class="reqf" id="reqf" onsubmit="return false">
+        <label>الاسم<input id="fN" autocomplete="name" placeholder="اسمك"></label>
+        <label>الشركة<input id="fC" autocomplete="organization" placeholder="اسم الشركة (اختياري)"></label>
+        <label>القطاع<select id="fS"><option>مقاولات</option><option>محطات وقود</option><option>تجارة وتجزئة</option><option>صناعة</option><option>خدمات</option><option>أخرى</option></select></label>
+        <label>الخدمة<select id="fP"><option>تحليل مجاني لسؤال واحد</option><option>مراجعة تكاليف لمرة واحدة</option><option>لوحة مؤشرات مخصصة</option><option>تقرير التكلفة الشهري</option><option>طلب عرض سعر</option></select></label>
+        <label class="full">سؤالك أو ما تحتاجه<textarea id="fQ" placeholder="مثال: أي فرع عندي يربح فعلاً؟"></textarea></label>
+        <div class="full cta-row" style="justify-content:center"><a class="btn btn-gold" id="fWa" href="https://wa.me/966535212052" target="_blank" rel="noopener">أرسل عبر واتساب</a><a class="btn btn-ghost" id="fMail" href="mailto:islamzidan92@gmail.com">أرسل عبر البريد</a></div>
+        <p class="full" style="text-align:center;font-size:14px;margin:0">أو راسلني مباشرة: islamzidan92@gmail.com · <a class="ltr" href="tel:+966535212052">+966 53 521 2052</a></p>
+      </form>
+    </div>
+    <div class="next"><a class="btn btn-ghost" href="#home">→ الرئيسية</a><a class="btn btn-ghost" href="#services">خدماتي</a></div>
+  </div>
+</section>
+
+<footer>إسلام زيدان · رئيس حسابات · مدير محاسبة التكاليف · محلل مالي · المملكة العربية السعودية<br><span id="ind" style="font-size:13px">القطاعات: <a href="../" style="color:var(--gold-2)">الكل</a> · <a href="../fuel/" style="color:var(--gold-2)">محطات الوقود</a> · <a href="../contracting/" style="color:var(--gold-2)">المقاولات</a> · <a href="../manufacturing/" style="color:var(--gold-2)">المصانع</a> · <b>التجزئة والتجارة</b></span><br>
+<span style="font-size:12.5px">نماذج «قبل» عينات توضيحية لشكل البيانات الخام · لقطات «بعد» من أعمالي</span></footer>
+<div class="mbar" id="mbar"><a class="m1" href="#contact">اطلب تحليلاً مجانياً ←</a><a class="m2" href="https://wa.me/966535212052" target="_blank" rel="noopener" aria-label="راسلني على واتساب"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg></a></div>
+<div class="xm" id="xm" role="dialog" aria-modal="true" aria-labelledby="xmT"><div class="xm-b"><button class="xm-x" type="button" aria-label="إغلاق">×</button><h3 id="xmT">قبل أن تغادر…</h3><p>افحص أرقام شركتك في 60 ثانية، واعرف أين يمكن أن يتسرب المال. مجاناً ودون تسجيل.</p><div class="cta-row"><a class="btn btn-gold" href="#hc" data-hc="1">ابدأ الفحص ←</a><a class="btn btn-ghost" href="#contact">اطلب تحليلاً مجانياً</a></div></div></div>
+
+
+<script>
+(function(){
+  var clips=[
+    ['../media/pbi_alerts.mp4','Power BI · مجمع محطة وهايبر ماركت'],
+    ['../media/contracting.mp4','HTML · داشبورد المشروعات والموازنة'],
+    ['../media/fuel.mp4','Tableau · تحليل مالي لمحطة وقود'],
+    ['../media/callcenter.mp4','Power BI · أداء مركز اتصال'],
+    ['../media/sales.mp4','Excel · لوحة مبيعات تفاعلية'],
+    ['../media/sales2.mp4','Excel · تصميم ثانٍ للمبيعات']
+  ];
+  var v=document.getElementById('heroVid'),tag=document.getElementById('heroTag'),dots=document.getElementById('dots'),i=0,t;
+  clips.forEach(function(c,k){var b=document.createElement('button');b.setAttribute('aria-label','عرض '+c[1]);b.onclick=function(){go(k)};dots.appendChild(b)});
+  var posters=['../media/pbi_alerts.jpg','../media/contracting.jpg','../media/after_fuel.jpg','../media/after_callcenter.jpg','../media/after_sales1.jpg','../media/after_sales1.jpg'];
+  function go(k){i=k;v.poster=posters[k];v.src=clips[k][0];tag.textContent=clips[k][1];v.play&&v.play().catch(function(){});
+    [].forEach.call(dots.children,function(d,n){d.className=n===k?'on':''});clearTimeout(t);t=setTimeout(function(){go((i+1)%clips.length)},9000)}
+  go(0);
+
+  var BA={"complex": {"t": "مجمع محطة وماركت", "tool": "Power BI", "b": "حركة الأصناف والمشتريات: من البرنامج وإدخال يدوي", "ch": ["نفس الصنف بأكثر من اسم ← صنف واحد بكود", "كميات بالحبة والكرتون ← وحدة قياس واحدة", "ملاحظات يدوية مثل «رصيد سالب؟» ← تنبيهات تلقائية بالسبب والمقترح"], "live": "../live/complex.html", "bi": "../media/ba/before_complex.jpg", "ai": "../media/ba/after_complex.jpg"}, "contracting": {"t": "المقاولات", "tool": "HTML", "b": "شيت تكاليف المشاريع كما يصل من الموقع", "ch": ["20 اسماً لخمسة مشاريع ← كود ثابت لكل مشروع", "مبالغ نصية (ألف، SAR، ر.س) ← أرقام قابلة للجمع", "لا أحد يعرف أين التجاوز ← تكلفة متوقعة عند الإكمال لكل مشروع"], "live": "../live/contracting.html", "bi": "../media/ba/before_contracting.jpg", "ai": "../media/ba/after_contracting.jpg"}, "fuel": {"t": "محطة وقود", "tool": "Tableau", "b": "مشتريات ومبيعات ومصاريف في شيت واحد", "ch": ["91 / أخضر / بنزين91 ← صنف واحد", "لتر ومتر مكعب ← لتر", "مصروفات مخلوطة بالحركة ← ربح كل صنف بعد المصروفات"], "live": "../live/fuel.html", "bi": "../media/ba/before_fuel.jpg", "ai": "../media/ba/after_fuel.jpg"}, "pl": {"t": "قائمة الدخل", "tool": "HTML", "b": "تصدير حركة الحسابات من النظام", "ch": ["أسماء حسابات مكررة ← قائمة دخل مرتبة محاسبياً", "تواريخ بثلاث صيغ ← أشهر قابلة للفلترة", "أرقام بلا هوامش ← مجمل وصافي الربح والهوامش شهرياً"], "live": "../live/factory.html", "bi": "../media/ba/before_pl.jpg", "ai": "../media/ba/after_pl.jpg"}, "callcenter": {"t": "مركز اتصال", "tool": "Power BI", "b": "تصدير النظام مع إدخال يدوي", "ch": ["تواريخ بأربع صيغ وصفوف مكررة ← بيانات نظيفة", "قيم N/A ناقصة ← معالجة موثقة", "أرقام خام ← كفاءة وزمن رد لكل موظف"], "live": "../live/callcenter.html", "bi": "../media/ba/before_callcenter.jpg", "ai": "../media/ba/after_callcenter.jpg"}, "sales": {"t": "المبيعات", "tool": "Excel", "b": "شيت طلبات يكتب فيه كل الموظفين", "ch": ["المنتج بثلاثة أسماء ← اسم واحد", "أسعار بعملات وصيغ مختلفة ← رقم واحد", "حالات «اتسلم/تم/مرتجع؟» ← حالة موحدة وفلتر"], "live": "../live/sales.html", "bi": "../media/ba/before_sales.jpg", "ai": "../media/ba/after_sales.jpg"}, "inv": {"t": "محوّل الفواتير", "tool": "أداة", "b": "فواتير موردين PDF بأشكال مختلفة، بعضها مصوّر", "ch": ["إدخال يدوي سطراً بسطر ← ملف Excel جاهز للاستيراد", "خطر تكرار الفاتورة ← استبعاد تلقائي برقم فاتورة المورد", "ترقيم يدوي ← تسلسل مستندات يكمل من آخر رقم"], "live": null, "bi": "../media/ba/inv_before.jpg", "ai": "../media/ba/inv_after.jpg"}}, order=["complex", "contracting", "fuel", "pl", "callcenter", "sales", "inv"];
+  var cmp=document.getElementById('cmp'),rng=document.getElementById('rng'),tabs=document.getElementById('baTabs'),steps=[].slice.call(document.querySelectorAll('#steps span')),timers=[];
+  function setPos(v){cmp.style.setProperty('--pos',v+'%');rng.value=v}
+  function clearT(){timers.forEach(clearTimeout);timers=[]}
+  function lightSteps(n){steps.forEach(function(s,i){s.classList.toggle('on',i<n)})}
+  function play(){clearT();cmp.classList.remove('anim');setPos(0);lightSteps(1);
+    [].forEach.call(document.querySelectorAll('#baChanges li'),function(li){li.classList.remove('in')});
+    timers.push(setTimeout(function(){cmp.classList.add('anim');setPos(100)},350));
+    timers.push(setTimeout(function(){lightSteps(2)},900));timers.push(setTimeout(function(){lightSteps(3)},1800));
+    timers.push(setTimeout(function(){lightSteps(4);cmp.classList.remove('anim')},3000));
+    [].forEach.call(document.querySelectorAll('#baChanges li'),function(li,i){timers.push(setTimeout(function(){li.classList.add('in')},900+i*650))});}
+  function show(k,auto){var d=BA[k];
+    [].forEach.call(tabs.children,function(b){b.classList.toggle('on',b.dataset.k===k)});
+    document.getElementById('bImg').src=d.bi;document.getElementById('aImg').src=d.ai;
+    document.getElementById('baTool').textContent=d.tool;document.getElementById('baTitle').textContent=d.t;
+    document.getElementById('baBefore').textContent='قبل: '+d.b;
+    document.getElementById('baChanges').innerHTML=d.ch.map(function(c){var p=c.split(' ← ');return '<li>'+p[0]+' ← <b>'+p[1]+'</b></li>'}).join('');
+    var lv=document.getElementById('baLive');if(d.live){lv.style.display='';lv.href=d.live}else{lv.style.display='none'}
+    if(auto)play();else{clearT();setPos(50);lightSteps(4);[].forEach.call(document.querySelectorAll('#baChanges li'),function(li){li.classList.add('in')})}}
+  order.forEach(function(k){var b=document.createElement('button');b.dataset.k=k;b.setAttribute('role','tab');b.innerHTML=BA[k].t+'<small>'+BA[k].tool+'</small>';b.onclick=function(){show(k,true)};tabs.appendChild(b)});
+  rng.addEventListener('input',function(){clearT();cmp.classList.remove('anim');cmp.style.setProperty('--pos',rng.value+'%');lightSteps(4)});
+  document.getElementById('play').onclick=play;
+  show(order[0],false);
+  window.__baEnter=function(){play()};
+
+  // counters
+  function countUp(){[].forEach.call(document.querySelectorAll('[data-count]'),function(el){var t=+el.dataset.count,p=el.dataset.pre||'',st=null;function f(ts){if(!st)st=ts;var k=Math.min((ts-st)/1100,1);el.textContent=p+Math.round(t*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
+  countUp();
+  // rotating phrase
+  var ph=['أين يضيع المال','أي مشروع يتجاوز ميزانيته','أي فرع يربح فعلاً','أي صنف يبيع بخسارة'],pi=0,rot=document.getElementById('rot');
+  setInterval(function(){rot.classList.add('out');setTimeout(function(){pi=(pi+1)%ph.length;rot.textContent=ph[pi];rot.classList.remove('out')},350)},2800);
+  // spotlight
+  [].forEach.call(document.querySelectorAll('.card'),function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+  // sector filter
+  [].forEach.call(document.querySelectorAll('#secF button'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('#secF button'),function(x){x.classList.toggle('on',x===b)});var f=b.dataset.f;[].forEach.call(document.querySelectorAll('#works .card[data-sec]'),function(c){c.classList.toggle('hide',f!=='all'&&c.dataset.sec.split(' ').indexOf(f)<0)})}});
+  // quiz
+  var ans=[],demos={contracting:['../live/contracting.html','داشبورد المقاولات'],fuel:['../live/fuel.html','لوحة محطة الوقود'],retail:['../live/complex.html','نظام المحطة والماركت'],factory:['../live/factory.html','لوحة الفروع الصناعية'],services:['../live/callcenter.html','لوحة مركز الاتصال']};
+  [].forEach.call(document.querySelectorAll('.qstep'),function(st,qi){[].forEach.call(st.querySelectorAll('button'),function(b){b.onclick=function(){ans[qi]=b.dataset.v;st.classList.remove('on');var nx=document.querySelector('.qstep[data-q="'+(qi+1)+'"]');if(nx)nx.classList.add('on');else result()}})});
+  function result(){var pk,why;
+    if(ans[2]==='once'){pk='مراجعة تكاليف لمرة واحدة';why='تحتاج صورة واضحة سريعة لتتخذ قراراً، دون التزام شهري.'}
+    else if(ans[2]==='live'||ans[1]==='mess'){pk='لوحة مؤشرات مخصصة';why='بياناتك تحتاج أن تُجمع وتُوحَّد مرة واحدة، ثم تتابعها بنفسك كل يوم.'}
+    else{pk='تقرير التكلفة الشهري';why='تحتاج تقريراً ثابتاً كل شهر يقول ما حدث ولماذا وماذا تفعل.'}
+    var d=demos[ans[0]]||demos.retail,q=document.getElementById('qres');
+    q.innerHTML='<h3>أرشّح لك: '+pk+'</h3><p>'+why+' جرّب أقرب نموذج لقطاعك: '+d[1]+'.</p><div class="cta-row"><a class="btn btn-gold" href="'+d[0]+'">افتح النموذج ←</a><a class="btn btn-ghost" href="https://wa.me/966535212052?text='+encodeURIComponent('مرحباً، أهتم بباقة: '+pk)+'" target="_blank" rel="noopener">اطلبها على واتساب</a><button class="btn btn-ghost" id="qagain" type="button">أعد الاختبار</button></div>';
+    q.classList.add('on');document.getElementById('qagain').onclick=function(){ans=[];q.classList.remove('on');document.querySelector('.qstep[data-q="0"]').classList.add('on')}}
+
+  [].forEach.call(document.querySelectorAll('details.case'),function(d){d.addEventListener('toggle',function(){var v=d.querySelector('video');if(v){if(d.open){v.play&&v.play().catch(function(){})}else{v.pause&&v.pause()}}
+    if(d.open){[].forEach.call(document.querySelectorAll('details.case'),function(o){if(o!==d&&o.open)o.open=false})}})});
+
+  function fmsg(){var g=function(i){return (document.getElementById(i)||{}).value||''};return 'مرحباً أستاذ إسلام،\nالاسم: '+g('fN')+'\nالشركة: '+g('fC')+'\nالقطاع: '+g('fS')+'\nالخدمة: '+g('fP')+'\nالتفاصيل: '+g('fQ')}
+  function fupd(){var m=fmsg();var w=document.getElementById('fWa'),e=document.getElementById('fMail');if(w)w.href='https://wa.me/966535212052?text='+encodeURIComponent(m);if(e)e.href='mailto:islamzidan92@gmail.com?subject='+encodeURIComponent('طلب خدمة: '+(document.getElementById('fP')||{}).value)+'&body='+encodeURIComponent(m)}
+  ['fN','fC','fS','fP','fQ'].forEach(function(i){var el=document.getElementById(i);if(el){el.addEventListener('input',fupd);el.addEventListener('change',fupd)}});fupd();
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  var SECN={contracting:'المقاولات',fuel:'محطات الوقود',factory:'المصانع',retail:'التجارة والتجزئة',services:'الخدمات'};function route(){var id=(location.hash||'#home').slice(1);var sec=null;try{id=decodeURIComponent(id)}catch(e){}if(/^sec[-=]/.test(id)){sec=id.slice(4);id='works'}document.body.className=document.body.className.replace(/\bpg-\S+/g,'')+' pg-'+id;var p=document.getElementById(id);
+    if(!p||!p.classList.contains('page')){id='home';p=document.getElementById('home')}
+    pages.forEach(function(x){x.classList.toggle('on',x===p);
+      [].forEach.call(x.querySelectorAll('video'),function(vd){if(x===p){vd.play&&vd.play().catch(function(){})}else{vd.pause&&vd.pause()}})});
+    [].forEach.call(document.querySelectorAll('#links a'),function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+id)});
+    [].forEach.call(p.querySelectorAll('.rv'),function(el){setTimeout(function(){el.classList.add('in')},60)});
+    window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},0);if(id==='ba'&&window.__baEnter)setTimeout(window.__baEnter,500);if(id==='home'&&typeof countUp==='function')countUp();var sb=document.getElementById('secB');if(sec&&SECN[sec]){var fb=document.querySelector('#secF button[data-f="'+sec+'"]');if(fb)fb.click();if(sb){sb.hidden=false;sb.textContent='مختار لك: أعمالي في قطاع '+SECN[sec]+' — ويمكنك رؤية البقية من «الكل».'}}else if(sb){sb.hidden=true}}
+  window.addEventListener('hashchange',route);route();
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    [].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
+  } else {[].forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.add('in')})}
+})();
+</script>
+<a class="wa" href="https://wa.me/966535212052" target="_blank" rel="noopener" aria-label="راسلني على واتساب"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg>واتساب</a>
+<script>
+(function(){
+  function go(e){if(e)e.preventDefault();var x=document.getElementById('xm');if(x)x.classList.remove('on');var to=function(){var h=document.getElementById('hc');if(h)h.scrollIntoView({behavior:'smooth',block:'start'})};if((location.hash||'#home')!=='#home'){location.hash='#home';setTimeout(to,250)}else to()}
+  var g=document.getElementById('hcGo');if(g)g.addEventListener('click',go);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-hc]'),function(a){a.addEventListener('click',go)});
+  var G=[['ربحية كل فرع أو مشروع غير واضحة','قد يكون فرع أو مشروع يأكل ربح الباقين دون أن تلاحظ. الحل: قائمة أرباح وخسائر لكل فرع.','#sec-retail','شاهد مثالاً'],
+         ['التقارير تتأخر','القرار المتأخر أغلى من الخطأ. الحل: تقرير شهري جاهز خلال 3 أيام عمل من استلام البيانات.','#services','تقرير التكلفة الشهري'],
+         ['المخزون لا يطابق الواقع','فرق المخزون مال ضائع لا يظهر في الأرباح. في إحدى الحالات كشفت مخزوناً سالباً بقيمة 50,212 ر.س.','#cases','دراسة الحالة'],
+         ['لا مقارنة بين الفعلي والموازنة','التجاوز يُكتشف بعد فوات الأوان. الحل: لوحة الفعلي مقابل الموازنة مع تنبيه بالانحراف.','#sec-contracting','شاهد مثالاً'],
+         ['المؤشرات مبعثرة في ملفات','وقت فريقك يضيع في التجميع بدل التحليل. الحل: لوحة مؤشرات واحدة تتحدث كل شهر.','#works','شاهد اللوحات'],
+         ['الإقرار الضريبي يحتاج تعديلات يدوية','التعديل اليدوي يعني مخاطر غرامات. الحل: أداة تجهّز الإقرار من بيانات النظام.','#tools','صانع الإقرار الضريبي']];
+  var Q=document.getElementById('hcQ');if(!Q)return;var items=Q.querySelectorAll('.hc-i'),A=[];
+  Array.prototype.forEach.call(items,function(it,i){Array.prototype.forEach.call(it.querySelectorAll('button'),function(b){b.addEventListener('click',function(){Array.prototype.forEach.call(it.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});A[i]=+b.getAttribute('data-v');upd()})})});
+  function upd(){var n=0,sum=0;for(var i=0;i<items.length;i++)if(A[i]!=null){n++;sum+=A[i]}document.getElementById('hcBar').style.width=(n/items.length*100)+'%';if(n<items.length)return;
+    var pct=Math.round(sum/(items.length*2)*100),t,d;
+    if(pct>=80){t='أرقامك في وضع جيد';d='الأساس سليم. الخطوة التالية تحويل أرقامك إلى ميزة تنافسية بلوحة تتنبأ قبل أن تحدث المشكلة.'}
+    else if(pct>=50){t='يوجد تسرب محتمل في نقاط محددة';d='أرقامك تعمل، لكن بها نقاط عمياء قد يتسرب منها المال. ابدأ بأول نقطة في القائمة.'}
+    else{t='أرقامك لا ترى المال وهو يضيع';d='القرارات الآن تُبنى على تقدير أكثر من الأرقام. تحليل واحد سريع يمكن أن يكشف أكبر مصدر للتسرب.'}
+    var gl=[],gt=[];for(var j=0;j<items.length;j++)if(A[j]<2){gl.push('<li'+(A[j]===1?' class="u"':'')+'><b>'+G[j][0]+'</b>'+G[j][1]+' <a href="'+G[j][2]+'">'+G[j][3]+' ←</a></li>');gt.push('- '+G[j][0])}
+    var msg='مرحباً أستاذ إسلام، عملت فحص الأرقام في موقعك.\nالنتيجة: '+pct+'%'+(gt.length?'\nنقاط الضعف:\n'+gt.join('\n'):'')+'\nأريد تحليلاً مجانياً.';
+    var r=document.getElementById('hcR');r.innerHTML='<div class="hc-score"><b>'+pct+'%</b><div><h3>'+t+'</h3><p>'+d+'</p></div></div>'+(gl.length?'<ul class="hc-gaps">'+gl.join('')+'</ul>':'')+
+      '<div class="cta-row" style="margin-top:18px"><a class="btn btn-gold" target="_blank" rel="noopener" href="https://wa.me/966535212052?text='+encodeURIComponent(msg)+'">أرسل النتيجة واحصل على تحليل مجاني ←</a><a class="btn btn-ghost" href="#contact" id="hcF">أكمل الطلب في النموذج</a></div>';
+    r.classList.add('on');var f=document.getElementById('hcF');if(f)f.addEventListener('click',function(){var q=document.getElementById('fQ');if(q){q.value='نتيجة فحص الأرقام: '+pct+'%'+(gt.length?'\n'+gt.join('\n'):'');q.dispatchEvent(new Event('input'))}});
+    setTimeout(function(){r.scrollIntoView({behavior:'smooth',block:'nearest'})},60)}
+})();
+</script>
+<script>
+(function(){
+  var x=document.getElementById('xm');if(!x)return;var t0=Date.now(),k='xm_seen';
+  function seen(){try{return sessionStorage.getItem(k)}catch(e){return 0}}
+  function close(){x.classList.remove('on')}
+  x.addEventListener('click',function(e){if(e.target===x||e.target.closest('.xm-x')||e.target.closest('a'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  if(!(window.matchMedia&&matchMedia('(pointer:fine)').matches))return;
+  document.addEventListener('mouseout',function(e){if(e.relatedTarget||e.clientY>8||seen()||Date.now()-t0<12000||/pg-contact/.test(document.body.className))return;try{sessionStorage.setItem(k,1)}catch(err){}x.classList.add('on')});
+})();
+</script>
+<script>[].forEach.call(document.querySelectorAll('.lang-sw'),function(a){a.onclick=function(e){e.preventDefault();location.href=a.dataset.to+location.hash}});</script>
+<script>/*iz-count-v1*/(function(){if(!/(^|\.)islamzidan\.com$/.test(location.hostname))return;var U="https://docs.google.com/forms/d/e/1FAIpQLSffmkKkkLUwS8DHRgZ1iZ-Kuo5YNYjG2iu9g08En8i8Z0KoHw/formResponse";function s(t){try{var b=new URLSearchParams();b.append("entry.1227711280",t);b.append("entry.1003896826",location.pathname+location.hash);if(!(navigator.sendBeacon&&navigator.sendBeacon(U,b)))fetch(U,{method:"POST",mode:"no-cors",body:b,keepalive:true})}catch(e){}}document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href")||"",t="";if(/wa\.me|whatsapp/i.test(h))t="واتساب";else if(/^mailto:/i.test(h))t="إيميل";else if(/cv\/[^?#]*\.pdf/i.test(h))t="تحميل السيرة";else if(/case_study[^?#]*\.pdf/i.test(h))t="تحميل الدراسة";else if(/cal\.com|calendly/i.test(h))t="حجز مكالمة";else if(/linkedin\.com/i.test(h))t="لينكدإن";else if(/live\/[a-z]+\.html/i.test(h))t="فتح داشبورد "+h.replace(/.*live\/|\.html.*/g,"");if(t)s(t)},true);document.addEventListener("submit",function(e){var f=e.target;s("نموذج "+((f&&(f.id||f.getAttribute("name")))||"form"))},true);})();</script>
+<script>window.addEventListener("load",function(){try{var b=document.querySelector('#secF button[data-f="retail"]');if(b)b.click()}catch(e){}});</script>
+</body>
+</html>

@@ -827,7 +827,7 @@ body.pg-contact .wa{display:none}
       <p class="secret">🔒 <b>بياناتك سرية:</b> لا أشاركها مع أي طرف، وأستخدمها للتحليل المطلوب فقط، وأوقّع اتفاقية عدم إفصاح (NDA) عند الطلب. ويمكنك إرسال عينة بأسماء مخفية.</p>
       <div class="cta-row">
         <a class="btn btn-gold" href="https://wa.me/966535212052" target="_blank" rel="noopener">راسلني على واتساب</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/islam-mohamed-zidan" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost cal-btn" href="https://cal.com/islamzidan/30min" target="_blank" rel="noopener">📅 مكالمة لمراجعة أرقامك · 30 دقيقة</a><a class="btn btn-ghost" href="https://www.linkedin.com/in/islam-mohamed-zidan" target="_blank" rel="noopener">LinkedIn</a>
       </div>
       <form class="reqf" id="reqf" onsubmit="return false">
         <label>الاسم<input id="fN" autocomplete="name" placeholder="اسمك"></label>
@@ -843,7 +843,7 @@ body.pg-contact .wa{display:none}
   </div>
 </section>
 
-<footer>إسلام زيدان · رئيس حسابات · مدير محاسبة التكاليف · محلل مالي · المملكة العربية السعودية<br>
+<footer>إسلام زيدان · رئيس حسابات · مدير محاسبة التكاليف · محلل مالي · المملكة العربية السعودية<br><span id="ind" style="font-size:13px">القطاعات: <a href="fuel/" style="color:var(--gold-2)">محطات الوقود</a> · <a href="contracting/" style="color:var(--gold-2)">المقاولات</a> · <a href="manufacturing/" style="color:var(--gold-2)">المصانع</a> · <a href="retail/" style="color:var(--gold-2)">التجزئة والتجارة</a></span><br>
 <span style="font-size:12.5px">نماذج «قبل» عينات توضيحية لشكل البيانات الخام · لقطات «بعد» من أعمالي</span></footer>
 <div class="mbar" id="mbar"><a class="m1" href="#contact">اطلب تحليلاً مجانياً ←</a><a class="m2" href="https://wa.me/966535212052" target="_blank" rel="noopener" aria-label="راسلني على واتساب"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg></a></div>
 <div class="xm" id="xm" role="dialog" aria-modal="true" aria-labelledby="xmT"><div class="xm-b"><button class="xm-x" type="button" aria-label="إغلاق">×</button><h3 id="xmT">قبل أن تغادر…</h3><p>افحص أرقام شركتك في 60 ثانية، واعرف أين يمكن أن يتسرب المال. مجاناً ودون تسجيل.</p><div class="cta-row"><a class="btn btn-gold" href="#hc" data-hc="1">ابدأ الفحص ←</a><a class="btn btn-ghost" href="#contact">اطلب تحليلاً مجانياً</a></div></div></div>
@@ -972,5 +972,6 @@ body.pg-contact .wa{display:none}
 })();
 </script>
 <script>[].forEach.call(document.querySelectorAll('.lang-sw'),function(a){a.onclick=function(e){e.preventDefault();location.href=a.dataset.to+location.hash}});</script>
+<script>/*iz-count-v1*/(function(){if(!/(^|\.)islamzidan\.com$/.test(location.hostname))return;var U="https://docs.google.com/forms/d/e/1FAIpQLSffmkKkkLUwS8DHRgZ1iZ-Kuo5YNYjG2iu9g08En8i8Z0KoHw/formResponse";function s(t){try{var b=new URLSearchParams();b.append("entry.1227711280",t);b.append("entry.1003896826",location.pathname+location.hash);if(!(navigator.sendBeacon&&navigator.sendBeacon(U,b)))fetch(U,{method:"POST",mode:"no-cors",body:b,keepalive:true})}catch(e){}}document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href")||"",t="";if(/wa\.me|whatsapp/i.test(h))t="واتساب";else if(/^mailto:/i.test(h))t="إيميل";else if(/cv\/[^?#]*\.pdf/i.test(h))t="تحميل السيرة";else if(/case_study[^?#]*\.pdf/i.test(h))t="تحميل الدراسة";else if(/cal\.com|calendly/i.test(h))t="حجز مكالمة";else if(/linkedin\.com/i.test(h))t="لينكدإن";else if(/live\/[a-z]+\.html/i.test(h))t="فتح داشبورد "+h.replace(/.*live\/|\.html.*/g,"");if(t)s(t)},true);document.addEventListener("submit",function(e){var f=e.target;s("نموذج "+((f&&(f.id||f.getAttribute("name")))||"form"))},true);})();</script>
 </body>
 </html>
