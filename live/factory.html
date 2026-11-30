@@ -113,10 +113,10 @@ const keys=()=>br==='all'?Object.keys(BR):[br];const idx=()=>mo==='all'?[0,1,2,3
 const sum=(a)=>a.reduce((x,y)=>x+y,0);const tot=(k,f)=>sum(idx().map(i=>D[k][f][i]));
 Chart.defaults.font.family='Cairo';Chart.defaults.color='#cfe3ef';Chart.defaults.borderColor='rgba(255,255,255,.08)';
 const C={};const mk=(id,c)=>C[id]=new Chart(document.getElementById(id),c);const o=(x={})=>Object.assign({maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}},x);
-mk('c1',{type:'bar',data:{labels:M,datasets:[]},options:o({scales:{y:{ticks:{callback:v=>fmt(v/1000)+' ألف'}}}})});
-mk('c2',{type:'bar',data:{labels:[],datasets:[{label:'هامش مجمل الربح',data:[],backgroundColor:'#1287bf',borderRadius:6},{label:'هامش صافي الربح',data:[],backgroundColor:'#c9a84c',borderRadius:6}]},options:o({scales:{y:{ticks:{callback:v=>v+'%'}}}})});
-mk('u1',{type:'bar',data:{labels:[],datasets:[{label:'الفرق %',data:[],backgroundColor:'#c9a84c',borderRadius:6}]},options:o({plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>v+'%'}}}})});
-mk('u2',{type:'bar',data:{labels:['سعر المواد','كمية المواد','العمالة','الطاقة','غير مباشرة'],datasets:[{data:[],backgroundColor:'#ef5350',borderRadius:6}]},options:o({indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>fmt(v/1000)+' ألف'}}}})});
+mk('c1',{type:'bar',data:{labels:M,datasets:[]},options:o({scales:{y:{ticks:{callback:v=>Math.abs(v)>=1000?fmt(v/1000)+' ألف':fmt(v)}}}})});
+mk('c2',{type:'bar',data:{labels:[],datasets:[{label:'هامش مجمل الربح',data:[],backgroundColor:'#1287bf',borderRadius:6},{label:'هامش صافي الربح',data:[],backgroundColor:'#c9a84c',borderRadius:6}]},options:o({scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'%'}}}})});
+mk('u1',{type:'bar',data:{labels:[],datasets:[{label:'الفرق %',data:[],backgroundColor:'#c9a84c',borderRadius:6}]},options:o({plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'%'}}}})});
+mk('u2',{type:'bar',data:{labels:['سعر المواد','كمية المواد','العمالة','الطاقة','غير مباشرة'],datasets:[{data:[],backgroundColor:'#ef5350',borderRadius:6}]},options:o({indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>Math.abs(v)>=1000?fmt(v/1000)+' ألف':fmt(v)}}}})});
 mk('m1',{type:'doughnut',data:{labels:[],datasets:[{data:[],backgroundColor:['#1287bf','#1aa3e8','#c9a84c','#e8c47a','#4caf50','#7aa9c4'],borderColor:'#0a2a3e',borderWidth:3}]},options:o({cutout:'55%'})});
 mk('p1',{type:'line',data:{labels:M,datasets:[]},options:o({scales:{y:{min:50,max:100,ticks:{callback:v=>v+'%'}}}})});
 mk('p2',{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:'#ef5350',borderRadius:6}]},options:o({plugins:{legend:{display:false}}})});
