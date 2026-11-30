@@ -133,7 +133,7 @@ function draw(){
     const ks=fuel==='all'?FK:[fuel];const S=ks.reduce((a,k)=>a+per[k].s,0),P=ks.reduce((a,k)=>a+per[k].p,0),G=ks.reduce((a,k)=>a+per[k].g,0);
     const allS=FK.reduce((a,k)=>a+per[k].s,0),share=S/allS;
     const ex=Object.entries(EXP).map(([n,v])=>[n,v*idx.length*share]);const E=ex.reduce((a,r)=>a+r[1],0);
-    kpis('kAll',[{t:'إجمالي المشتريات',v:P},{t:'إجمالي المبيعات',v:S},{t:'مجمل الأرباح',v:G,s:(G/S*100).toFixed(1)+'%'},{t:'إجمالي المصروفات',v:-E},{t:'صافي الأرباح',v:G-E,s:((G-E)/S*100).toFixed(1)+'%'}]);
+    kpis('kAll',[{t:'إجمالي المشتريات',v:P},{t:'إجمالي المبيعات',v:S},{t:'مجمل الأرباح',v:G,s:(G/S*100).toFixed(1)+'%'},{t:'إجمالي المصروفات',v:E},{t:'صافي الأرباح',v:G-E,s:((G-E)/S*100).toFixed(1)+'%'}]);
     const lab=FK.map(k=>F[k].n),col=FK.map(k=>fuel==='all'||fuel===k?F[k].col:'rgba(120,90,80,.25)');
     C.a1.data.labels=lab;C.a1.data.datasets[0].data=FK.map(k=>Math.round(per[k].p));C.a1.data.datasets[0].backgroundColor=col;C.a1.update();
     C.a2.data.labels=lab;C.a2.data.datasets[0].data=FK.map(k=>Math.round(per[k].s));C.a2.data.datasets[0].backgroundColor=col;C.a2.update();
