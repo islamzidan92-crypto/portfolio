@@ -132,10 +132,10 @@ const strip=document.getElementById('strip');
 NAV.forEach(([k,t])=>{const b=document.createElement('button');b.dataset.k=k;b.setAttribute('aria-label',t);b.innerHTML='<svg viewBox="0 0 32 32">'+IC[k]+'</svg><span class="tip">'+t+'</span>';b.onclick=()=>nav(k);strip.appendChild(b)});
 function nav(k){if(k==='filter'){fp.classList.toggle('on');return}
   if(k==='bulb'){ins.classList.toggle('on');return}
-  const pg=k==='home'?'ov':'pf';if(k==='team'){document.getElementById('pf').scrollIntoView({behavior:'smooth'})}
+  const pg=k==='home'?'ov':'pf';if(k==='team'){setTimeout(()=>{const x=document.getElementById('cTh');x&&x.closest('.card').scrollIntoView({behavior:'smooth',block:'center'})},80)}
   strip.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===pg));
-  ttl.innerHTML='<span class="a">Call Center</span> <span class="b">'+(pg==='ov'?'Overview':'Performance')+'</span>';
+  ttl.innerHTML='<span class="a">Call Center</span> <span class="b">'+(pg==='ov'?'Overview':(k==='team'?'Agents':'Performance'))+'</span>';
   setTimeout(()=>{all.forEach(c=>{c.resize();c.reset();c.update()})},30)}
 // charts
 Chart.defaults.font.family="'Segoe UI',Cairo,Arial";Chart.defaults.font.weight='600';
@@ -177,7 +177,7 @@ function draw(){
     return `<tr data-m="${i}" class="${F.m===String(i)?'on':''}"><td class="r">${m}</td><td class="r">${num(abM[i])}</td><td class="r">${pv==null?'':num(pv)}</td><td class="r">${ch==null?'':(ch>0?'<span class="up">🡑</span> ':'<span class="dn">🡓</span> ')+ch.toFixed(2)+'%'}</td></tr>`}).join('');
   document.querySelectorAll('#tb tr').forEach(tr=>tr.onclick=()=>tog('m',tr.dataset.m));
   g1.data.datasets[0].data=[O?H/O:0,O?1-H/O:1];g1.update();g2.data.datasets[0].data=[H?T/H:0,H?1-T/H:1];g2.update();
-  am.data.datasets[0].data=MO.map((_,i)=>{const xs=base.filter(x=>x.mi===i);return xs.length?+(xs.reduce((q,x)=>q+x.asa,0)/xs.length).toFixed(1):null});am.update();
+  am.data.datasets[0].data=MO.map((_,i)=>{const xs=base.filter(x=>x.mi===i);return xs.length?+(xs.reduce((q,x)=>q+x.asa,0)/xs.length).toFixed(1):null});am.data.datasets[0].pointBackgroundColor=MO.map((_,i)=>F.m==='all'||F.m===String(i)?'#2ee59d':'rgba(127,127,127,.45)');am.data.datasets[0].pointRadius=MO.map((_,i)=>F.m===String(i)?9:6);am.update();
   const ths=Object.entries(byA).sort((a,b)=>b[1].t-a[1].t);th._tot=T||1;th.data.labels=ths.map(x=>x[0]);th.data.datasets[0].data=ths.map(x=>x[1].t);th.update();
   const peak=abM.indexOf(Math.max(...abM)),best=ths[0];
   document.getElementById('insL').innerHTML=[`Abandoned calls peak in <b>${MO[peak]}</b> (${num(abM[peak])}) — check staffing for that month.`,`Handled rate is <b>${(H/O*100).toFixed(1)}%</b> of offered calls; ${(T/H*100).toFixed(1)}% within threshold.`,best?`<b>${best[0]}</b> handles the most calls within threshold.`:'',`Forecast accuracy: offered calls are ${(O/Fc*100).toFixed(1)}% of forecast.`].map(x=>'<li>'+x+'</li>').join('');
@@ -188,6 +188,6 @@ strip.children[1].classList.add('on');colors();draw();
 }
 </script>
 <a onclick="if(document.referrer.indexOf(location.origin+'/')===0&amp;&amp;history.length&gt;1){event.preventDefault();history.back()}" href="../en/#works" dir="rtl" style="position:fixed;bottom:16px;right:16px;z-index:9999;background:#0d1b2a;color:#2ee59d;border:1px solid #2ee59d;border-radius:999px;padding:9px 16px;font-family:Cairo,sans-serif;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4)">→ العودة إلى أعمالي</a>
-<a href="../en/index.html#tools" dir="ltr" style="position:fixed;bottom:16px;right:16px;z-index:9999;background:#0d1b2a;color:#2ee59d;border:1px solid #2ee59d;border-radius:999px;padding:9px 16px;font-family:Cairo,sans-serif;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4)">← Back to tools</a><a class="iz-cta" href="https://wa.me/966535212052?text=Hello%20Islam%2C%20I%20tried%20your%20call%20center%20dashboard%20and%20want%20one%20on%20my%20company%20data." target="_blank" rel="noopener" dir="ltr"><span class="l">Want this on your own data? WhatsApp me →</span><span class="s">On your data? WhatsApp →</span></a>
+<a class="iz-cta" href="https://wa.me/966535212052?text=Hello%20Islam%2C%20I%20tried%20your%20call%20center%20dashboard%20and%20want%20one%20on%20my%20company%20data." target="_blank" rel="noopener" dir="ltr"><span class="l">Want this on your own data? WhatsApp me →</span><span class="s">On your data? WhatsApp →</span></a>
 </body>
 </html>

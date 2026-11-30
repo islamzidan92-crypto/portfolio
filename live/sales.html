@@ -100,7 +100,7 @@ html[dir=rtl] .board{border-radius:18px 0 0 18px}html[dir=rtl] .side{border-radi
       </div>
       <aside class="slicers">
         <div class="sl"><h4>الحالة <button id="cs" aria-label="مسح فلتر الحالة">⛉</button></h4><div id="fS"></div></div>
-        <div class="sl"><h4>المحافظة <button id="cg" aria-label="مسح فلتر المحافظة">⛉</button></h4><div id="fG"></div></div>
+        <div class="sl"><h4>المدينة <button id="cg" aria-label="مسح فلتر المدينة">⛉</button></h4><div id="fG"></div></div>
       </aside>
     </div>
   </div>
@@ -110,7 +110,7 @@ html[dir=rtl] .board{border-radius:18px 0 0 18px}html[dir=rtl] .side{border-radi
 Chart.register(ChartDataLabels);
 const PROD={'سرير':[6800,11800],'كنبة':[6000,9600],'ترابيزة':[1900,3600],'ركنة':[16000,22000],'شيزلونج':[4800,7000],'كرسي':[1300,1800]};const PN=Object.keys(PROD);
 const PW=[.4,.2,.16,.06,.06,.12],COL=['أسود','أبيض','بيج','رمادي','غير محدد'];
-const GOV=['أسيوط','الإسكندرية','البحر الأحمر','الجيزة','السويس','الشرقية','القاهرة','القليوبية','مطروح'],GW=[.05,.14,.04,.26,.05,.08,.32,.04,.02];
+const GOV=['أبها','جدة','جازان','الدمام','الخبر','القصيم','الرياض','المدينة المنورة','نجران'],GW=[.05,.14,.04,.26,.05,.08,.32,.04,.02];
 const PLAT=['متجر إلكتروني','منصة أثاث 1','منصة أثاث 2','ماركت بليس','فيس بوك','إنستجرام','الهاتف','المعرض','واتساب','أخرى'],PLW=[.5,.12,.09,.06,.05,.05,.04,.04,.03,.02];
 const SHIP=['مندوب 1','مندوب 2','شركة شحن','استلام من المعرض'],SW=[.58,.24,.14,.04],TYPE=['عميل عادي','شركات'],PAY=['نقداً','تحويل بنكي','دفع مقدم'];
 let seed=19;const r=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};const pick=(a,w)=>{let x=r(),c=0;for(let i=0;i<a.length;i++){c+=w?w[i]:1/a.length;if(x<c)return a[i]}return a[a.length-1]};

@@ -100,7 +100,7 @@ html[dir=rtl] .board{border-radius:18px 0 0 18px}html[dir=rtl] .side{border-radi
       </div>
       <aside class="slicers">
         <div class="sl"><h4>Status <button id="cs" aria-label="Clear status filter">⛉</button></h4><div id="fS"></div></div>
-        <div class="sl"><h4>Governorate <button id="cg" aria-label="Clear governorate filter">⛉</button></h4><div id="fG"></div></div>
+        <div class="sl"><h4>City <button id="cg" aria-label="Clear governorate filter">⛉</button></h4><div id="fG"></div></div>
       </aside>
     </div>
   </div>
@@ -110,7 +110,7 @@ html[dir=rtl] .board{border-radius:18px 0 0 18px}html[dir=rtl] .side{border-radi
 Chart.register(ChartDataLabels);
 const PROD={'Bed':[6800,11800],'Sofa':[6000,9600],'Table':[1900,3600],'Corner sofa':[16000,22000],'Chaise longue':[4800,7000],'Chair':[1300,1800]};const PN=Object.keys(PROD);
 const PW=[.4,.2,.16,.06,.06,.12],COL=['Black','White','Beige','Grey','Unspecified'];
-const GOV=['Assiut','Alexandria','Red Sea','Giza','Suez','Sharqia','Cairo','Qalyubia','Less'],GW=[.05,.14,.04,.26,.05,.08,.32,.04,.02];
+const GOV=['Abha','Jeddah','Jazan','Dammam','Khobar','Qassim','Riyadh','Madinah','Najran'],GW=[.05,.14,.04,.26,.05,.08,.32,.04,.02];
 const PLAT=['Online store','Furniture platform 1','Furniture platform 2','Marketplace','Facebook','Instagram','Phone','Showroom','WhatsApp','Other'],PLW=[.5,.12,.09,.06,.05,.05,.04,.04,.03,.02];
 const SHIP=['Sales rep 1','Sales rep 2','Courier','Showroom pickup'],SW=[.58,.24,.14,.04],TYPE=['Walk-in customer','Companies'],PAY=['Cash','Bank transfer','Prepaid'];
 let seed=19;const r=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};const pick=(a,w)=>{let x=r(),c=0;for(let i=0;i<a.length;i++){c+=w?w[i]:1/a.length;if(x<c)return a[i]}return a[a.length-1]};
@@ -186,6 +186,6 @@ slicers();draw();
 }
 </script>
 <a onclick="if(document.referrer.indexOf(location.origin+'/')===0&amp;&amp;history.length&gt;1){event.preventDefault();history.back()}" href="../en/#works" style="position:fixed;bottom:16px;left:16px;z-index:9999;background:#1f2b4a;color:#f8e6a0;border:1px solid #c41e3a;border-radius:999px;padding:9px 16px;font-family:Cairo,sans-serif;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)">→ Back to my work</a>
-<a href="../en/index.html#tools" dir="ltr" style="position:fixed;bottom:16px;right:16px;z-index:9999;background:#0d1b2a;color:#2ee59d;border:1px solid #2ee59d;border-radius:999px;padding:9px 16px;font-family:Cairo,sans-serif;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4)">← Back to tools</a><a class="iz-cta" href="https://wa.me/966535212052?text=Hello%20Islam%2C%20I%20tried%20your%20sales%20dashboard%20and%20want%20one%20on%20my%20company%20data." target="_blank" rel="noopener" dir="ltr"><span class="l">Want this on your own data? WhatsApp me →</span><span class="s">On your data? WhatsApp →</span></a>
+<a class="iz-cta" href="https://wa.me/966535212052?text=Hello%20Islam%2C%20I%20tried%20your%20sales%20dashboard%20and%20want%20one%20on%20my%20company%20data." target="_blank" rel="noopener" dir="ltr"><span class="l">Want this on your own data? WhatsApp me →</span><span class="s">On your data? WhatsApp →</span></a>
 </body>
 </html>

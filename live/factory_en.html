@@ -113,10 +113,10 @@ const keys=()=>br==='all'?Object.keys(BR):[br];const idx=()=>mo==='all'?[0,1,2,3
 const sum=(a)=>a.reduce((x,y)=>x+y,0);const tot=(k,f)=>sum(idx().map(i=>D[k][f][i]));
 Chart.defaults.font.family='Cairo';Chart.defaults.color='#cfe3ef';Chart.defaults.borderColor='rgba(255,255,255,.08)';
 const C={};const mk=(id,c)=>C[id]=new Chart(document.getElementById(id),c);const o=(x={})=>Object.assign({maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}},x);
-mk('c1',{type:'bar',data:{labels:M,datasets:[]},options:o({scales:{y:{ticks:{callback:v=>fmt(v/1000)+' K'}}}})});
+mk('c1',{type:'bar',data:{labels:M,datasets:[]},options:o({scales:{y:{ticks:{callback:v=>Math.abs(v)>=1000?fmt(v/1000)+' K':fmt(v)}}}})});
 mk('c2',{type:'bar',data:{labels:[],datasets:[{label:'Gross margin',data:[],backgroundColor:'#1287bf',borderRadius:6},{label:'Net profit margin',data:[],backgroundColor:'#c9a84c',borderRadius:6}]},options:o({scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'%'}}}})});
 mk('u1',{type:'bar',data:{labels:[],datasets:[{label:'Difference %',data:[],backgroundColor:'#c9a84c',borderRadius:6}]},options:o({plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'%'}}}})});
-mk('u2',{type:'bar',data:{labels:['Material price','Material quantity','Labor','Energy','Indirect'],datasets:[{data:[],backgroundColor:'#ef5350',borderRadius:6}]},options:o({indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>fmt(v/1000)+' K'}}}})});
+mk('u2',{type:'bar',data:{labels:['Material price','Material quantity','Labor','Energy','Indirect'],datasets:[{data:[],backgroundColor:'#ef5350',borderRadius:6}]},options:o({indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{ticks:{callback:v=>Math.abs(v)>=1000?fmt(v/1000)+' K':fmt(v)}}}})});
 mk('m1',{type:'doughnut',data:{labels:[],datasets:[{data:[],backgroundColor:['#1287bf','#1aa3e8','#c9a84c','#e8c47a','#4caf50','#7aa9c4'],borderColor:'#0a2a3e',borderWidth:3}]},options:o({cutout:'55%'})});
 mk('p1',{type:'line',data:{labels:M,datasets:[]},options:o({scales:{y:{min:50,max:100,ticks:{callback:v=>v+'%'}}}})});
 mk('p2',{type:'bar',data:{labels:[],datasets:[{data:[],backgroundColor:'#ef5350',borderRadius:6}]},options:o({plugins:{legend:{display:false}}})});
@@ -159,6 +159,6 @@ draw();
 }
 </script>
 <a onclick="if(document.referrer.indexOf(location.origin+'/')===0&amp;&amp;history.length&gt;1){event.preventDefault();history.back()}" href="../en/#works" style="position:fixed;bottom:16px;left:16px;z-index:9999;background:#071824;color:#e8c47a;border:1px solid #c9a84c;border-radius:999px;padding:9px 16px;font-family:Cairo,sans-serif;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4)">→ Back to my work</a>
-<a href="../en/index.html#tools" dir="ltr" style="position:fixed;bottom:16px;right:16px;z-index:9999;background:#0d1b2a;color:#2ee59d;border:1px solid #2ee59d;border-radius:999px;padding:9px 16px;font-family:Cairo,sans-serif;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4)">← Back to tools</a><a class="iz-cta" href="https://wa.me/966535212052?text=Hello%20Islam%2C%20I%20tried%20your%20factory%20dashboard%20and%20want%20one%20on%20my%20company%20data." target="_blank" rel="noopener" dir="ltr"><span class="l">Want this on your own data? WhatsApp me →</span><span class="s">On your data? WhatsApp →</span></a>
+<a class="iz-cta" href="https://wa.me/966535212052?text=Hello%20Islam%2C%20I%20tried%20your%20factory%20dashboard%20and%20want%20one%20on%20my%20company%20data." target="_blank" rel="noopener" dir="ltr"><span class="l">Want this on your own data? WhatsApp me →</span><span class="s">On your data? WhatsApp →</span></a>
 </body>
 </html>

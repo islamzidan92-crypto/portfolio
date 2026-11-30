@@ -83,7 +83,7 @@ const F={'91':{n:'Petrol 91',c:2.05,s:2.18,base:118000,col:'#3fae49',cls:'f91'},
 const FK=Object.keys(F);
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
 const L={};FK.forEach(k=>{L[k]=M.map((_,i)=>Math.round(F[k].base*(0.82+0.05*i+rnd()*0.2)/100)*100)});
-const EXP={'Bank charges':350,'Misc. expenses':700,'Power & water':2900,'License fees':600,'Taxes':1100,'Misc. maintenance':1700,'Fuel shortage':3900,'Salaries & commissions':9800,'Vehicle depreciation':1100,'Station rent':6200,'Internal consumption':2100};
+const EXP={'Bank charges':460,'Misc. expenses':920,'Power & water':3800,'License fees':790,'Taxes':1440,'Misc. maintenance':2220,'Fuel shortage':5100,'Salaries & commissions':12820,'Vehicle depreciation':1440,'Station rent':8110,'Internal consumption':2750};
 const fmt=n=>Math.round(n).toLocaleString('en-US');
 const kf=v=>Math.abs(v)>=1e6?(v/1e6).toFixed(1)+'M':Math.abs(v)>=1e3?Math.round(v/1e3)+'K':Math.round(v);
 let page='all',fuel='all',from=0,to=8;
@@ -133,7 +133,7 @@ function draw(){
     const ks=fuel==='all'?FK:[fuel];const S=ks.reduce((a,k)=>a+per[k].s,0),P=ks.reduce((a,k)=>a+per[k].p,0),G=ks.reduce((a,k)=>a+per[k].g,0);
     const allS=FK.reduce((a,k)=>a+per[k].s,0),share=S/allS;
     const ex=Object.entries(EXP).map(([n,v])=>[n,v*idx.length*share]);const E=ex.reduce((a,r)=>a+r[1],0);
-    kpis('kAll',[{t:'Total purchases',v:P},{t:'Total sales',v:S},{t:'Gross profit',v:G,s:(G/S*100).toFixed(1)+'%'},{t:'Total expenses',v:-E},{t:'Net profit',v:G-E,s:((G-E)/S*100).toFixed(1)+'%'}]);
+    kpis('kAll',[{t:'Total purchases',v:P},{t:'Total sales',v:S},{t:'Gross profit',v:G,s:(G/S*100).toFixed(1)+'%'},{t:'Total expenses',v:E},{t:'Net profit',v:G-E,s:((G-E)/S*100).toFixed(1)+'%'}]);
     const lab=FK.map(k=>F[k].n),col=FK.map(k=>fuel==='all'||fuel===k?F[k].col:'rgba(120,90,80,.25)');
     C.a1.data.labels=lab;C.a1.data.datasets[0].data=FK.map(k=>Math.round(per[k].p));C.a1.data.datasets[0].backgroundColor=col;C.a1.update();
     C.a2.data.labels=lab;C.a2.data.datasets[0].data=FK.map(k=>Math.round(per[k].s));C.a2.data.datasets[0].backgroundColor=col;C.a2.update();
@@ -157,6 +157,6 @@ sync();goPage('all');
 }
 </script>
 <a onclick="if(document.referrer.indexOf(location.origin+'/')===0&amp;&amp;history.length&gt;1){event.preventDefault();history.back()}" href="../en/#works" style="position:fixed;bottom:16px;left:16px;z-index:9999;background:#4a2412;color:#ffd8a8;border:1px solid #f08c1a;border-radius:999px;padding:9px 16px;font-family:Cairo,sans-serif;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)">→ Back to my work</a>
-<a href="../en/index.html#tools" dir="ltr" style="position:fixed;bottom:16px;right:16px;z-index:9999;background:#0d1b2a;color:#2ee59d;border:1px solid #2ee59d;border-radius:999px;padding:9px 16px;font-family:Cairo,sans-serif;font-weight:800;font-size:14px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4)">← Back to tools</a><a class="iz-cta" href="https://wa.me/966535212052?text=Hello%20Islam%2C%20I%20tried%20your%20fuel%20station%20dashboard%20and%20want%20one%20on%20my%20company%20data." target="_blank" rel="noopener" dir="ltr"><span class="l">Want this on your own data? WhatsApp me →</span><span class="s">On your data? WhatsApp →</span></a>
+<a class="iz-cta" href="https://wa.me/966535212052?text=Hello%20Islam%2C%20I%20tried%20your%20fuel%20station%20dashboard%20and%20want%20one%20on%20my%20company%20data." target="_blank" rel="noopener" dir="ltr"><span class="l">Want this on your own data? WhatsApp me →</span><span class="s">On your data? WhatsApp →</span></a>
 </body>
 </html>

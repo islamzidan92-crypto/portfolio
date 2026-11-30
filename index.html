@@ -36,7 +36,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:'Cairo',Tahoma,sans-serif;color:var(--text);background:var(--bg-1);line-height:1.8;overflow-x:hidden}
+body{margin:0;font-family:'Cairo',Tahoma,sans-serif;color:var(--text);background:var(--bg-1);line-height:1.8;overflow-x:clip}
 img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
@@ -181,7 +181,7 @@ h2{font-size:clamp(28px,3.4vw,40px);margin:6px 0 10px;font-weight:800;line-heigh
 .prod h3{font-size:26px;margin:4px 0 8px}
 .prod p{color:var(--muted);margin:0 0 12px}
 .ticks{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15.5px}
-.ticks li::before{content:"✓";color:var(--gold-2);font-weight:900;margin-left:8px}
+.ticks li::before{content:"✓";color:var(--gold-2);font-weight:900;margin-inline-end:8px}
 .mini{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .mini .box{background:var(--glass);border:1px solid var(--border-light);border-radius:var(--r);padding:24px}
 .mini h3{margin:6px 0;font-size:21px}
@@ -289,7 +289,7 @@ h1 em{background:linear-gradient(90deg,#2fd38f,#e8c47a 70%);-webkit-background-c
 .ba-cap{max-width:none}
 
 /* ===== v3 (28-11): موبايل + ثقة + أرقام + قرار + قطاعات ===== */
-html,body{overflow-x:hidden}
+html,body{overflow-x:clip}
 .links{scrollbar-width:none;-ms-overflow-style:none}.links::-webkit-scrollbar{display:none}
 .h1-sub{font-size:.62em;color:var(--gold-2);-webkit-text-fill-color:var(--gold-2)}
 .proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
@@ -406,6 +406,7 @@ body.pg-contact .wa{display:none}
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59137fc1164e4f088327901691b00b39"}'></script><!-- End Cloudflare Web Analytics -->
 <!--iz-ga4-v1--><script>(function(){if(!/(^|\.)islamzidan\.com$/.test(location.hostname))return;var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id=G-99XY2GFJ62";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag("js",new Date());var r="";try{r=new URLSearchParams(location.search).get("r")||sessionStorage.getItem("izr_cur")||"";if(r)sessionStorage.setItem("izr_cur",r)}catch(e){}var c={};if(r){c.campaign_source="linkedin";c.campaign_medium="message";c.campaign_name=r}gtag("config","G-99XY2GFJ62",c);function ev(n,p){p=p||{};if(r)p.ref_code=r;p.page_path=location.pathname;gtag("event",n,p)}window.izEv=ev;document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href")||"";if(/wa\.me|whatsapp/i.test(h))ev("click_whatsapp");else if(/cal\.com|calendly/i.test(h))ev("click_cal");else if(/cv\/[^?#]*\.pdf/i.test(h))ev("download_cv",{file:h.replace(/.*\//,"")});else if(/case_study[^?#]*\.pdf/i.test(h))ev("download_case_pdf",{file:h.replace(/.*\//,"")});else if(/^mailto:/i.test(h))ev("click_email");else if(/linkedin\.com/i.test(h))ev("click_linkedin");else if(/live\/[a-z_]+\.html/i.test(h))ev("open_live",{live:h.replace(/.*live\/|\.html.*/g,"")})},true);document.addEventListener("submit",function(e){var f=e.target;if(f&&f.e)ev("case_pdf_submit",{sector:window.lmSec||""})},true);document.addEventListener("DOMContentLoaded",function(){[["hcR","hc_complete"],["qres","quiz_result"]].forEach(function(x){var el=document.getElementById(x[0]);if(!el||!window.MutationObserver)return;var done=0;new MutationObserver(function(){if(!done&&el.textContent.trim()){done=1;ev(x[1],{result:el.textContent.trim().slice(0,90)})}}).observe(el,{childList:true,subtree:true,characterData:true})})})})();</script>
 <style>/*iz-s3-v1*/button,input,select,textarea{font-family:inherit}@media(max-width:760px){.links{-webkit-mask-image:linear-gradient(to left,#000 80%,transparent);mask-image:linear-gradient(to left,#000 80%,transparent);padding-inline-end:28px}.proof div{display:block}.proof b{min-width:0}.proof span{margin-top:2px}}.svc .pk.rec{outline:3px solid #e8c47a;outline-offset:3px;position:relative}.svc .pk.rec::before{content:"مرشّحة لك";position:absolute;top:-13px;inset-inline-start:16px;background:#c9a84c;color:#1b1405;font-size:12.5px;font-weight:800;padding:2px 10px;border-radius:999px}</style>
+<style>/*iz-s4b-v1*/.lbl{top:auto!important;bottom:14px}.compare.at-a .lbl.b,.compare.at-b .lbl.a{opacity:0}.lbl{transition:opacity .25s}.grid.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}@media(min-width:901px){.cs-body>:first-child{position:sticky;top:84px;align-self:start}}</style>
 </head>
 <body>
 <div class="bg-glow"></div>
@@ -740,7 +741,7 @@ body.pg-contact .wa{display:none}
       <div class="tool-vid"><video src="media/vat_demo.mp4" poster="media/vat_demo.jpg" controls muted playsinline preload="none" aria-label="فيديو طريقة استخدام: صانع الإقرار الضريبي الشهري"></video><span>▶ شاهد طريقة الاستخدام</span></div>
     </div>
     <div class="head rv" style="margin-top:40px"><small>أنظمة إدارة كاملة</small><h2>أنظمة بنيتها من الصفر</h2><p>واجهات تعمل في المتصفح وتتزامن مع Google Sheets. جرّب كل نظام ببيانات تجريبية.</p></div>
-    <div class="grid" style="margin-bottom:26px">
+    <div class="grid g3" style="margin-bottom:26px">
       <article class="card rv"><div class="media"><video data-src="media/office.mp4" poster="media/office.jpg" preload="none" muted loop playsinline aria-label="المكتب المالي الخاص"></video></div>
         <div class="body"><span class="chip c-web">HTML + Google Sheets</span><h3>المكتب المالي الخاص</h3><p>مركز قيادة تنفيذي للأموال: الحسابات والسيولة، والالتزامات القادمة والمتأخرة، والتنبيهات الذكية، والتقارير التنفيذية، وخانة «اسأل بياناتك».</p>
         <div class="cbtns"><a class="btn btn-gold sm" href="live/office.html">جرّبه بنفسك ←</a><span class="live-note">بيانات تجريبية</span><a class="btn btn-ghost sm buy-mini" href="https://wa.me/966535212052?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9%20%D8%A7%D9%84%D9%83%D8%A7%D9%85%D9%84%D8%A9%20%D9%85%D9%86%20%C2%AB%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%C2%BB%20%D9%84%D8%B4%D8%B1%D9%83%D8%AA%D9%8A.%20%D9%85%D8%A7%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D9%88%D8%B7%D8%B1%D9%8A%D9%82%D8%A9%20%D8%A7%D9%84%D8%AF%D9%81%D8%B9%D8%9F" target="_blank" rel="noopener">🔑 اطلب نسخة لشركتك</a></div></div></article>
@@ -984,5 +985,6 @@ body.pg-contact .wa{display:none}
 <script>/*iz-fs-v1*/(function(){var s=document.getElementById("fS");if(!s)return;var i=0;if(!i){var m=(location.hash+" "+(window.lmSec||"")).match(/contracting|fuel|retail|manufacturing/);if(m)i={contracting:1,fuel:2,retail:3,manufacturing:4}[m[0]]}if(i){s.selectedIndex=i;s.dispatchEvent(new Event("change"))}})();</script>
 <script>/*iz-s3-v1*/(function(){function nav(){var a=document.querySelector("#links a.on");if(a&&innerWidth<760&&a.scrollIntoView)a.scrollIntoView({inline:"center",block:"nearest"})}addEventListener("hashchange",function(){setTimeout(nav,80)});setTimeout(nav,300);var pl=document.getElementById("play"),cm=document.getElementById("cmp");if(pl&&cm)pl.addEventListener("click",function(){if(innerWidth<760)cm.scrollIntoView({behavior:"smooth",block:"center"})});var q=document.getElementById("qres");if(q&&window.MutationObserver)new MutationObserver(function(){var s=q.textContent,first=null;[].forEach.call(document.querySelectorAll(".svc .pk"),function(k){var h=k.querySelector("h3");var on=!!(h&&s.indexOf(h.textContent.trim())>-1);k.classList.toggle("rec",on);if(on&&!first)first=k});if(first&&innerWidth<760)setTimeout(function(){first.scrollIntoView({behavior:"smooth",block:"center"})},400)}).observe(q,{childList:true,subtree:true});})();</script>
 <script>/*iz-lazyvid-v1*/(function(){var vs=[].slice.call(document.querySelectorAll("video[data-src]"));if(!vs.length)return;function on(v){if(v.dataset.src){v.src=v.dataset.src;v.removeAttribute("data-src");var p=v.play&&v.play();p&&p.catch&&p.catch(function(){})}}if(!("IntersectionObserver" in window)){vs.forEach(on);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){on(e.target);io.unobserve(e.target)}})},{rootMargin:"200px"});vs.forEach(function(v){io.observe(v)})})();</script>
+<script>/*iz-s4b-v1*/(function(){var c=document.getElementById("cmp");if(!c||!window.MutationObserver)return;function u(){var v=parseFloat(c.style.getPropertyValue("--pos"))||50;c.classList.toggle("at-a",v>=97);c.classList.toggle("at-b",v<=3)}new MutationObserver(u).observe(c,{attributes:true,attributeFilter:["style"]});u()})();</script>
 </body>
 </html>
