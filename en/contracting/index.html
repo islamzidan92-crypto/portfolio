@@ -223,8 +223,8 @@ footer{text-align:center;color:var(--muted-2);font-size:14px;padding:30px 0 40px
 .go a:hover{transform:translateY(-3px);border-color:var(--gold)}
 .go b{font-size:18px}.go span{color:var(--muted);font-size:14.5px}
 .go em{font-style:normal;color:var(--gold-2);font-size:22px}
-.rot{display:inline-block;color:var(--gold-2);border-bottom:3px solid rgba(201,168,76,.5);transition:opacity .35s,transform .35s}
-.rot.out{opacity:0;transform:translateY(-10px)}
+.rot{display:inline;color:var(--gold-2);text-decoration:underline;text-decoration-color:rgba(201,168,76,.5);text-decoration-thickness:3px;text-underline-offset:8px;text-decoration-skip-ink:none;transition:opacity .35s}
+.rot.out{opacity:0}
 .card{position:relative}
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(201,168,76,.13),transparent 45%);opacity:0;transition:opacity .3s}
 .card:hover::after{opacity:1}
@@ -244,7 +244,7 @@ footer{text-align:center;color:var(--muted-2);font-size:14px;padding:30px 0 40px
 .wa{position:fixed;bottom:18px;left:18px;z-index:30;display:flex;align-items:center;gap:8px;background:#1fa855;color:#fff;font-weight:800;border-radius:999px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.45);min-height:48px}
 .wa:hover{transform:translateY(-2px)}
 /* reveal */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
@@ -403,6 +403,7 @@ body.pg-contact .wa{display:none}
 html[lang=en] .links{gap:16px}html[lang=en] .links a{font-size:14.5px}html[lang=en] h1{font-size:clamp(34px,4.4vw,60px);line-height:1.15}html[lang=en] .wa{left:auto;right:18px}@media(max-width:900px){html[lang=en] .wa{right:12px}}
 </style>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59137fc1164e4f088327901691b00b39"}'></script><!-- End Cloudflare Web Analytics -->
+<!--iz-ga4-v1--><script>(function(){if(!/(^|\.)islamzidan\.com$/.test(location.hostname))return;var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id=G-99XY2GFJ62";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag("js",new Date());var r="";try{r=new URLSearchParams(location.search).get("r")||sessionStorage.getItem("izr_cur")||"";if(r)sessionStorage.setItem("izr_cur",r)}catch(e){}var c={};if(r){c.campaign_source="linkedin";c.campaign_medium="message";c.campaign_name=r}gtag("config","G-99XY2GFJ62",c);function ev(n,p){p=p||{};if(r)p.ref_code=r;p.page_path=location.pathname;gtag("event",n,p)}window.izEv=ev;document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href")||"";if(/wa\.me|whatsapp/i.test(h))ev("click_whatsapp");else if(/cal\.com|calendly/i.test(h))ev("click_cal");else if(/cv\/[^?#]*\.pdf/i.test(h))ev("download_cv",{file:h.replace(/.*\//,"")});else if(/case_study[^?#]*\.pdf/i.test(h))ev("download_case_pdf",{file:h.replace(/.*\//,"")});else if(/^mailto:/i.test(h))ev("click_email");else if(/linkedin\.com/i.test(h))ev("click_linkedin");else if(/live\/[a-z_]+\.html/i.test(h))ev("open_live",{live:h.replace(/.*live\/|\.html.*/g,"")})},true);document.addEventListener("submit",function(e){var f=e.target;if(f&&f.e)ev("case_pdf_submit",{sector:window.lmSec||""})},true);document.addEventListener("DOMContentLoaded",function(){[["hcR","hc_complete"],["qres","quiz_result"]].forEach(function(x){var el=document.getElementById(x[0]);if(!el||!window.MutationObserver)return;var done=0;new MutationObserver(function(){if(!done&&el.textContent.trim()){done=1;ev(x[1],{result:el.textContent.trim().slice(0,90)})}}).observe(el,{childList:true,subtree:true,characterData:true})})})})();</script>
 </head>
 <body>
 <div class="bg-glow"></div>
@@ -423,14 +424,14 @@ html[lang=en] .links{gap:16px}html[lang=en] .links a{font-size:14.5px}html[lang=
     <div>
       <div class="me"><img src="../../media/me.jpg" alt="Photo of Islam Zidan"><div><b>Islam Zidan</b><span>13+ years of experience · Saudi Arabia</span></div></div>
       <span class="eyebrow">Project cost control · Contracting companies</span>
-      <h1>Your projects' numbers know <span class="rot" id="rot">where the money leaks</span><br><em>I make them tell you.</em></h1>
+      <h1>Your projects' numbers know <span class="rot" id="rot">which project is over budget</span><br><em>I make them tell you.</em></h1>
       <p class="lead">I build one dashboard for contracting companies that tracks every project: spend against budget, expected cost to complete, commitments and cash flow. You see an overrun before it happens, not after the project closes.</p>
       <div class="proof rv in"><div><b><bdi>6.2</bdi> M SAR</b><span>of fuel sales analyzed — revealing that expenses consume 82% of gross profit</span></div><div><b><bdi>50,212</bdi> SAR</b><span>negative inventory uncovered at a fuel station & market complex</span></div><div><b><bdi>+786%</bdi></b><span>spike in abandoned calls surfaced within a single month</span></div></div>
       <div class="cta-row">
         <a class="btn btn-gold" href="#ba">See the difference yourself →</a>
         <a class="btn btn-ghost" href="#works">My Work</a>
       </div>
-      <p class="tiny" style="margin-top:12px">✓ Reply within 24 hours · ✓ Full confidentiality, NDA on request · ✓ I work remotely with any company · <a href="#hc" id="hcGo" style="color:var(--gold-2);font-weight:800">Check your numbers in 60 seconds →</a></p>
+      <p class="tiny" style="margin-top:12px">✓ Reply within 24 hours · ✓ Full confidentiality, NDA on request · ✓ I work remotely with any company · <a href="#hc" id="hcGo" style="color:var(--gold-2);font-weight:800;white-space:nowrap;display:inline-block;padding:4px 0">Check your numbers in 60 seconds →</a></p>
     </div>
     <div>
       <div class="screen">
@@ -445,7 +446,7 @@ html[lang=en] .links{gap:16px}html[lang=en] .links a{font-size:14.5px}html[lang=
   <div class="wrap">
     <div class="stats rv">
       <div class="stat"><b data-count="13" data-pre="+">+13</b><span>years in accounting and costing</span></div>
-      <div class="stat"><b data-count="6">6</b><span>sectors: contracting, manufacturing, trading, petroleum services…</span></div>
+      <div class="stat"><b data-count="5">5</b><span>sectors: contracting, manufacturing, trading & retail, fuel stations, petroleum services</span></div>
       <div class="stat"><b data-count="5">5</b><span>ERP systems I work with</span></div>
       <div class="stat"><b data-count="4">4</b><span>analytics tools: Excel · Power BI · Tableau · HTML</span></div>
     </div>
@@ -465,7 +466,7 @@ html[lang=en] .links{gap:16px}html[lang=en] .links a{font-size:14.5px}html[lang=
       <dl>
         <div><dt>Full name</dt><dd>Islam Mohamed Ahmed</dd></div>
         <div><dt>Current role</dt><dd>Chief Accountant & Financial Analyst at a multi-branch trading company · Najran, since 2024</dd></div>
-        <div><dt>Experience</dt><dd>13+ years across 6 sectors: contracting, manufacturing, trading & retail, fuel stations and petroleum services</dd></div>
+        <div><dt>Experience</dt><dd>13+ years across 5 sectors: contracting, manufacturing, trading & retail, fuel stations and petroleum services</dd></div>
         <div><dt>Specialty</dt><dd>Cost accounting, preparing and analyzing financial statements, budgets and variances, Zakat & VAT (ZATCA)</dd></div>
         <div><dt>Tools</dt><dd>5 ERP systems · Advanced Excel · Power BI · Tableau · SQL · Python</dd></div>
         <div><dt>Qualifications</dt><dd>B.Com in Accounting · Data Analysis Diploma · MOS Master</dd></div>
@@ -573,7 +574,7 @@ html[lang=en] .links{gap:16px}html[lang=en] .links a{font-size:14.5px}html[lang=
     <div class="head rv">
       <small>Case Studies</small>
       <h2>Real problems… and real numbers I uncovered</h2>
-      <p>Each study comes from an actual project: the challenge, what I built, and what the data revealed. Figures are from the projects themselves, without client names.</p>
+      <p>Each study comes from an actual project: the challenge, what I built, and what the data revealed. Figures come from real projects with client names removed; live demos use sample data with the same structure.</p>
     </div>
     <!--lm--><div class="lm rv" id="lm" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:1px solid rgba(232,196,122,.45);background:rgba(232,196,122,.07);border-radius:14px;padding:16px 18px;margin:0 0 22px"><div style="flex:1;min-width:240px"><small style="color:var(--gold-2);font-weight:800;letter-spacing:.5px">FREE PDF · 4 PAGES</small><h3 style="margin:4px 0 6px">SAR 33.8 M budget: which lines are burning it too fast?</h3><p style="margin:0">The full contracting case study: the lines heading for an overrun, the projection at close-out, the decision, and my 7-day method.</p></div><div style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:8px"><form class="lmf" style="display:flex;gap:8px;flex-wrap:wrap;width:100%" onsubmit="return lmGo(this)"><input type="email" name="e" required placeholder="Your work email" style="flex:1;min-width:200px;padding:11px 13px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;font:inherit"><button class="btn btn-gold sm" type="submit">Send me the PDF →</button></form><div class="lmok" hidden style="width:100%;font-weight:700">Done! Your copy is ready: <a class="btn btn-gold sm" href="../../media/contracting_case_study.pdf" target="_blank" rel="noopener" download>English PDF ⬇</a> <a class="btn btn-ghost sm" href="../../media/contracting_case_study_ar.pdf" target="_blank" rel="noopener" download>Arabic PDF ⬇</a></div><script>function lmGo(f){var e=f.e.value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){f.e.setCustomValidity("Please enter a valid email.");f.e.reportValidity();f.e.setCustomValidity("");return false}var b=new URLSearchParams();b.append("emailAddress",e);b.append("entry.1496385418","contracting");b.append("entry.230565921","English");try{fetch("https://docs.google.com/forms/d/e/1FAIpQLScj9vYYAXKlNU_wqf9stFeZcDa0l0VTxq1om5j3mmZJx1VVoA/formResponse",{method:"POST",mode:"no-cors",body:b})}catch(x){}f.style.display="none";f.parentNode.querySelector(".lmok").hidden=false;return false}</script><a href="https://wa.me/966535212052?text=Hi%20Islam%2C%20please%20send%20me%20the%20contracting%20case%20study%20%28PDF%29." target="_blank" rel="noopener" class="lmwa" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:stretch;background:#25D366;color:#fff;font-weight:800;font-size:16px;padding:12px 18px;border-radius:12px;text-decoration:none;box-shadow:0 6px 18px rgba(37,211,102,.35)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg>Get it instantly on WhatsApp</a></div></div><!--/lm-->
     <div class="cases">
@@ -614,7 +615,7 @@ html[lang=en] .links{gap:16px}html[lang=en] .links a{font-size:14.5px}html[lang=
             <h4>The challenge</h4><p>A station selling 3 fuel types. Sales exceed SAR 6 million, but net profit doesn’t reflect that volume, and nobody knows which product or expense is the cause.</p>
             <h4>What I built</h4><ul class="ticks"><li>31 Tableau worksheets: an overview dashboard plus one per fuel type (91, 95 and diesel)</li><li>15 interactive actions: clicking a month, product or account filters the whole dashboard</li><li>Profit by customer, and fuel volume leaving without a sale (shortage and internal consumption)</li></ul>
           </div>
-          <div class="cs-res"><h4>What the data revealed</h4><div class="cstats"><div class="cstat"><span>Total sales</span><b>6,240,394 SAR</b><small>vs. purchases of 6,135,209</small></div><div class="cstat"><span>Gross profit</span><b>532,221 SAR</b><small>A thin margin, typical of fuel retail</small></div><div class="cstat"><span>Expenses</span><b>437,955 SAR</b><small>82% of gross profit</small></div><div class="cstat"><span>Net profit</span><b>94,265 SAR</b><small>Only 1.5% of sales</small></div></div>
+          <div class="cs-res"><h4>What the data revealed</h4><div class="cstats"><div class="cstat"><span>Total sales</span><b>6,240,394 SAR</b><small>Cost of goods sold: 5,708,173</small></div><div class="cstat"><span>Gross profit</span><b>532,221 SAR</b><small>A thin margin, typical of fuel retail</small></div><div class="cstat"><span>Expenses</span><b>437,955 SAR</b><small>82% of gross profit</small></div><div class="cstat"><span>Net profit</span><b>94,265 SAR</b><small>Only 1.5% of sales</small></div></div>
             <p class="cs-why"><b>Why it matters to the decision-maker:</b> Management learned the problem wasn’t sales but expenses — every extra riyal of expense eats a large share of a thin profit.</p><p class="cs-dec"><b>Decision after the findings:</b> Review expenses line by line and set a monthly cap for each, instead of focusing on growing sales.</p>
             <div class="cta-row"><a class="btn btn-gold sm" href="../../live/fuel_en.html">Try the live version →</a></div></div>
         </div>
@@ -628,7 +629,7 @@ html[lang=en] .links{gap:16px}html[lang=en] .links a{font-size:14.5px}html[lang=
             <h4>The challenge</h4><p>A business with two industrial branches. Each branch has separate accounts in the system, and management needs a clear monthly income statement comparing the two quickly.</p>
             <h4>What I built</h4><ul class="ticks"><li>An interactive P&L for each branch, ordered from revenue down to net profit</li><li>Month filter, expense analysis by category, and account statements with instant search</li><li>Export the detailed statement to PDF</li></ul>
           </div>
-          <div class="cs-res"><h4>What the data revealed</h4><div class="cstats"><div class="cstat"><span>Plastics sales</span><b>3,520,472 SAR</b><small>Jan–Apr 2026</small></div><div class="cstat"><span>Plastics net margin</span><b>4.93%</b><small>Net profit 167,580</small></div><div class="cstat"><span>Packaging sales</span><b>570,727 SAR</b><small>Same period</small></div><div class="cstat"><span>Packaging net margin</span><b>15.72%</b><small>Net profit 88,154</small></div><div class="cstat"><span>Plastics returns</span><b>118,588 SAR</b><small>3.4% of sales</small></div></div>
+          <div class="cs-res"><h4>What the data revealed</h4><div class="cstats"><div class="cstat"><span>Plastics sales</span><b>3,520,472 SAR</b><small>Net of returns & discounts: 3,401,884 (Jan–Apr 2026)</small></div><div class="cstat"><span>Plastics net margin</span><b>4.93%</b><small>Net profit 167,580</small></div><div class="cstat"><span>Packaging sales</span><b>570,727 SAR</b><small>Net of returns & discounts: 560,648</small></div><div class="cstat"><span>Packaging net margin</span><b>15.72%</b><small>Net profit 88,154</small></div><div class="cstat"><span>Plastics returns</span><b>118,588 SAR</b><small>3.4% of sales</small></div></div>
             <p class="cs-why"><b>Why it matters to the decision-maker:</b> The biggest branch by sales is not the most profitable. Packaging earns three times the plastics margin, and returns deserve a separate review.</p><p class="cs-dec"><b>Decision after the findings:</b> Review the plastics branch pricing and margin, and examine returns in a separate report before any expansion.</p>
             <div class="cta-row"><a class="btn btn-gold sm" href="../../live/factory_en.html">Try the live version →</a></div></div>
         </div>
@@ -831,7 +832,7 @@ html[lang=en] .links{gap:16px}html[lang=en] .links a{font-size:14.5px}html[lang=
       <form class="reqf" id="reqf" onsubmit="return false">
         <label>Name<input id="fN" autocomplete="name" placeholder="Your name"></label>
         <label>Company<input id="fC" autocomplete="organization" placeholder="Company name (optional)"></label>
-        <label>Sector<select id="fS"><option>Contracting</option><option>Fuel stations</option><option>Trading & retail</option><option>Manufacturing</option><option>Services</option><option>Other</option></select></label>
+        <label>Sector<select id="fS"><option value="" class="fS-ph">— Choose your sector —</option><option>Contracting</option><option>Fuel stations</option><option>Trading & retail</option><option>Manufacturing</option><option>Services</option><option>Other</option></select></label>
         <label>Service<select id="fP"><option>Free analysis of one question</option><option>One-time cost review</option><option>Custom KPI dashboard</option><option>Monthly cost report</option><option>Request a quote</option></select></label>
         <label class="full">Your question or what you need<textarea id="fQ" placeholder="e.g. Which of my branches is actually profitable?"></textarea></label>
         <div class="full cta-row" style="justify-content:center"><a class="btn btn-gold" id="fWa" href="https://wa.me/966535212052" target="_blank" rel="noopener">Send via WhatsApp</a><a class="btn btn-ghost" id="fMail" href="mailto:islamzidan92@gmail.com">Send by email</a></div>
@@ -887,7 +888,7 @@ html[lang=en] .links{gap:16px}html[lang=en] .links a{font-size:14.5px}html[lang=
   function countUp(){[].forEach.call(document.querySelectorAll('[data-count]'),function(el){var t=+el.dataset.count,p=el.dataset.pre||'',st=null;function f(ts){if(!st)st=ts;var k=Math.min((ts-st)/1100,1);el.textContent=p+Math.round(t*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
   countUp();
   // rotating phrase
-  var ph=['where the money leaks','which project is over budget','which branch really makes money','which item sells at a loss'],pi=0,rot=document.getElementById('rot');
+  var ph=['which project is over budget'],pi=0,rot=document.getElementById('rot');/*iz-rot-h*/(function(){function fx(){var h=rot.closest('h1');if(!h)return;h.style.minHeight='';var o=rot.textContent,m=0;ph.forEach(function(x){rot.textContent=x;m=Math.max(m,h.offsetHeight)});rot.textContent=o;h.style.minHeight=m+'px'}fx();addEventListener('resize',fx);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fx)})();
   setInterval(function(){rot.classList.add('out');setTimeout(function(){pi=(pi+1)%ph.length;rot.textContent=ph[pi];rot.classList.remove('out')},350)},2800);
   // spotlight
   [].forEach.call(document.querySelectorAll('.card'),function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
@@ -907,7 +908,7 @@ html[lang=en] .links{gap:16px}html[lang=en] .links a{font-size:14.5px}html[lang=
   [].forEach.call(document.querySelectorAll('details.case'),function(d){d.addEventListener('toggle',function(){var v=d.querySelector('video');if(v){if(d.open){v.play&&v.play().catch(function(){})}else{v.pause&&v.pause()}}
     if(d.open){[].forEach.call(document.querySelectorAll('details.case'),function(o){if(o!==d&&o.open)o.open=false})}})});
 
-  function fmsg(){var g=function(i){return (document.getElementById(i)||{}).value||''};return 'Hello Islam,\nName: '+g('fN')+'\nCompany: '+g('fC')+'\nSector: '+g('fS')+'\nService: '+g('fP')+'\nDetails: '+g('fQ')}
+  function fmsg(){var g=function(i){return (document.getElementById(i)||{}).value||''};return 'Hello Islam,\nName: '+g('fN')+'\nCompany: '+g('fC')+'\nSector: '+(g('fS')||'Not specified')+'\nService: '+g('fP')+'\nDetails: '+g('fQ')}
   function fupd(){var m=fmsg();var w=document.getElementById('fWa'),e=document.getElementById('fMail');if(w)w.href='https://wa.me/966535212052?text='+encodeURIComponent(m);if(e)e.href='mailto:islamzidan92@gmail.com?subject='+encodeURIComponent('Service request: '+(document.getElementById('fP')||{}).value)+'&body='+encodeURIComponent(m)}
   ['fN','fC','fS','fP','fQ'].forEach(function(i){var el=document.getElementById(i);if(el){el.addEventListener('input',fupd);el.addEventListener('change',fupd)}});fupd();
   var pages=[].slice.call(document.querySelectorAll('.page'));
@@ -920,7 +921,7 @@ html[lang=en] .links{gap:16px}html[lang=en] .links a{font-size:14.5px}html[lang=
     window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},0);if(id==='ba'&&window.__baEnter)setTimeout(window.__baEnter,500);if(id==='home'&&typeof countUp==='function')countUp();var sb=document.getElementById('secB');if(sec&&SECN[sec]){var fb=document.querySelector('#secF button[data-f="'+sec+'"]');if(fb)fb.click();if(sb){sb.hidden=false;sb.textContent='Selected for you: my work in the sector of '+SECN[sec]+' — you can see the rest under “All”.'}}else if(sb){sb.hidden=true}}
   window.addEventListener('hashchange',route);route();
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:"0px 0px -30px 0px"});
     [].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
   } else {[].forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.add('in')})}
 })();
@@ -966,5 +967,6 @@ html[lang=en] .links{gap:16px}html[lang=en] .links a{font-size:14.5px}html[lang=
 <script>[].forEach.call(document.querySelectorAll('.lang-sw'),function(a){a.onclick=function(e){e.preventDefault();location.href=a.dataset.to+location.hash}});</script>
 <script>/*iz-count-v1*/(function(){if(!/(^|\.)islamzidan\.com$/.test(location.hostname))return;var U="https://docs.google.com/forms/d/e/1FAIpQLSffmkKkkLUwS8DHRgZ1iZ-Kuo5YNYjG2iu9g08En8i8Z0KoHw/formResponse";function s(t){try{var b=new URLSearchParams();b.append("entry.1227711280",t);b.append("entry.1003896826",location.pathname+location.search+location.hash);if(!(navigator.sendBeacon&&navigator.sendBeacon(U,b)))fetch(U,{method:"POST",mode:"no-cors",body:b,keepalive:true})}catch(e){}}document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href")||"",t="";if(/wa\.me|whatsapp/i.test(h))t="واتساب";else if(/^mailto:/i.test(h))t="إيميل";else if(/cv\/[^?#]*\.pdf/i.test(h))t="تحميل السيرة";else if(/case_study[^?#]*\.pdf/i.test(h))t="تحميل الدراسة";else if(/cal\.com|calendly/i.test(h))t="حجز مكالمة";else if(/linkedin\.com/i.test(h))t="لينكدإن";else if(/live\/[a-z_]+\.html/i.test(h))t="فتح داشبورد "+h.replace(/.*live\/|\.html.*/g,"");if(t)s(t)},true);try{var r=new URLSearchParams(location.search).get("r");if(r&&!sessionStorage.getItem("izr"+r)){sessionStorage.setItem("izr"+r,1);s("زيارة من رسالة")}}catch(e){}document.addEventListener("submit",function(e){var f=e.target;s("نموذج "+((f&&(f.id||f.getAttribute("name")))||"form"))},true);})();</script>
 <script>window.addEventListener("load",function(){try{var b=document.querySelector('#secF button[data-f="contracting"]');if(b)b.click()}catch(e){}});</script>
+<script>/*iz-fs-v1*/(function(){var s=document.getElementById("fS");if(!s)return;var i=1;if(!i){var m=(location.hash+" "+(window.lmSec||"")).match(/contracting|fuel|retail|manufacturing/);if(m)i={contracting:1,fuel:2,retail:3,manufacturing:4}[m[0]]}if(i){s.selectedIndex=i;s.dispatchEvent(new Event("change"))}})();</script>
 </body>
 </html>

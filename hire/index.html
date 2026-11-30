@@ -223,8 +223,8 @@ footer{text-align:center;color:var(--muted-2);font-size:14px;padding:30px 0 40px
 .go a:hover{transform:translateY(-3px);border-color:var(--gold)}
 .go b{font-size:18px}.go span{color:var(--muted);font-size:14.5px}
 .go em{font-style:normal;color:var(--gold-2);font-size:22px}
-.rot{display:inline-block;color:var(--gold-2);border-bottom:3px solid rgba(201,168,76,.5);transition:opacity .35s,transform .35s}
-.rot.out{opacity:0;transform:translateY(-10px)}
+.rot{display:inline;color:var(--gold-2);text-decoration:underline;text-decoration-color:rgba(201,168,76,.5);text-decoration-thickness:3px;text-underline-offset:8px;text-decoration-skip-ink:none;transition:opacity .35s}
+.rot.out{opacity:0}
 .card{position:relative}
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(201,168,76,.13),transparent 45%);opacity:0;transition:opacity .3s}
 .card:hover::after{opacity:1}
@@ -244,7 +244,7 @@ footer{text-align:center;color:var(--muted-2);font-size:14px;padding:30px 0 40px
 .wa{position:fixed;bottom:18px;left:18px;z-index:30;display:flex;align-items:center;gap:8px;background:#1fa855;color:#fff;font-weight:800;border-radius:999px;padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.45);min-height:48px}
 .wa:hover{transform:translateY(-2px)}
 /* reveal */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
@@ -402,6 +402,7 @@ body.pg-contact .wa{display:none}
 .toast.on{opacity:1}
 </style>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "59137fc1164e4f088327901691b00b39"}'></script><!-- End Cloudflare Web Analytics -->
+<!--iz-ga4-v1--><script>(function(){if(!/(^|\.)islamzidan\.com$/.test(location.hostname))return;var s=document.createElement("script");s.async=1;s.src="https://www.googletagmanager.com/gtag/js?id=G-99XY2GFJ62";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag("js",new Date());var r="";try{r=new URLSearchParams(location.search).get("r")||sessionStorage.getItem("izr_cur")||"";if(r)sessionStorage.setItem("izr_cur",r)}catch(e){}var c={};if(r){c.campaign_source="linkedin";c.campaign_medium="message";c.campaign_name=r}gtag("config","G-99XY2GFJ62",c);function ev(n,p){p=p||{};if(r)p.ref_code=r;p.page_path=location.pathname;gtag("event",n,p)}window.izEv=ev;document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href")||"";if(/wa\.me|whatsapp/i.test(h))ev("click_whatsapp");else if(/cal\.com|calendly/i.test(h))ev("click_cal");else if(/cv\/[^?#]*\.pdf/i.test(h))ev("download_cv",{file:h.replace(/.*\//,"")});else if(/case_study[^?#]*\.pdf/i.test(h))ev("download_case_pdf",{file:h.replace(/.*\//,"")});else if(/^mailto:/i.test(h))ev("click_email");else if(/linkedin\.com/i.test(h))ev("click_linkedin");else if(/live\/[a-z_]+\.html/i.test(h))ev("open_live",{live:h.replace(/.*live\/|\.html.*/g,"")})},true);document.addEventListener("submit",function(e){var f=e.target;if(f&&f.e)ev("case_pdf_submit",{sector:window.lmSec||""})},true);document.addEventListener("DOMContentLoaded",function(){[["hcR","hc_complete"],["qres","quiz_result"]].forEach(function(x){var el=document.getElementById(x[0]);if(!el||!window.MutationObserver)return;var done=0;new MutationObserver(function(){if(!done&&el.textContent.trim()){done=1;ev(x[1],{result:el.textContent.trim().slice(0,90)})}}).observe(el,{childList:true,subtree:true,characterData:true})})})})();</script>
 </head>
 <body>
 <div class="bg-glow"></div>
@@ -444,7 +445,7 @@ body.pg-contact .wa{display:none}
   <div class="wrap">
     <div class="stats rv">
       <div class="stat"><b data-count="13" data-pre="+">+13</b><span>سنة خبرة في المحاسبة والتكاليف</span></div>
-      <div class="stat"><b data-count="6">6</b><span>قطاعات: مقاولات، صناعة، تجارة، خدمات بترولية…</span></div>
+      <div class="stat"><b data-count="5">5</b><span>قطاعات: مقاولات، صناعة، تجارة وتجزئة، محطات وقود، خدمات بترولية</span></div>
       <div class="stat"><b data-count="5">5</b><span>أنظمة ERP أعمل عليها</span></div>
       <div class="stat"><b data-count="4">4</b><span>أدوات تحليل: Excel · Power BI · Tableau · HTML</span></div>
     </div>
@@ -452,7 +453,7 @@ body.pg-contact .wa{display:none}
       <div class="rq-h"><div><small>للمسؤول عن التوظيف · الملخص في 10 ثوانٍ</small><h2>إسلام محمد أحمد — رئيس حسابات · مدير محاسبة التكاليف · محلل مالي</h2></div></div>
       <dl>
         <div><dt>الأدوار المناسبة</dt><dd>رئيس حسابات / مدير حسابات · مدير محاسبة التكاليف · محلل مالي FP&amp;A</dd></div>
-        <div><dt>الخبرة</dt><dd>+13 سنة · 6 قطاعات منها المقاولات والصناعة ومحطات الوقود</dd></div>
+        <div><dt>الخبرة</dt><dd>+13 سنة · 5 قطاعات منها المقاولات والصناعة ومحطات الوقود</dd></div>
         <div><dt>الحالة</dt><dd>إقامة سارية · متاح للانضمام فوراً</dd></div>
         <div><dt>الموقع</dt><dd>نجران — أقبل الانتقال لأي مدينة في المملكة، أو عن بُعد / هجين</dd></div>
         <div><dt>الأنظمة والأدوات</dt><dd>5 أنظمة ERP · Excel متقدم · Power BI · Tableau · SQL · Python</dd></div>
@@ -563,7 +564,7 @@ body.pg-contact .wa{display:none}
     <div class="head rv">
       <small>دراسات الحالة</small>
       <h2>مشاكل حقيقية… وأرقام حقيقية كشفتها</h2>
-      <p>كل دراسة من مشروع فعلي: التحدي، وما بنيته، وما أظهرته البيانات. الأرقام من المشاريع نفسها بدون أسماء العملاء.</p>
+      <p>كل دراسة من مشروع فعلي: التحدي، وما بنيته، وما أظهرته البيانات. الأرقام من مشاريع فعلية بعد إخفاء أسماء العملاء، والنسخ الحية ببيانات تجريبية بنفس الهيكل.</p>
     </div>
     <div class="cases">
       <details class="case rv" open>
@@ -589,7 +590,7 @@ body.pg-contact .wa{display:none}
             <h4>التحدي</h4><p>محطة تبيع 3 أنواع وقود. المبيعات تتجاوز 6 ملايين ريال، لكن صافي الربح لا يعكس هذا الحجم، ولا يُعرف أي صنف وأي مصروف هو السبب.</p>
             <h4>ما بنيته</h4><ul class="ticks"><li>31 ورقة عمل في Tableau: لوحة عامة ولوحة لكل نوع وقود (91 و95 والديزل)</li><li>15 إجراء تفاعلي: الضغط على شهر أو صنف أو حساب يفلتر اللوحة كلها</li><li>الأرباح حسب العميل، وكمية الوقود الخارجة بدون بيع (العجز واستهلاكات المؤسسة)</li></ul>
           </div>
-          <div class="cs-res"><h4>ما كشفته البيانات</h4><div class="cstats"><div class="cstat"><span>إجمالي المبيعات</span><b>6,240,394 ر.س</b><small>مقابل مشتريات 6,135,209</small></div><div class="cstat"><span>مجمل الربح</span><b>532,221 ر.س</b><small>هامش ضيق بطبيعة نشاط الوقود</small></div><div class="cstat"><span>المصروفات</span><b>437,955 ر.س</b><small>82% من مجمل الربح</small></div><div class="cstat"><span>صافي الربح</span><b>94,265 ر.س</b><small>1.5% فقط من المبيعات</small></div></div>
+          <div class="cs-res"><h4>ما كشفته البيانات</h4><div class="cstats"><div class="cstat"><span>إجمالي المبيعات</span><b>6,240,394 ر.س</b><small>تكلفة البضاعة المباعة 5,708,173</small></div><div class="cstat"><span>مجمل الربح</span><b>532,221 ر.س</b><small>هامش ضيق بطبيعة نشاط الوقود</small></div><div class="cstat"><span>المصروفات</span><b>437,955 ر.س</b><small>82% من مجمل الربح</small></div><div class="cstat"><span>صافي الربح</span><b>94,265 ر.س</b><small>1.5% فقط من المبيعات</small></div></div>
             <p class="cs-why"><b>لماذا يهم صاحب القرار:</b> الإدارة عرفت أن المشكلة ليست في المبيعات بل في المصروفات، وأن كل ريال مصروف إضافي يأكل جزءاً كبيراً من ربح ضيق.</p><p class="cs-dec"><b>القرار بعد الكشف:</b> مراجعة المصروفات بنداً بنداً ووضع سقف شهري لكل بند، بدل التركيز على زيادة المبيعات.</p>
             <div class="cta-row"><a class="btn btn-gold sm" href="../live/fuel.html">جرّب النسخة الحية ←</a></div></div>
         </div>
@@ -603,7 +604,7 @@ body.pg-contact .wa{display:none}
             <h4>التحدي</h4><p>منشأة بفرعين صناعيين. كل فرع له حسابات منفصلة في النظام، والإدارة تحتاج قائمة دخل شهرية واضحة تقارن الفرعين بسرعة.</p>
             <h4>ما بنيته</h4><ul class="ticks"><li>قائمة أرباح وخسائر تفاعلية لكل فرع، مرتبة محاسبياً من الإيرادات حتى صافي الربح</li><li>فلتر للأشهر، وتحليل للمصاريف حسب الفئة، وكشف حسابات مع بحث فوري</li><li>تصدير الكشف التفصيلي PDF</li></ul>
           </div>
-          <div class="cs-res"><h4>ما كشفته البيانات</h4><div class="cstats"><div class="cstat"><span>مبيعات البلاستيك</span><b>3,520,472 ر.س</b><small>يناير–أبريل 2026</small></div><div class="cstat"><span>صافي هامش البلاستيك</span><b>4.93%</b><small>صافي ربح 167,580</small></div><div class="cstat"><span>مبيعات التغليف</span><b>570,727 ر.س</b><small>نفس الفترة</small></div><div class="cstat"><span>صافي هامش التغليف</span><b>15.72%</b><small>صافي ربح 88,154</small></div><div class="cstat"><span>مردودات البلاستيك</span><b>118,588 ر.س</b><small>3.4% من المبيعات</small></div></div>
+          <div class="cs-res"><h4>ما كشفته البيانات</h4><div class="cstats"><div class="cstat"><span>مبيعات البلاستيك</span><b>3,520,472 ر.س</b><small>الصافي بعد المردودات والخصومات 3,401,884 (يناير–أبريل 2026)</small></div><div class="cstat"><span>صافي هامش البلاستيك</span><b>4.93%</b><small>صافي ربح 167,580</small></div><div class="cstat"><span>مبيعات التغليف</span><b>570,727 ر.س</b><small>الصافي بعد المردودات والخصومات 560,648</small></div><div class="cstat"><span>صافي هامش التغليف</span><b>15.72%</b><small>صافي ربح 88,154</small></div><div class="cstat"><span>مردودات البلاستيك</span><b>118,588 ر.س</b><small>3.4% من المبيعات</small></div></div>
             <p class="cs-why"><b>لماذا يهم صاحب القرار:</b> الفرع الأكبر في المبيعات ليس الأعلى ربحية. التغليف يحقق ثلاثة أضعاف هامش البلاستيك، والمردودات تستحق مراجعة مستقلة.</p><p class="cs-dec"><b>القرار بعد الكشف:</b> مراجعة تسعير فرع البلاستيك وهامشه، وفحص المردودات بتقرير مستقل قبل أي توسع.</p>
             <div class="cta-row"><a class="btn btn-gold sm" href="../live/factory.html">جرّب النسخة الحية ←</a></div></div>
         </div>
@@ -776,7 +777,7 @@ body.pg-contact .wa{display:none}
     </div>
     <div class="svc">
       <div class="pk hot rv"><span class="when">منذ يوليو 2024 · نجران</span><h3>رئيس حسابات ومحلل مالي</h3><ul><li>مؤسسة تجارية متعددة الفروع</li><li>قوائم أرباح وخسائر تفاعلية لكل فرع</li><li>أداة لتحويل فواتير الموردين إلى إكسل للاستيراد المباشر</li></ul><div class="price">الدور الحالي</div></div>
-      <div class="pk rv"><span class="when">+13 سنة</span><h3>خبرة قطاعية</h3><ul><li>المقاولات وتكاليف المشاريع</li><li>الصناعة: التكاليف المعيارية وتكلفة الوحدة (BOM)</li><li>التجارة والتجزئة ومحطات الوقود</li><li>الخدمات البترولية</li></ul><div class="price">6 قطاعات</div></div>
+      <div class="pk rv"><span class="when">+13 سنة</span><h3>خبرة قطاعية</h3><ul><li>المقاولات وتكاليف المشاريع</li><li>الصناعة: التكاليف المعيارية وتكلفة الوحدة (BOM)</li><li>التجارة والتجزئة ومحطات الوقود</li><li>الخدمات البترولية</li></ul><div class="price">5 قطاعات</div></div>
       <div class="pk rv"><span class="when">الأدوار التي أتقدم لها</span><h3>أين أفيدك أكثر</h3><ul><li>مدير حسابات / رئيس حسابات</li><li>مدير محاسبة التكاليف / مراقب تكاليف</li><li>محلل مالي (FP&amp;A)</li><li>مدير مالي</li></ul><div class="price">دوام كامل · حضوري أو هجين</div></div>
     </div>
     <div class="mini" style="margin-top:22px">
@@ -873,7 +874,7 @@ body.pg-contact .wa{display:none}
   function countUp(){[].forEach.call(document.querySelectorAll('[data-count]'),function(el){var t=+el.dataset.count,p=el.dataset.pre||'',st=null;function f(ts){if(!st)st=ts;var k=Math.min((ts-st)/1100,1);el.textContent=p+Math.round(t*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
   countUp();
   // rotating phrase
-  var ph=['أين يضيع المال','أي مشروع يتجاوز ميزانيته','أي فرع يربح فعلاً','أي صنف يبيع بخسارة'],pi=0,rot=document.getElementById('rot');
+  var ph=['أين يضيع المال','أي مشروع يتجاوز ميزانيته','أي فرع يربح فعلاً','أي صنف يبيع بخسارة'],pi=0,rot=document.getElementById('rot');/*iz-rot-h*/(function(){function fx(){var h=rot.closest('h1');if(!h)return;h.style.minHeight='';var o=rot.textContent,m=0;ph.forEach(function(x){rot.textContent=x;m=Math.max(m,h.offsetHeight)});rot.textContent=o;h.style.minHeight=m+'px'}fx();addEventListener('resize',fx);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fx)})();
   setInterval(function(){rot.classList.add('out');setTimeout(function(){pi=(pi+1)%ph.length;rot.textContent=ph[pi];rot.classList.remove('out')},350)},2800);
   // spotlight
   [].forEach.call(document.querySelectorAll('.card'),function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
@@ -902,7 +903,7 @@ body.pg-contact .wa{display:none}
     window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},0);if(id==='ba'&&window.__baEnter)setTimeout(window.__baEnter,500);if(id==='home'&&typeof countUp==='function')countUp();var cs=null;try{if(sec&&SECN[sec])sessionStorage.setItem('cvsec',sec);cs=sessionStorage.getItem('cvsec')}catch(e){cs=sec}if(cs&&!/^(contracting|fuel|factory|retail)$/.test(cs))cs=null;[].forEach.call(document.querySelectorAll('.cv-dl'),function(a){a.href='../cv/Islam_Mohamed_Ahmed_CV'+(cs?'_'+cs:'')+'.pdf'});var sb=document.getElementById('secB');if(sec&&SECN[sec]){var fb=document.querySelector('#secF button[data-f="'+sec+'"]');if(fb)fb.click();if(sb){sb.hidden=false;sb.textContent='مختار لك: أعمالي في قطاع '+SECN[sec]+' — ويمكنك رؤية البقية من «الكل».'}}else if(sb){sb.hidden=true}}
   window.addEventListener('hashchange',route);route();/*__cvsave: داخل Claude التحميل بيتم عن طريق downloads، وعلى أي دومين عادي اللينك بيشتغل لوحده*/var __dl=null;if(window.claude&&window.claude.use){window.claude.use('downloads').then(function(d){__dl=d}).catch(function(){})}[].forEach.call(document.querySelectorAll('.cv-dl'),function(a){a.addEventListener('click',function(e){if(!__dl)return;e.preventDefault();var u=a.getAttribute('href'),n=u.split('/').pop();fetch(u).then(function(r){return r.blob()}).then(function(bl){return __dl.save({filename:n,data:bl})}).catch(function(){})})});[].forEach.call(document.querySelectorAll('.lang-sw'),function(a){a.onclick=function(e){e.preventDefault();location.href=a.dataset.to+location.hash}});[].forEach.call(document.querySelectorAll('#secLinks button'),function(b){b.onclick=function(e){e.preventDefault();e.stopPropagation();var u=location.href.split('#')[0]+'#sec-'+b.dataset.s;var ok=function(){b.textContent='تم النسخ ✓';setTimeout(function(){b.textContent='نسخ الرابط'},1600)};var fb=function(){b.textContent=u;b.style.userSelect='all'};if(navigator.clipboard){navigator.clipboard.writeText(u).then(ok,fb)}else{fb()}}});
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:0,rootMargin:"0px 0px -30px 0px"});
     [].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
   } else {[].forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.add('in')})}
 })();
