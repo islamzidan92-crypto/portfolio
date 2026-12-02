@@ -358,7 +358,7 @@ body.iza-on .wa{display:none!important}@media(max-width:560px){.iza-p{left:0;rig
         log("سؤال", "س: " + text + " ⇐ " + s0.id + " (نموذج " + s0.s.toFixed(3) + " · كلمات " + top.s.toFixed(2) + " · " + via + ")"); answer(BYID[s0.id]); return;
       }
       var cand = [];
-      if (sm) sm.slice(0, 3).forEach(function (r) { if (r.s >= 0.83) cand.push(r); });
+      if (sm) sm.slice(0, 3).forEach(function (r) { if (r.s >= 0.845 && r.s >= s0.s - 0.012) cand.push(r); });
       kw.slice(0, 3).forEach(function (r) { if (r.s >= 0.3 && !cand.some(function (c) { return c.id === r.id; })) cand.push(r); });
       if (cand.length) { log("سؤال", "س: " + text + " ⇐ اقتراحات " + cand.slice(0, 3).map(function (c) { return c.id; }).join("،") + " (كلمات " + top.s.toFixed(2) + (s0 ? " · نموذج " + s0.s.toFixed(3) : "") + " · " + via + ")"); suggest(cand.slice(0, 3), text); return; }
       log("بدون إجابة", "س: " + text + " (كلمات " + top.s.toFixed(2) + (s0 ? " · نموذج " + s0.s.toFixed(3) : "") + " · " + via + ")"); miss(text);
