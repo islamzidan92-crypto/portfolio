@@ -109,35 +109,38 @@
     return Object.keys(best).map(function (k) { return { id: k, s: best[k] }; }).sort(function (x, y) { return y.s - x.s; });
   }
 
-  /* ---------- الطبقة 2: نموذج فهم المعنى (اختياري، في المتصفح) ---------- */
-  var SEM = { st: 0, ext: null, vec: null }; // st: 0 لم يبدأ، 1 بيحمّل، 2 جاهز، -1 متاح
+  /* ---------- الطبقة 2: نموذج فهم المعنى (اختياري، في Web Worker عشان الصفحة ماتعلّقش) ---------- */
+  var SEM = { st: 0, w: null, n: 0, cb: {} }; // st: 0 لم يبدأ، 1 بيحمّل، 2 جاهز، -1 متاح
   function semOK() {
     var c = navigator.connection || {};
     if (c.saveData || /2g/.test(c.effectiveType || "")) return false;
     if (navigator.deviceMemory && navigator.deviceMemory < 4) return false;
-    return !!window.WebAssembly && !window.IZ_ASK_NOSEM;
+    return !!window.WebAssembly && !!window.Worker && !window.IZ_ASK_NOSEM;
   }
+  var WCODE = "var ext=null,vec=null;self.onmessage=async function(e){var m=e.data;try{if(m.t==='init'){var T=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2');ext=await T.pipeline('feature-extraction','Xenova/multilingual-e5-small',{dtype:'q8'});vec=[];for(var j=0;j<m.docs.length;j+=8){var o=await ext(m.docs.slice(j,j+8),{pooling:'mean',normalize:true});var d=o.dims[1];for(var i=0;i<o.dims[0];i++)vec.push(o.data.slice(i*d,(i+1)*d));}self.postMessage({t:'ready'});}else if(m.t==='q'){var q=await ext(['query: '+m.q],{pooling:'mean',normalize:true});var v=q.data;var r=vec.map(function(w,i){var s=0;for(var k=0;k<w.length;k++)s+=w[k]*v[k];return s});self.postMessage({t:'r',id:m.id,r:r});}}catch(err){self.postMessage({t:'err',id:m.id,e:String(err)})}};";
   function semLoad() {
     if (SEM.st || !semOK()) return;
     SEM.st = 1;
-    import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.1.2").then(function (T) {
-      return T.pipeline("feature-extraction", "Xenova/multilingual-e5-small", { dtype: "q8" });
-    }).then(function (ext) {
-      SEM.ext = ext;
-      var txt = ITEMS.map(function (it) { return "passage: " + it.q + " | " + (it.v || []).join(" | "); });
-      return ext(txt, { pooling: "mean", normalize: true });
-    }).then(function (out) {
-      var d = out.dims[1], data = out.data; SEM.vec = [];
-      for (var i = 0; i < ITEMS.length; i++) SEM.vec.push(data.slice(i * d, (i + 1) * d));
-      SEM.st = 2; log("نموذج جاهز", "");
-    }).catch(function (e) { SEM.st = -1; if (window.console) console.warn("[iz-ask] semantic off", e); });
+    try {
+      SEM.w = new Worker(URL.createObjectURL(new Blob([WCODE], { type: "text/javascript" })), { type: "module" });
+      SEM.w.onmessage = function (e) {
+        var m = e.data;
+        if (m.t === "ready") { SEM.st = 2; log("نموذج جاهز", ""); }
+        else if (m.t === "r" && SEM.cb[m.id]) { SEM.cb[m.id](m.r); delete SEM.cb[m.id]; }
+        else if (m.t === "err") { if (SEM.st === 1) SEM.st = -1; if (SEM.cb[m.id]) { SEM.cb[m.id](null); delete SEM.cb[m.id]; } }
+      };
+      SEM.w.onerror = function () { SEM.st = -1; };
+      SEM.w.postMessage({ t: "init", docs: ITEMS.map(function (it) { return "passage: " + it.q + " | " + (it.v || []).join(" | "); }) });
+    } catch (e) { SEM.st = -1; }
   }
   function semSearch(q) {
     if (SEM.st !== 2) return Promise.resolve(null);
-    return SEM.ext(["query: " + q], { pooling: "mean", normalize: true }).then(function (o) {
-      var v = o.data, r = SEM.vec.map(function (w, i) { var s = 0; for (var k = 0; k < w.length; k++) s += w[k] * v[k]; return { id: ITEMS[i].id, s: s }; });
-      return r.sort(function (a, b) { return b.s - a.s; });
-    }).catch(function () { return null; });
+    return new Promise(function (res) {
+      var id = ++SEM.n, done = false;
+      SEM.cb[id] = function (r) { if (done) return; done = true; res(r ? r.map(function (s, i) { return { id: ITEMS[i].id, s: s }; }).sort(function (a, b) { return b.s - a.s; }) : null); };
+      setTimeout(function () { if (!done) { done = true; delete SEM.cb[id]; res(null); } }, 4000);
+      SEM.w.postMessage({ t: "q", id: id, q: q });
+    });
   }
 
   /* ---------- الإجراءات (الأزرار تحت كل إجابة) ---------- */
@@ -243,7 +246,7 @@ body.iza-on .wa{display:none!important}@media(max-width:560px){.iza-p{left:0;rig
 
   function build() {
     P = el("div", "iza-p"); P.setAttribute("role", "dialog"); P.setAttribute("aria-label", "اسأل إسلام");
-    P.innerHTML = '<div class="iza-h"><img src="' + AV + '" alt=""><div><div class="n">إسلام زيدان</div><div class="s"><i></i>' + M.sub + '</div></div><div class="iza-hb"><button class="iza-spk" title="شغّل الصوت: الردود تتقال لك" aria-label="الصوت">🔈</button><button class="iza-x" title="إغلاق" aria-label="إغلاق">✕</button></div></div>'
+    P.innerHTML = '<div class="iza-h"><img src="' + AV + '" alt=""><div><div class="n">' + (M.name || "إسلام زيدان") + '</div><div class="s"><i></i>' + M.sub + '</div></div><div class="iza-hb"><button class="iza-spk" title="شغّل الصوت: الردود تتقال لك" aria-label="الصوت">🔈</button><button class="iza-x" title="إغلاق" aria-label="إغلاق">✕</button></div></div>'
       + '<div class="iza-m" aria-live="polite"></div><div class="iza-c"></div>'
       + '<div class="iza-i"><button class="iza-mic" title="اسأل بصوتك" aria-label="اسأل بصوتك">🎤</button><textarea rows="1" placeholder="اكتب سؤالك… أو اضغط 🎤 وتكلم"></textarea><button class="iza-go" aria-label="إرسال">➤</button></div>'
       + '<div class="iza-pv">' + M.privacy + '</div>';
@@ -267,7 +270,6 @@ body.iza-on .wa{display:none!important}@media(max-width:560px){.iza-p{left:0;rig
     if (!P) build(); P.style.display = "flex"; L.style.display = "none"; document.body.classList.add("iza-on");
     if (!OPENED) { OPENED = true; log("فتح", src || "زر"); }
     setTimeout(function () { if (innerWidth > 560) TA.focus(); }, 200);
-    semLoad();
   }
   function close() { P.style.display = "none"; L.style.display = ""; document.body.classList.remove("iza-on"); stopVoice(); }
   L.onclick = function () { open("زر"); };
@@ -298,38 +300,39 @@ body.iza-on .wa{display:none!important}@media(max-width:560px){.iza-p{left:0;rig
     MB.appendChild(b); scroll(); return b;
   }
   function askMissing(it) {
-    var b = botSay('آسف أن الإجابة لم تكفِ. ما الذي كان ناقصاً؟ اكتبه هنا وسيصلني مباشرة:<div class="iza-form"><input placeholder="مثلاً: أريد رقماً تقريبياً للسعر"><button>أرسل لإسلام</button></div>', null, true);
+    var b = botSay((DIAL === "eg" ? 'معلش إن الإجابة ماكفّتش. إيه اللي كان ناقص؟ اكتبه هنا وهيوصل لإسلام على طول:' : 'آسفة إن الإجابة ما كفّت. وش اللي كان ناقص؟ اكتبه هنا ويوصل لإسلام على طول:') + '<div class="iza-form"><input placeholder="مثلاً: أريد رقماً تقريبياً للسعر"><button>أرسل لإسلام</button></div>', null, true);
     var i = b.querySelector("input"), s = b.querySelector("button");
-    s.onclick = function () { var v = i.value.trim(); if (!v) return; log("الناقص", it.id + " | " + v); b.querySelector(".iza-form").outerHTML = "<div>وصلني، شكراً لك. سأضيفها للإجابة، ولو تحب رداً شخصياً الآن:</div>"; botSay("", null, true, ["wa"]); };
+    s.onclick = function () { var v = i.value.trim(); if (!v) return; log("الناقص", it.id + " | " + v); b.querySelector(".iza-form").outerHTML = DIAL === "eg" ? "<div>وصلت، شكراً! وإسلام هيضيفها للإجابة. ولو حابب رد شخصي دلوقتي:</div>" : "<div>وصلت، شكراً لك! وإسلام بيضيفها للإجابة. وإذا تبي رد شخصي الحين:</div>"; botSay("", null, true, ["wa"]); };
   }
   function leadCard() {
     if (LEAD) return; LEAD = true;
-    var b = botSay('تحب أرد عليك <b>بنفسي</b> بخصوص شركتك؟ اترك رقم واتساب أو بريداً، وأتواصل معك خلال 24 ساعة:<div class="iza-form"><input class="nm" placeholder="الاسم والشركة (اختياري)"><input class="ct" placeholder="واتساب أو البريد" inputmode="email"><button>أرسل</button></div>', null, true);
+    var b = botSay((DIAL === "eg" ? 'تحب إسلام يرد عليك <b>بنفسه</b> بخصوص شركتك؟ سيب رقم واتساب أو إيميل، ويكلمك خلال 24 ساعة:' : 'تبي إسلام يرد عليك <b>بنفسه</b> بخصوص شركتك؟ اترك رقم واتساب أو إيميل، ويتواصل معك خلال 24 ساعة:') + '<div class="iza-form"><input class="nm" placeholder="الاسم والشركة (اختياري)"><input class="ct" placeholder="واتساب أو البريد" inputmode="email"><button>أرسل</button></div>', null, true);
     var nm = b.querySelector(".nm"), ct = b.querySelector(".ct");
     b.querySelector("button").onclick = function () {
       var c = ct.value.trim();
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c) && !/^\+?[\d\s-]{8,}$/.test(c)) { ct.style.borderColor = "#ef5350"; ct.focus(); return; }
       log("تواصل", "✉ " + c + (nm.value.trim() ? " | " + nm.value.trim() : "") + " | أسئلته: " + HIST.slice(-5).join(" / "));
-      b.querySelector(".iza-form").outerHTML = "<div>✓ وصلني. سأتواصل معك خلال 24 ساعة إن شاء الله.</div>";
+      b.querySelector(".iza-form").outerHTML = "<div>✓ وصلت لإسلام، ويتواصل معك خلال 24 ساعة إن شاء الله.</div>";
     };
   }
 
+  function txt(it) { var t = it["s_" + DIAL] || it.s_sa; return t ? t.replace(/[<>&]/g, function (c) { return { "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]; }) : it.a; }
   function answer(it, how, q) {
     var t = typing();
     setTimeout(function () {
       t.remove();
-      botSay(it.a, it, false, it.act);
+      botSay(txt(it), it, false, it.act);
       chips(it.next && it.next.length ? it.next : (M.chips[SEC] || M.chips["default"]));
       if (SPEAK) speak(it);
       NQ++;
       if (!LEAD && (NQ >= 3 || /^(price|quote|free|how_start|fuel_free|con_free|call)$/.test(it.id) && NQ >= 2)) setTimeout(leadCard, 900);
-    }, 450 + Math.min(900, it.a.length * 3));
+    }, 450 + Math.min(900, txt(it).length * 3));
   }
   function suggest(list, q, how) {
     var t = typing();
     setTimeout(function () {
       t.remove();
-      var b = botSay("أظنك تقصد واحداً من هذه:", null, true);
+      var b = botSay(DIAL === "eg" ? "أظنك تقصد حاجة من دول:" : "أظنك تقصد وحدة من هذي:", null, true);
       var w = el("div", "iza-acts");
       list.forEach(function (r) { var it = BYID[r.id]; var a = el("a", "", it.q); a.href = "#"; a.onclick = function (e) { e.preventDefault(); log("اختار اقتراح", it.id + " | س: " + q); answer(it); }; w.appendChild(a); });
       b.appendChild(w); scroll();
@@ -338,14 +341,14 @@ body.iza-on .wa{display:none!important}@media(max-width:560px){.iza-p{left:0;rig
   function miss(q) {
     MISSES++;
     var t = typing();
-    setTimeout(function () { t.remove(); botSay(M.miss, null, true, ["wa", "cal"]); chips(M.chips[SEC] || M.chips["default"]); if (MISSES >= 2) leadCard(); }, 700);
+    setTimeout(function () { t.remove(); botSay(typeof M.miss === "object" ? (M.miss[DIAL] || M.miss.sa) : M.miss, null, true, ["wa", "cal"]); chips(M.chips[SEC] || M.chips["default"]); if (MISSES >= 2) leadCard(); }, 700);
   }
 
   function send(text, forcedId, byVoice) {
     text = String(text || "").trim(); if (!text) return;
     TA.value = ""; TA.style.height = "44px"; stopVoice();
     MB.appendChild(el("div", "iza-b me", text.replace(/[<>&]/g, function (c) { return { "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]; })));
-    scroll(); LAST_Q = text.slice(0, 200); HIST.push(LAST_Q); if (!forcedId) dial(text);
+    scroll(); LAST_Q = text.slice(0, 200); HIST.push(LAST_Q); if (!forcedId) dial(text); setTimeout(semLoad, 1500);
     if (byVoice && !SPEAK) { SPEAK = true; SPK.classList.add("on"); SPK.textContent = "🔊"; }
     if (forcedId) { log("سؤال", "زر: " + forcedId); answer(BYID[forcedId]); return; }
     var kw = kwSearch(text), top = kw[0] || { s: 0 }, via = byVoice ? "صوت" : "كتابة";
