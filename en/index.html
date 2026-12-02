@@ -440,7 +440,7 @@ html[lang=en] .links{gap:16px}html[lang=en] .links a{font-size:14.5px}html[lang=
     <div>
       <div class="screen">
         <div class="screen-in">
-          <video id="heroVid" src="../media/fuel.mp4" poster="../media/after_fuel.jpg" autoplay muted loop playsinline aria-label="Clips from dashboards I designed"></video>
+          <video id="heroVid" src="../media/en_fuel.mp4" poster="../media/en_fuel.jpg" autoplay muted loop playsinline aria-label="Clips from dashboards I designed"></video>
           <span class="tag" id="heroTag">Power BI · Fuel station & hypermarket complex</span>
         </div>
       </div>
@@ -708,7 +708,7 @@ html[lang=en] .links{gap:16px}html[lang=en] .links a{font-size:14.5px}html[lang=
     <div class="prod rv">
       <div class="tool-vid"><video src="../media/invoices_demo.mp4" poster="../media/invoices_demo.jpg" controls muted playsinline preload="none" aria-label="How-to video: Invoices-to-Excel Converter"></video><span>▶ Watch how it works</span></div>
       <div>
-        <span class="chip c-web">Any invoice layout · PDF, images and scans</span>
+        <span class="chip c-web">Multiple invoice layouts · PDF, images and scans</span>
         <h3>Invoices-to-Excel Converter</h3>
         <p>Upload supplier invoices as PDF and get an Excel file ready to import straight into your accounting software. No manual entry, no copy errors.</p>
         <ul class="ticks">
@@ -719,7 +719,7 @@ html[lang=en] .links{gap:16px}html[lang=en] .links a{font-size:14.5px}html[lang=
           <li>Saves fixed columns: branch, warehouse, account, cost center…</li>
           <li>Full, exportable log of converted invoices</li>
         </ul><p style="margin:14px 0 0"><a class="btn btn-gold sm" href="../live/invoices.html">Try the trial version →</a></p> 
-        <p style="margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(201,168,76,.10);border:1px solid rgba(201,168,76,.35);color:var(--gold-2);font-size:15px">The trial reads any invoice with any column names, Arabic or English, checks every row arithmetically and flags any doubtful cell. The full version for your company is set up for your invoice layouts and your accounting system.</p>
+        <p style="margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(201,168,76,.10);border:1px solid rgba(201,168,76,.35);color:var(--gold-2);font-size:15px">The trial reads text and scanned invoices in different layouts and column names, Arabic or English, checks every row arithmetically and flags any doubtful cell. The full version for your company is set up for your invoice layouts and your accounting system — send a sample and I’ll test it for you.</p>
       </div>
     </div>
     <div class="prod rv">
@@ -860,14 +860,14 @@ html[lang=en] .links{gap:16px}html[lang=en] .links a{font-size:14.5px}html[lang=
   var clips=[
     ['../media/pbi_alerts.mp4','Power BI · Fuel station & hypermarket complex'],
     ['../media/contracting.mp4','HTML · Projects & budget dashboard'],
-    ['../media/fuel.mp4','Tableau · Fuel station financial analysis'],
+    ['../media/en_fuel.mp4','Tableau · Fuel station financial analysis'],
     ['../media/callcenter.mp4','Power BI · Call center performance'],
     ['../media/sales.mp4','Excel · Interactive sales dashboard'],
     ['../media/sales2.mp4','Excel · Second sales design']
   ];
   var v=document.getElementById('heroVid'),tag=document.getElementById('heroTag'),dots=document.getElementById('dots'),i=0,t;
   clips.forEach(function(c,k){var b=document.createElement('button');b.setAttribute('aria-label','Show '+c[1]);b.onclick=function(){go(k)};dots.appendChild(b)});
-  var posters=['../media/pbi_alerts.jpg','../media/contracting.jpg','../media/after_fuel.jpg','../media/after_callcenter.jpg','../media/after_sales1.jpg','../media/after_sales1.jpg'];
+  var posters=['../media/pbi_alerts.jpg','../media/contracting.jpg','../media/en_fuel.jpg','../media/after_callcenter.jpg','../media/after_sales1.jpg','../media/after_sales1.jpg'];
   function go(k){i=k;v.poster=posters[k];v.src=clips[k][0];tag.textContent=clips[k][1];v.play&&v.play().catch(function(){});
     [].forEach.call(dots.children,function(d,n){d.className=n===k?'on':''});clearTimeout(t);t=setTimeout(function(){go((i+1)%clips.length)},9000)}
   go(2);
@@ -983,5 +983,13 @@ html[lang=en] .links{gap:16px}html[lang=en] .links a{font-size:14.5px}html[lang=
 <script>/*iz-s3-v1*/(function(){function nav(){var a=document.querySelector("#links a.on");if(a&&innerWidth<760&&a.scrollIntoView)a.scrollIntoView({inline:"center",block:"nearest"})}addEventListener("hashchange",function(){setTimeout(nav,80)});setTimeout(nav,300);var pl=document.getElementById("play"),cm=document.getElementById("cmp");if(pl&&cm)pl.addEventListener("click",function(){if(innerWidth<760)cm.scrollIntoView({behavior:"smooth",block:"center"})});var q=document.getElementById("qres");if(q&&window.MutationObserver)new MutationObserver(function(){var s=q.textContent,first=null;[].forEach.call(document.querySelectorAll(".svc .pk"),function(k){var h=k.querySelector("h3");var on=!!(h&&s.indexOf(h.textContent.trim())>-1);k.classList.toggle("rec",on);if(on&&!first)first=k});if(first&&innerWidth<760)setTimeout(function(){first.scrollIntoView({behavior:"smooth",block:"center"})},400)}).observe(q,{childList:true,subtree:true});})();</script>
 <script>/*iz-lazyvid-v1*/(function(){var vs=[].slice.call(document.querySelectorAll("video[data-src]"));if(!vs.length)return;function on(v){if(v.dataset.src){v.src=v.dataset.src;v.removeAttribute("data-src");var p=v.play&&v.play();p&&p.catch&&p.catch(function(){})}}if(!("IntersectionObserver" in window)){vs.forEach(on);return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){on(e.target);io.unobserve(e.target)}})},{rootMargin:"200px"});vs.forEach(function(v){io.observe(v)})})();</script>
 <script>/*iz-s4b-v1*/(function(){var c=document.getElementById("cmp");if(!c||!window.MutationObserver)return;function u(){var v=parseFloat(c.style.getPropertyValue("--pos"))||50;c.classList.toggle("at-a",v>=97);c.classList.toggle("at-b",v<=3)}new MutationObserver(u).observe(c,{attributes:true,attributeFilter:["style"]});u()})();</script>
+<!--pgnext--><style>.pgnext{max-width:1100px;margin:34px auto 6px;padding:20px 22px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid rgba(232,196,122,.35);border-radius:14px;background:rgba(232,196,122,.06)}
+.pgnext small{color:var(--muted,#9fb0bd);font-weight:700}.pgnext .all{display:flex;gap:8px;flex-wrap:wrap;width:100%}.pgnext .all a{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:inherit;text-decoration:none}.pgnext .all a:hover{border-color:var(--gold-2,#e8c47a)}</style>
+<script>(function(){var L=[].slice.call(document.querySelectorAll('#links a[href^="#"]'));if(L.length<2)return;var ar=(document.documentElement.lang||'ar').indexOf('ar')===0;
+L.forEach(function(a,k){var p=document.getElementById(a.getAttribute('href').slice(1)),n=L[k+1];if(!n||!p||!p.classList.contains('page')||p.querySelector('.pgnext'))return;
+var d=document.createElement('div');d.className='pgnext';
+var h='<small>'+(ar?'أكمل التصفح':'Keep exploring')+' · '+(k+1)+'/'+L.length+'</small><a class="btn btn-gold" href="'+n.getAttribute('href')+'">'+(ar?'التالي: ':'Next: ')+n.textContent+(ar?' ←':' →')+'</a>';
+if(k===0){h+='<div class="all">'+L.slice(1).map(function(x){return '<a href="'+x.getAttribute('href')+'">'+x.textContent+'</a>'}).join('')+'</div>'}
+d.innerHTML=h;p.appendChild(d)})})();</script><!--/pgnext-->
 </body>
 </html>
