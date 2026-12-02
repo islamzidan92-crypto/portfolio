@@ -41,6 +41,7 @@
 
   var css = '.izt-bar{position:fixed;inset-inline:0;bottom:0;z-index:99998;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;background:#0b2533;color:#fff;font:600 14px/1.5 Cairo,system-ui,sans-serif;border-top:2px solid #d8b45a}'
     + '.izt-bar a{background:#25d366;color:#fff;text-decoration:none;border-radius:999px;padding:5px 14px;font-weight:800;white-space:nowrap}'
+    + '.izt-bar a.izt-back{background:transparent;border:1px solid #2ee59d;color:#2ee59d}'
     + '.izt-ov{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}'
     + '.izt-m{background:#0f2b38;color:#fff;max-width:440px;width:100%;border-radius:18px;padding:22px;border:1px solid #d8b45a;font:15px/1.8 Cairo,system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.5)}'
     + '.izt-m h3{margin:0 0 10px;font-size:20px;color:#e9c977}.izt-m p{margin:8px 0}'
@@ -51,8 +52,23 @@
   function addCss() { var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); }
   function bar() {
     var b = document.createElement('div'); b.className = 'izt-bar'; b.dir = EN ? 'ltr' : 'rtl';
-    b.innerHTML = '<span>🧪 ' + T.bar + '</span><a target="_blank" rel="noopener" href="' + BUY + '">' + T.full + '</a>';
+    var hasBack = [].some.call(document.querySelectorAll('a[href*="#tools"]'), function (a) { return getComputedStyle(a).position === 'fixed'; });
+    b.innerHTML = (hasBack ? '' : '<a class="izt-back" href="' + (EN ? '../en/#tools' : '../index.html#tools') + '">' + (EN ? '← Back to the website' : '→ العودة إلى الموقع') + '</a>')
+      + '<span>🧪 ' + T.bar + '</span><a target="_blank" rel="noopener" href="' + BUY + '">' + T.full + '</a>';
     document.body.appendChild(b);
+    /* الأزرار العائمة (العودة/واتساب/المساعد) كانت بتستخبى ورا الشريط ⇒ ترتفع فوقه (تقرير 2-12) */
+    var lifted = [];
+    function lift() {
+      var h = b.offsetHeight || 0;
+      [].forEach.call(document.querySelectorAll('body *'), function (x) {
+        if (x === b || b.contains(x) || x.closest('.izt-ov')) return;
+        var cs = getComputedStyle(x); if (cs.position !== 'fixed') return;
+        if (x.dataset.iztB === undefined) { var bt = parseFloat(cs.bottom); if (isNaN(bt) || bt > 120 || cs.top !== 'auto' && parseFloat(cs.top) < 40) return; x.dataset.iztB = bt; lifted.push(x); }
+      });
+      lifted.forEach(function (x) { x.style.setProperty('bottom', (h + (+x.dataset.iztB)) + 'px', 'important'); });
+      document.body.style.paddingBottom = (h + 70) + 'px';
+    }
+    lift(); setTimeout(lift, 600); setTimeout(lift, 2500); addEventListener('resize', lift);
   }
   function el(h) { var d = document.createElement('div'); d.innerHTML = h; return d.firstChild; }
 
