@@ -41,6 +41,7 @@
 
   var css = '.izt-bar{position:fixed;inset-inline:0;bottom:0;z-index:99998;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px;background:#0b2533;color:#fff;font:600 14px/1.5 Cairo,system-ui,sans-serif;border-top:2px solid #d8b45a}'
     + '.izt-bar a{background:#25d366;color:#fff;text-decoration:none;border-radius:999px;padding:5px 14px;font-weight:800;white-space:nowrap}'
+    + '.iz-cta{display:none!important}' /* زرار واتساب العائم مكرر مع «اطلب النسخة الكاملة» في الشريط (قرار إسلام 2-12) */
     + '.izt-bar a.izt-back{background:transparent;border:1px solid #2ee59d;color:#2ee59d}'
     + '.izt-ov{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}'
     + '.izt-m{background:#0f2b38;color:#fff;max-width:440px;width:100%;border-radius:18px;padding:22px;border:1px solid #d8b45a;font:15px/1.8 Cairo,system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.5)}'
