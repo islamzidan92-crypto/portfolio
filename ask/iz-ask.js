@@ -319,6 +319,7 @@ body.iza-on .wa{display:none!important}@media(max-width:560px){.iza-p{left:0;rig
   function txt(it) { var t = it["s_" + DIAL] || it.s_sa; return t ? t.replace(/[<>&]/g, function (c) { return { "<": "&lt;", ">": "&gt;", "&": "&amp;" }[c]; }) : it.a; }
   function answer(it, how, q) {
     var t = typing();
+    log("رد", it.id + " | " + plain(txt(it)).slice(0, 280));
     setTimeout(function () {
       t.remove();
       botSay(txt(it), it, false, it.act);
