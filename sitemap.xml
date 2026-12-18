@@ -34,4 +34,12 @@
 <url><loc>https://islamzidan.com/live/office_en.html</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://islamzidan.com/live/legal.html</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://islamzidan.com/live/legal_en.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://islamzidan.com/tools/bank-reconciliation/</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
+  <url><loc>https://islamzidan.com/tools/en/bank-reconciliation/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://islamzidan.com/tools/statement-reconciliation/</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
+  <url><loc>https://islamzidan.com/tools/en/statement-reconciliation/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://islamzidan.com/tools/vat-return/</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
+  <url><loc>https://islamzidan.com/tools/en/vat-return/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://islamzidan.com/tools/invoices-pdf-to-excel/</loc><lastmod>2026-12-18</lastmod><priority>0.7</priority></url>
+  <url><loc>https://islamzidan.com/tools/en/invoices-pdf-to-excel/</loc><lastmod>2026-12-18</lastmod><priority>0.6</priority></url>
 </urlset>
